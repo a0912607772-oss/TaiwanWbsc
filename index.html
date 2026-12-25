@@ -1279,7 +1279,7 @@ button,a,summary,input,select{touch-action:manipulation}
 @media (max-width:640px){.pointfab{right:max(10px,env(safe-area-inset-right,0px));min-width:166px;min-height:72px;padding:.6rem 1.05rem}.pointfab .pf-main{font-size:1.22rem}}
 @media print{.pointfab{display:none}}
 body.pointread main{cursor:pointer}
-body.pointread main :is(h1,h2,h3,h4,p,li,td,th,button,a,summary,.card,.kpi,.play,.stat,.chip):hover{outline:3px dashed #FFC400;outline-offset:2px}
+body.pointread main :is(h1,h2,h3,h4,p,li,td,th,button,a,summary,.card,.kpi,.db-kpi,.pc-kpi,.kpi-cell,.cover-feat,.db-opp,.play,.stat,.chip):hover{outline:3px dashed #FFC400;outline-offset:2px}
 .reading-now{outline:4px solid #FFC400!important;outline-offset:3px;background:color-mix(in srgb,#FFC400 18%,transparent)!important}
 body.excel-mode .voicebar{background:#f3f3f3;color:#000}
 body.excel-mode .voicebar select{background:#fff;color:#000;border-color:#8a8a8a}
@@ -3184,6 +3184,9 @@ border-radius:10px;padding:.4rem .7rem;font-weight:900;color:#1E40AF}
 .pc-rank-row.cur .rn{color:#1E40AF}
 .pc-rank-row.cur .fill{background:linear-gradient(90deg,#1E40AF,#172554)}
 .pc-rank-row .rv2{font-family:Archivo,sans-serif;font-weight:900;text-align:right;font-variant-numeric:tabular-nums;color:#0F172A}
+button.pc-rank-row{width:100%;background:none;border:0;padding:.4rem .45rem;cursor:pointer;text-align:left;font:inherit;color:inherit;border-radius:10px;min-height:44px}
+button.pc-rank-row:hover,button.pc-rank-row:focus-visible{background:#EFF6FF;outline:2px solid #2563EB;outline-offset:1px}
+button.pc-rank-row.cur{background:#DBEAFE}
 .pc-note{color:#64748B;font-size:.88rem;line-height:1.55;margin:.6rem 0 0}
 .pc-right{display:grid;gap:16px;min-width:0}
 .pc-chart{position:relative;height:208px}
@@ -3604,6 +3607,15 @@ color:#94A3B8!important;box-shadow:none!important;cursor:default}
 body.light:not(.excel-mode) .db .pending-pill{color:#64748B!important;border-color:rgba(71,85,105,.6)!important}
 .db-donutchart .db-fallback{height:100%}
 .db-donutchart .db-fallback svg{height:100%;width:auto;max-width:100%;margin:0 auto}
+/* 沒上交數據的四場：灰階鎖定、不可點，只有荷蘭戰可點 */
+.db-opp.pending{filter:grayscale(1);opacity:.62;cursor:default}
+.db-opp.pending .sub{color:#94A3B8}
+.db tr.db-pending .opp-cell{filter:grayscale(1);opacity:.8}
+.pending-games.simple-four{margin-top:1rem}
+.pending-games .pending-body{padding:.2rem 1rem 1rem}
+.simple-four .pending-card{filter:grayscale(.9);opacity:.88;cursor:default}
+body.light .db-opp.pending{opacity:.72}
+@media (forced-colors:active){.db-opp.pending,.db tr.db-pending .opp-cell,.simple-four .pending-card{filter:none;opacity:1}}
 
 /* ============================================================
    框框設計＋字體美化（2026-12-25）：全站文字摘要／條列框統一
@@ -4067,11 +4079,11 @@ const DASHBOARD_DATA = {
   ],
   // 左側導覽五場對手：比分、安打、失誤（台灣隊 : 對手），null = NA
   opponents: [
-    { code: "PAK", name: "巴基斯坦", en: "Pakistan", stage: "小組賽 B 組 · 第 1 場", date: "9 月 30 日", score: [8, 3], hits: [18, 8], errors: [1, null], win: true, ready: true },
-    { code: "ITA", name: "義大利", en: "Italy", stage: "小組賽 B 組 · 第 2 場", date: "10 月 1 日", score: [0, 8], hits: [3, null], errors: [2, null], win: false, ready: true },
+    { code: "PAK", name: "巴基斯坦", en: "Pakistan", stage: "小組賽 B 組 · 第 1 場", date: "9 月 30 日", score: [8, 3], hits: [18, 8], errors: [1, null], win: true, ready: false },
+    { code: "ITA", name: "義大利", en: "Italy", stage: "小組賽 B 組 · 第 2 場", date: "10 月 1 日", score: [0, 8], hits: [3, null], errors: [2, null], win: false, ready: false },
     { code: "NED", name: "荷蘭", en: "Netherlands", stage: "小組賽 B 組 · 第 3 場", date: "10 月 2 日", score: [5, 0], hits: [14, 4], errors: [1, 2], win: true, ready: true },
-    { code: "CUB", name: "古巴", en: "Cuba", stage: "準決賽", date: "10 月 3 日", score: [0, 8], hits: [1, 16], errors: [1, null], win: false, ready: true },
-    { code: "GBR", name: "英國", en: "Great Britain", stage: "銅牌戰", date: "10 月 3 日", score: [2, 9], hits: [7, 17], errors: [2, null], win: false, ready: true }
+    { code: "CUB", name: "古巴", en: "Cuba", stage: "準決賽", date: "10 月 3 日", score: [0, 8], hits: [1, 16], errors: [1, null], win: false, ready: false },
+    { code: "GBR", name: "英國", en: "Great Britain", stage: "銅牌戰", date: "10 月 3 日", score: [2, 9], hits: [7, 17], errors: [2, null], win: false, ready: false }
   ],
   // 長條圖：五場台灣隊安打
   bar: { labels: ["巴基斯坦", "義大利", "荷蘭", "古巴", "英國"], codes: ["PAK", "ITA", "NED", "CUB", "GBR"], values: [18, 3, 14, 1, 7], max: 20 },
@@ -4342,7 +4354,7 @@ return '<span class="tag opp">'+esc(code)+' '+esc(g().opp.name)+'</span>';
 function isExcel(){return ver==="excel";}
 function isCover(){return ver==="cover";}
 function isNed(game){return (game||g()).id==="TPE-NED";}
-function gameReady(game){return !!game;} /* 五場全可點：荷蘭場逐打席紀錄表，其他四場 WBSC 報導整理紀錄表，未公布 NA */
+function gameReady(game){return !!game&&(isNed(game)||!!game.imported);} /* 只有荷蘭戰可點（使用者自己新增的場次有數據也可點）；其他四場沒上交數據，灰階鎖定、收下拉待補充 */
 function dHits(game){return game.hits;}
 function dErrors(game){return game.errors;}
 function verLabel(){return isCover()?"封面首頁":(isExcel()?"台灣隊紀錄表":"台灣隊賽事");}
@@ -4361,7 +4373,7 @@ function partyBar(game){
 var o=OFFICIAL_NOTES[game.id];
 return '<div class="partybar" aria-label="賽事入口：台灣隊賽事、台灣隊紀錄表、WBSC、其他 7 國">'
 +'<div class="party mine"><span class="who">一 · 台灣隊</span><b>台灣隊賽事</b><span>五場比賽、球員卡與數據。</span></div>'
-+'<button class="party" data-coverbtn="1" aria-label="台灣隊紀錄表在第二區，回到首頁再選"><span class="who">二 · 紀錄表</span><b>台灣隊紀錄表</b><span>荷蘭場逐打席原表；其他四場紀錄表在本區第 2 頁。回到首頁再選第二區 →</span></button>'
++'<button class="party" data-coverbtn="1" aria-label="台灣隊紀錄表在第二區，回到首頁再選"><span class="who">二 · 紀錄表</span><b>台灣隊紀錄表</b><span>荷蘭場逐打席原表；其他四場待補充數據，灰階鎖定。回到首頁再選第二區 →</span></button>'
 +'<a class="party" href="'+(o?o.url:game.source.url)+'" target="_blank" rel="noopener"><span class="who">三 · WBSC</span><b>國際盃新聞與紀錄</b><span>點此開啟 →</span></a>'
 +'<button class="party" data-goto="7" aria-label="讀第 8 頁其他 7 國本屆紀錄"><span class="who">四 · 其他 7 國</span><b>其他 7 國本屆紀錄</b><span>義大利、英國、荷蘭、古巴、捷克本屆紀錄。第 8 頁 →</span></button>'
 +'</div>';
@@ -4565,7 +4577,7 @@ var rail='<div class="card dash-rail"><h2>'+loc("國家選單","Countries")+'</h
 +GAMES.map(function(x,i){
 if(!gameReady(x))return '<div class="country-btn pending" aria-disabled="true">'
 +'<span class="code" style="background:'+x.opp.deep+'">'+esc(x.opp.code)+'</span>'
-+'<span class="nm">'+esc(loc(x.opp.name,x.opp.en))+'<small>'+esc(loc(x.stage+" · "+x.dateZh+" · 紀錄表",x.opp.en+" · Record table"))+'</small></span>'
++'<span class="nm">'+esc(loc(x.opp.name,x.opp.en))+'<small>'+esc(loc(x.stage+" · "+x.dateZh+" · 待補充數據",x.opp.en+" · Data to come"))+'</small></span>'
 +'<span class="sc">'+x.final.tpe+':'+x.final.opp+'</span></div>';
 return '<button class="country-btn" data-pick="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+esc(loc("台灣隊對"+x.opp.name+"，"+x.final.tpe+" 比 "+x.final.opp,"Taiwan vs "+x.opp.en+", "+x.final.tpe+"-"+x.final.opp))+'">'
 +'<span class="code" style="background:'+x.opp.deep+'">'+esc(x.opp.code)+'</span>'
@@ -4576,7 +4588,7 @@ return '<button class="country-btn" data-pick="'+i+'" aria-pressed="'+(i===sel)+
 +'<span class="code" style="background:#475569">CZE</span>'
 +'<span class="nm">'+loc("捷克／美國","Czechia / USA")+'<small>'+loc("本屆未交手 · 第 8 頁","No game vs Taiwan · page 8")+'</small></span>'
 +'<span class="sc">NA</span></button>'
-+'</div><p class="chart-note">'+loc("五場都可點：荷蘭場逐打席紀錄，其他四場 WBSC 報導整理，未公布 NA。","All five games open: Netherlands play by play; the other four from WBSC reports, NA where unpublished.")+'</p></div>';
++'</div><p class="chart-note">'+loc("只有荷蘭戰可以點；其他四場沒有上交數據，灰階鎖定、待補充數據。","Only the Netherlands game opens; the other four have no submitted data yet and stay greyed out, locked, data to come.")+'</p></div>';
 function kcell(lab,val,note){
 return '<div class="kpi-cell"><div class="lab">'+esc(lab)+'</div><div class="val">'+val+'</div>'
 +'<div class="note">'+esc(note)+'</div></div>';
@@ -4673,15 +4685,15 @@ opp:"古巴 Granma：逐局 4-2-1-1-0（6 局下未打）；ACN 寫 Pérez 3 安
 src:"WBSC獎牌戰報導",url:"https://www.wbsc.org/es/events/2026-iii-wbsc-blind-baseball-international-cup/news/blind-baseball-international-cup-2026-medal-games",
 opp:"英國棒球協會：首局領先未再落後、3 局五分 7 比 1、台灣隊 4 局追 1 分、6 局添 2 分，與 WBSC相同。",ourl:"https://britishbaseball.org.uk/great-britain-claim-bronze-at-blind-baseball-international-cup/",olab:"英國棒球協會"}
 ];
-return '<section class="card" style="margin-top:1rem" aria-label="其他四場紀錄表">'
-+'<h2>其他四場紀錄表（WBSC 報導整理）</h2>'
-+'<p style="margin:.2rem 0 .8rem">巴基斯坦、義大利、古巴、英國四場紀錄表已補上：比分、安打、得分進程、點名球員與守備記載依 WBSC 與對手協會報導整理；不是逐打席原始紀錄表，未公布寫 <span class="na">NA</span>，不補造。點「打開本場紀錄表」讀完整表。</p>'
+return '<details class="pending-games simple-four" aria-label="其他四場，待補充數據，灰階鎖定">'
++'<summary><span>其他四場 · 待補充數據</span><span class="pending-hint">點開讀比分與已公布紀錄</span></summary>'
++'<div class="pending-body"><p style="margin:.2rem 0 .8rem">巴基斯坦、義大利、古巴、英國四場沒有上交紀錄表數據，維持灰階鎖定、收下拉待補充；只有荷蘭戰可以點。下方是已公布的比分與紀錄摘要，未公布寫 <span class="na">NA</span>，不是可點的紀錄表。</p>'
 +'<div class="grid cols2">'+rows.map(function(r){
-return '<div class="card" style="margin:0"><h3>'+esc(r.score)+'</h3><p style="margin:.3rem 0">'+esc(r.main)+'</p>'
+return '<div class="card pending-card" style="margin:0" aria-disabled="true"><h3>'+esc(r.score)+'</h3><p style="margin:.3rem 0">'+esc(r.main)+'</p>'
 +'<p style="margin:.3rem 0;color:var(--muted)">來源：<a href="'+r.url+'" target="_blank" rel="noopener">'+esc(r.src)+' →</a></p>'
 +'<p style="margin:.3rem 0">'+esc(r.opp)+(r.ourl?' <a href="'+r.ourl+'" target="_blank" rel="noopener">'+esc(r.olab)+' →</a>':"")+'</p>'
-+'<button class="btn primary" data-recordgo="'+r.i+'" aria-label="打開台灣隊對'+esc(GAMES[r.i].opp.name)+'本場紀錄表">打開本場紀錄表 →</button></div>';
-}).join("")+'</div></section>';
++'<span class="pending-pill">紀錄表 · 待補充數據</span></div>';
+}).join("")+'</div></div></details>';
 }
 
 
@@ -4854,22 +4866,32 @@ return '<div class="db-kpis" role="group" aria-label="'+esc(loc("本場指標：
 function dbRail(ctx){
 var items=DASHBOARD_DATA.opponents.map(function(o,i){
 var on=(dbSel===null?i===2:i===dbSel);
-return '<button class="db-opp'+(on?" on":"")+'" data-dbsel="'+i+'" aria-pressed="'+on+'" aria-label="'
-+esc(loc("連動讀台灣隊對"+o.name+"，比分 "+o.score[0]+" 比 "+o.score[1]+(o.ready?"，可點詳情讀本場紀錄表":""),
-"Show Taiwan vs "+o.en+", "+o.score[0]+"-"+o.score[1]))+'">'
+var stageLab=["小組賽 · 9/30","小組賽 · 10/1","小組賽 · 10/2","準決賽 · 10/3","銅牌戰 · 10/3"][i];
+if(!o.ready)return '<div class="db-opp pending" aria-disabled="true" aria-label="'
++esc(loc("台灣隊對"+o.name+"，比分 "+o.score[0]+" 比 "+o.score[1]+"，紀錄表待補充數據，灰階鎖定",
+"Taiwan vs "+o.en+", "+o.score[0]+"-"+o.score[1]+", record table data to come, locked"))+'">'
 +flagIcon(o.code)
 +'<span class="nm"><span class="db-dot" style="background:'+DB_C[i]+'" aria-hidden="true"></span>'+esc(loc(o.name,o.en))+'</span>'
 +'<span class="sc tabular-nums">'+o.score[0]+':'+o.score[1]+'</span>'
-+'<small class="sub">'+esc(loc(["小組賽 · 9/30","小組賽 · 10/1","小組賽 · 10/2","準決賽 · 10/3","銅牌戰 · 10/3"][i],o.code))+'</small></button>';}).join("");
-return '<nav class="db-card db-rail" aria-label="'+esc(loc("五場對手導覽，點選連動更新右側數據","Five opponents; select one to update the data"))+'"><h2>'
++'<small class="sub">'+esc(loc(stageLab+" · 待補充數據",o.code+" · Data to come"))+'</small></div>';
+return '<button class="db-opp'+(on?" on":"")+'" data-dbsel="'+i+'" aria-pressed="'+on+'" aria-label="'
++esc(loc("連動讀台灣隊對"+o.name+"，比分 "+o.score[0]+" 比 "+o.score[1]+"，可點詳情讀本場紀錄表",
+"Show Taiwan vs "+o.en+", "+o.score[0]+"-"+o.score[1]+", view details for the record table"))+'">'
++flagIcon(o.code)
++'<span class="nm"><span class="db-dot" style="background:'+DB_C[i]+'" aria-hidden="true"></span>'+esc(loc(o.name,o.en))+'</span>'
++'<span class="sc tabular-nums">'+o.score[0]+':'+o.score[1]+'</span>'
++'<small class="sub">'+esc(loc(stageLab,o.code))+'</small></button>';}).join("");
+return '<nav class="db-card db-rail" aria-label="'+esc(loc("五場對手導覽，只有荷蘭戰可點連動更新右側數據","Five opponents; only the Netherlands game opens"))+'"><h2>'
 +esc(loc("五場對手","OPPONENTS"))+'</h2><div class="db-opp-list">'+items+'</div>'
-+'<p class="db-note">'+esc(loc("點對手，右側 KPI、雷達與表格即時連動；五場都可點詳情讀本場紀錄表（荷蘭場逐打席，其他四場 WBSC 報導整理，未公布 NA）。",
-"Select an opponent to update the KPIs, radar and table. All five games open their record table: Netherlands play by play, the other four from WBSC reports, NA where unpublished."))+'</p></nav>';
++'<p class="db-note">'+esc(loc("只有荷蘭戰可以點：點荷蘭，右側 KPI、雷達與表格連動，檢視詳情讀逐打席紀錄表。其他四場沒有上交數據，灰階鎖定、待補充數據。",
+"Only the Netherlands game opens: select it to update the KPIs, radar and table, then View details for the play-by-play record. The other four games have no submitted data yet and stay greyed out, locked, data to come."))+'</p></nav>';
 }
 function dbTable(ctx){
 var rows=DASHBOARD_DATA.opponents.map(function(o,i){
-var detail='<button class="db-detail" data-recordgo="'+i+'" aria-label="'+esc(loc("檢視台灣隊對"+o.name+"本場紀錄表","View Taiwan vs "+o.en+" record table"))+'">'+esc(loc("檢視詳情","View details"))+'</button>';
-var hl=(dbSel!==null&&i===dbSel)?' class="db-hl"':"";
+var detail=o.ready
+?'<button class="db-detail" data-recordgo="'+i+'" aria-label="'+esc(loc("檢視台灣隊對"+o.name+"本場紀錄表","View Taiwan vs "+o.en+" record table"))+'">'+esc(loc("檢視詳情","View details"))+'</button>'
+:'<span class="pending-pill" aria-label="'+esc(loc("台灣隊對"+o.name+"紀錄表待補充數據，灰階鎖定","Taiwan vs "+o.en+" record table, data to come, locked"))+'">'+esc(loc("待補充數據","Data to come"))+'</span>';
+var hl=(dbSel!==null&&i===dbSel)?' class="db-hl"':(o.ready?"":' class="db-pending"');
 return '<tr'+hl+'><td class="opp-cell">'+flagIcon(o.code)+'<span class="db-dot" style="background:'+DB_C[i]+'" aria-hidden="true"></span><b>'+esc(loc(o.name,o.en))+'</b> <small>'+esc(loc(["小組賽 · 9/30","小組賽 · 10/1","小組賽 · 10/2","準決賽 · 10/3","銅牌戰 · 10/3"][i],o.code))+'</small></td>'
 +'<td class="num tabular-nums">'+o.score[0]+' : '+o.score[1]+'</td>'
 +'<td class="num tabular-nums">'+na(o.hits[0])+'</td>'
@@ -5084,7 +5106,7 @@ pendingCount++;
 pendingRows+='<div class="cover-row pending" aria-disabled="true">'
 +tag+title
 +'<span class="d">'+esc(loc(x.stage+" · "+x.dateZh,x.opp.code))+'</span></span>'
-+'<span class="pending-pill">'+loc("紀錄表 · NA 未公布","Record table · NA unpublished")+'</span></div>';
++'<span class="pending-pill">'+loc("待補充數據","Data to come")+'</span></div>';
 }});
 var feats=[
 [loc("換區","Switching sections"),loc("先回到首頁，再選第一區或第二區。","Go back to the cover first, then pick Section 1 or Section 2.")],
@@ -5124,7 +5146,7 @@ return '<div class="cover">'
 +'<button class="zone-entry zone2" data-sheetnav="record" aria-label="'+esc(loc("第二區 台灣隊紀錄表，荷蘭場逐打席紀錄","Section 2: Taiwan Scorebook, Netherlands game play by play"))+'">'
 +'<span class="zone-no" aria-hidden="true">02</span>'
 +'<span class="zone-tx"><b>'+esc(loc("第二區 台灣隊紀錄表","Section 2 · Taiwan Scorebook"))+'</b>'
-+'<small>'+esc(loc("荷蘭場逐打席原表 · 說明／比賽資訊／紀錄／個人成績／代碼；其他四場紀錄表在第一區第 2 頁","Netherlands scorebook · Guide / Info / Record / Stats / Codes; other four record tables in Section 1, page 2"))+'</small></span>'
++'<small>'+esc(loc("荷蘭場逐打席原表 · 說明／比賽資訊／紀錄／個人成績／代碼；其他四場待補充數據","Netherlands scorebook · Guide / Info / Record / Stats / Codes; other four games, data to come"))+'</small></span>'
 +'<span class="zone-go" aria-hidden="true">'+esc(loc("打開紀錄表","Open"))+' →</span></button>'
 +'</nav>'
 +dbDashboard("cover")
@@ -5150,8 +5172,8 @@ return '<div class="cover">'
 +'</ul></li>'
 +'<li class="sum-zone2"><span class="sum-tag">'+loc("第二區台灣隊紀錄表","Section 2: Taiwan Scorebook")+'</span><ul class="sum-points sum-points--cols">'+xlChips+'</ul></li>'
 +'<li class="tone-orange"><span class="sum-tag">'+loc("荷蘭戰","Netherlands game")+'</span>'+'<ul class="sum-points">'
-+'<li class="sum-point"><span class="sum-body">'+loc('五場都可點進去讀<b class="sum-strong">本場紀錄表</b>','Tap any of the five games to read its <b class="sum-strong">record table</b>')+'</span></li>'
-+'<li class="sum-point"><span class="sum-body">'+loc('其他<span class="sum-num">四場</span>紀錄表已補上，WBSC 報導整理，未公布 NA','Record tables for the other <span class="sum-num">four games</span> are in, from WBSC reports; NA where unpublished')+'</span></li>'
++'<li class="sum-point"><span class="sum-body">'+loc('只有荷蘭戰可以點進去讀<b class="sum-strong">本場紀錄表</b>','Only the Netherlands game opens its <b class="sum-strong">record table</b>')+'</span></li>'
++'<li class="sum-point"><span class="sum-body">'+loc('其他<span class="sum-num">四場</span>沒有上交數據，灰階鎖定、收下拉待補充','The other <span class="sum-num">four games</span> have no submitted data yet: greyed out, locked, in the dropdown below')+'</span></li>'
 +'</ul></li>'
 +'<li class="tone-violet"><span class="sum-tag">'+loc("換區","Switching sections")+'</span>'+'<ul class="sum-points">'
 +'<li class="sum-point"><span class="sum-body">'+loc('先回到<b class="sum-strong">首頁</b>','Go back to the <b class="sum-strong">cover</b> first')+'</span></li>'
@@ -5166,9 +5188,9 @@ return '<div class="cover">'
 +'<details class="cover-fold fold-games" id="foldGames"><summary><h2>'+loc("五場比賽","Five games")+'</h2>'
 +'<span class="fold-desc">'+loc("巴基斯坦、義大利、荷蘭、古巴、英國","Pakistan, Italy, Netherlands, Cuba, Great Britain")+'</span>'
 +'<span class="fold-hint">'+loc("點開展開","Tap to expand")+'</span></summary><div class="cover-fold-body">'
-+'<p class="lead">'+loc("五場都可點：荷蘭場逐打席紀錄，其他四場紀錄表依 WBSC 報導整理，未公布寫 NA。","All five games open: Netherlands play by play; the other four record tables come from WBSC reports, NA where unpublished.")+'</p>'
++'<p class="lead">'+loc("只有荷蘭戰可以點：荷蘭場逐打席紀錄。其他四場沒有上交數據，灰階鎖定、收在下拉待補充。","Only the Netherlands game opens, with the play-by-play record. The other four have no submitted data yet: greyed out, locked, in the dropdown below.")+'</p>'
 +'<div class="cover-list games">'+readyRows+'</div>'
-+(pendingRows?'<details class="pending-games"><summary><span>'+esc(loc("其他 "+pendingCount+" 場紀錄表","Other "+pendingCount+" record tables"))+'</span><span class="pending-hint">'+loc("點開讀比分","Tap to read the scores")+'</span></summary>'
++(pendingRows?'<details class="pending-games"><summary><span>'+esc(loc("其他 "+pendingCount+" 場 · 待補充數據","Other "+pendingCount+" games · Data to come"))+'</span><span class="pending-hint">'+loc("點開讀比分","Tap to read the scores")+'</span></summary>'
 +'<div class="cover-list games">'+pendingRows+'</div></details>':"")
 +'</div></details>'
 +'<details class="cover-fold fold-pages" id="foldPages"><summary><h2>'+loc("第一區 台灣隊賽事 · 9 頁","Section 1: Taiwan Games · 9 pages")+'</h2>'
@@ -5179,11 +5201,11 @@ return '<div class="cover">'
 +'<div class="cover-list pages">'+pageRows+'</div>'
 +'</div></details>'
 +'<details class="cover-fold fold-xl" id="foldXl"><summary><h2>'+loc("第二區 台灣隊紀錄表","Section 2: Taiwan Scorebook")+'</h2>'
-+'<span class="fold-desc">'+loc("荷蘭場逐打席原表；其他四場紀錄表在第一區第 2 頁","Netherlands scorebook; other four record tables in Section 1, page 2")+'</span>'
++'<span class="fold-desc">'+loc("荷蘭場逐打席原表；其他四場待補充數據，灰階鎖定","Netherlands scorebook; other four games greyed out, data to come")+'</span>'
 +'<span class="fold-hint">'+loc("點開展開","Tap to expand")+'</span></summary><div class="cover-fold-body">'
 +'<div class="fold-cta"><button class="btn primary" data-sheetnav="record">'+loc("打開紀錄表","Open the scorebook")+' →</button>'
 +'<span class="source-credit">'+loc("出處：賴佳欣／郭亦倫 編制","Source: compiled by 賴佳欣 / 郭亦倫")+'</span></div>'
-+'<p class="lead">'+loc("荷蘭場台灣隊 5 : 0 荷蘭，逐打席原表如下，一格不動。其他四場紀錄表已補在第一區第 2 頁與第 8 頁（WBSC 報導整理，未公布 NA）。兩邊數字不同處見第 8 頁。","Taiwan 5-0 Netherlands, the original play-by-play scorebook below, unchanged. Record tables for the other four games are in Section 1, pages 2 and 8, from WBSC reports, NA where unpublished.")+'</p>'
++'<p class="lead">'+loc("荷蘭場台灣隊 5 : 0 荷蘭，逐打席原表如下，一格不動。其他四場沒有上交數據，灰階鎖定、待補充。兩邊數字不同處見第 8 頁。","Taiwan 5-0 Netherlands, the original play-by-play scorebook below, unchanged. The other four games have no submitted data yet and stay greyed out, locked. See page 8 for where the two records differ.")+'</p>'
 +'<div class="cover-list xl">'+xlRows+'</div>'
 +'</div></details>'
 +'<div class="btnrow" style="margin-top:1.4rem">'
@@ -5305,8 +5327,8 @@ return '<h1 tabindex="-1" data-h>得分進程與<span class="k">轉折時間軸<
 +(clutch.length?'<div class="plays">'+clutch.map(function(p){return playRow(p,tl.indexOf(p));}).join("")+'</div>':emptyBox("本場無標記轉折","WBSC 報導未記載轉折打席。"))
 +'</div></div>'
 +'<div class="card" style="margin-top:1rem"><h2>完整得分進程</h2><div class="plays">'+tl.map(playRow).join("")+'</div></div>'
-+gameRecordCard(game)
-+summaryBox(gameSummaryItems(game).concat([["進程筆數",tl.length+" 筆"],["轉折筆數",clutch.length+" 筆"],[loc("本場紀錄表","Record table"),isNed(game)?loc("荷蘭場逐打席原表在第二區","Original scorebook in Section 2"):loc("WBSC 報導整理，未公布 NA","From WBSC reports, NA where unpublished")]]))
++(gameReady(game)?gameRecordCard(game):emptyBox(loc("本場紀錄表待補充數據","Record table: data to come"),loc("本場沒有上交數據，灰階鎖定；只有荷蘭戰可以點。","No submitted data for this game yet; it stays greyed out and locked. Only the Netherlands game opens.")))
++summaryBox(gameSummaryItems(game).concat([["進程筆數",tl.length+" 筆"],["轉折筆數",clutch.length+" 筆"],[loc("本場紀錄表","Record table"),isNed(game)?loc("荷蘭場逐打席原表在第二區","Original scorebook in Section 2"):(game.imported?loc("新增場次數據","Added game data"):loc("待補充數據，灰階鎖定","Data to come, locked"))]]))
 +'</div>';
 }
 
@@ -5690,16 +5712,19 @@ return true;
 var rmax=ranked.length?Math.max(pcVal(ranked[0],pcMetric),0.001):1;
 var rankRows=ranked.length?ranked.map(function(x){
 var v=pcVal(x,pcMetric),cur2=x===r;
-return '<div class="pc-rank-row'+(cur2?" cur":"")+'"><span class="rn">'+esc(x.name)+'</span>'
-+'<span class="track" role="img" aria-label="'+esc(x.name+" "+pcFmt(v,pcMetric))+'"><span class="fill" style="width:'+Math.max(3,v/rmax*100)+'%"></span></span>'
-+'<span class="rv2 tabular-nums">'+esc(pcFmt(v,pcMetric))+'</span></div>';
+var metricLab=pcMetric==="avg"?loc("打擊率","AVG"):pcMetric==="rbi"?loc("打點","RBI"):loc("安打","Hits");
+return '<button type="button" class="pc-rank-row'+(cur2?" cur":"")+'" data-player="'+all.indexOf(x)
++'" aria-label="'+esc(loc("聽個人介紹："+x.name+"，"+metricLab+" "+pcFmt(v,pcMetric),"Listen: "+x.name+", "+metricLab+" "+pcFmt(v,pcMetric)))+'">'
++'<span class="rn">'+esc(x.name)+'</span>'
++'<span class="track" aria-hidden="true"><span class="fill" style="width:'+Math.max(3,v/rmax*100)+'%"></span></span>'
++'<span class="rv2 tabular-nums">'+esc(pcFmt(v,pcMetric))+'</span></button>';
 }).join(""):'<p class="pc-note">'+loc("此區間無已公布數據，NA。","No published data in this range. NA.")+'</p>';
 function segBtn(m,lab){return '<button data-pcmetric="'+m+'" aria-pressed="'+(pcMetric===m)+'">'+esc(lab)+'</button>';}
 var rankCard='<div class="pc-card"><h2>'+loc("精選排名 Top 10","Top 10 ranking")+'</h2>'
 +'<div class="pc-seg" role="group" aria-label="'+esc(loc("排名指標","Ranking metric"))+'">'
 +segBtn("h",loc("安打 H","Hits"))+segBtn("avg",loc("打擊率 AVG","AVG"))+segBtn("rbi",loc("打點 RBI","RBI"))+'</div>'
 +'<div class="pc-rank">'+rankRows+'</div>'
-+'<p class="pc-note">'+loc("本場已公布數據前 10 名；深寶藍為目前球員，NA 不列入排名、不補 0。","Top 10 published players in this game; the current player is shown in deep blue; NA values are excluded.")+'</p></div>';
++'<p class="pc-note">'+loc("本場已公布數據前 10 名；點任一列聽該球員個人介紹。深寶藍為目前球員，NA 不列入排名、不補 0。","Top 10 published players in this game; tap a row to hear that player introduced. The current player is shown in deep blue; NA values are excluded.")+'</p></div>';
 var right='<div class="pc-right">'
 +'<div class="pc-card"><h2>'+loc("逐場安打 vs 台灣隊逐場得分","Hits by game vs Taiwan runs")+'</h2>'
 +'<div class="pc-chart"><canvas id="pcLineChart" role="img" aria-label="'+esc(loc(r.name+"逐場安打與台灣隊逐場得分雙折線；未點名場次為 NA","Hits by game versus Taiwan runs"))+'"></canvas>'
@@ -5863,15 +5888,16 @@ return '<article class="country"><h3>'+esc(lang==="en"?c.enName:c.name)+' <span 
 +'<li>WBSC 賽事紀錄（荷蘭 6 安、台灣隊失誤 1、Dirk 3 安）依 WBSC 新聞與 box score；未公布的逐人成績寫 NA</li><li>其他 7 國本屆紀錄：義大利、英國、荷蘭、古巴、捷克有公布；美國為參賽公告；巴基斯坦未公布賽後數據</li>'
 +'<li>其他場次比分、安打、點名表現出自 WBSC 報導；銅牌戰 9 比 2 見英國棒球協會報導</li>'
 +'<li>AVG 只在同時公布打數與安打時計算</li>'
-+'<li>荷蘭場以外四場紀錄表已補上（第 2 頁本場紀錄表、第 8 頁其他四場紀錄表）：巴基斯坦 8:3、義大利 0:8、古巴 0:8、英國 2:9，依 WBSC 與對手協會報導整理；失誤總數、逐局完整比分、打擊落點未公布，寫 NA，不補造逐打席</li>'
++'<li>荷蘭場以外四場沒有上交紀錄表數據，維持灰階鎖定、收下拉待補充：巴基斯坦 8:3、義大利 0:8、古巴 0:8、英國 2:9；只有荷蘭戰可以點。失誤總數、逐局完整比分、打擊落點未公布，寫 NA</li>'
 +'<li>第三屆 WBSC 盲人棒球國際盃，2026 年 9 月 30 日至 10 月 3 日，義大利 Castiglione della Pescaia，八國參賽，台灣隊首度參賽拿下第四名</li></ul></details></div>'
 +'<div class="grid" style="align-content:start">'
 +'<div class="card"><h2>下載</h2><div class="btnrow" style="margin-top:0">'
 +'<button class="btn oppb" id="dlTranscript">下載文字稿</button>'
 +'<button class="btn" id="dlData">下載數據</button>'
 +'</div></div>'
-+'<div class="card"><h2>場次</h2><p style="color:var(--muted);margin:.2rem 0">五場都可切換讀本場紀錄表：</p>'
++'<div class="card"><h2>場次</h2><p style="color:var(--muted);margin:.2rem 0">只有荷蘭戰可切換讀本場紀錄表；其他四場待補充數據，灰階鎖定：</p>'
 +'<div class="chips" style="margin-top:.6rem">'+GAMES.map(function(x,i){
+if(!gameReady(x))return '<span class="chip pending" aria-disabled="true">vs '+esc(x.opp.name)+' <b>'+x.final.tpe+':'+x.final.opp+'</b> · 待補充數據</span>';
 return '<button class="chip" data-pick="'+i+'" aria-pressed="'+(i===sel)+'">vs '+esc(x.opp.name)+' <b>'+x.final.tpe+':'+x.final.opp+'</b></button>';}).join("")
 +'</div></div>'
 +'</div></div>'
@@ -6903,8 +6929,11 @@ var PHRASES=[
 ["本屆逐場安打折線","hits by game this tournament"],["號",""],
 ];
 PHRASES.push(
-["本場紀錄表","Game record table"],["其他四場紀錄表（WBSC 報導整理）","Record tables for the other four games (from WBSC reports)"],
-["打開本場紀錄表","Open record table"],["聽個人介紹","Listen to this player"],["點我聽個人介紹","Tap to hear this player"],
+["本場紀錄表","Game record table"],["其他四場 · 待補充數據","Other four games · Data to come"],["點開讀比分與已公布紀錄","Tap to read scores and published records"],["紀錄表 · 待補充數據","Record table · Data to come"],
+["巴基斯坦、義大利、古巴、英國四場沒有上交紀錄表數據，維持灰階鎖定、收下拉待補充；只有荷蘭戰可以點。下方是已公布的比分與紀錄摘要，未公布寫","Pakistan, Italy, Cuba and Great Britain have no submitted scorebook data yet and stay greyed out, locked, in this dropdown; only the Netherlands game opens. Below are the published scores and record summaries; unpublished numbers show"],["，不是可點的紀錄表。",". These are not clickable record tables."],
+["荷蘭場逐打席原表；其他四場待補充數據，灰階鎖定。回到首頁再選第二區 →","Netherlands play-by-play scorebook; the other four games are greyed out, data to come. Back to the cover to pick Section 2 →"],
+["只有荷蘭戰可切換讀本場紀錄表；其他四場待補充數據，灰階鎖定：","Only the Netherlands game opens its record table; the other four are greyed out, data to come:"],
+["荷蘭場以外四場沒有上交紀錄表數據，維持灰階鎖定、收下拉待補充：巴基斯坦 8:3、義大利 0:8、古巴 0:8、英國 2:9；只有荷蘭戰可以點。失誤總數、逐局完整比分、打擊落點未公布，寫 NA","The four games other than the Netherlands have no submitted scorebook data and stay greyed out, locked, in the dropdown: Pakistan 8:3, Italy 0:8, Cuba 0:8, Great Britain 2:9; only the Netherlands game opens. Error totals, full line scores and hit locations were not published: NA"],["聽個人介紹","Listen to this player"],["點我聽個人介紹","Tap to hear this player"],
 ["本場點名球員（點名字聽個人介紹）","Players named in this game (tap a name to hear them)"],
 ["台灣全隊十一人名單（點名字聽個人介紹）","Taiwan roster, 11 players (tap a name to hear them)"],
 ["語音介紹這位球員","Listen to this player"],["WBSC 報導點名","Named in WBSC report"],
@@ -6949,14 +6978,14 @@ if(enVoice)return "Cover. Taiwan at the 3rd WBSC Blind Baseball International Cu
 +"Hits by game: Pakistan 18, Italy 3, Netherlands 14, Cuba 1, and Great Britain 7. "
 +"The guide has four parts: 01 how to use this dashboard, 02 the five games, 03 Section 1, Taiwan Games, with nine pages, and 04 Section 2, the Taiwan Scorebook. "
 +"The last page is the statement and feedback form, which takes about one minute to complete. "
-+"All five games open their record table: Netherlands play by play, and Pakistan, Italy, Cuba and Great Britain compiled from WBSC reports, NA where unpublished. Tap any player to hear that player introduced. "
++"Only the Netherlands game opens its record table, play by play. Pakistan, Italy, Cuba and Great Britain have no submitted data yet and stay greyed out, locked, in the dropdown. Tap any player to hear that player introduced. "
 +"To switch sections, go back to the cover first, then pick Section 1 or Section 2.";
 return "封面首頁。台灣隊在第三屆 WBSC 盲人棒球國際盃，2 勝 3 敗，第四名。"
 +"儀表板核心數字：全隊打擊率 .328，安打 43 支，得分 15 分，失分 28 分。"
 +"五場安打：巴基斯坦 18 支，義大利 3 支，荷蘭 14 支，古巴 1 支，英國 7 支。"
 +"導覽分四區：01 使用方式，02 五場比賽，03 第一區台灣隊賽事，共 9 頁，04 第二區台灣隊紀錄表。"
 +"最後一頁是聲明與回饋，可以填寫表單，約一分鐘。"
-+"五場都可點進去讀本場紀錄表：荷蘭場逐打席，其他四場巴基斯坦、義大利、古巴、英國依 WBSC 報導整理，未公布寫 NA。點任一位球員，就語音介紹那個人。"
++"只有荷蘭戰可以點進去讀本場紀錄表，逐打席紀錄。其他四場巴基斯坦、義大利、古巴、英國沒有上交數據，灰階鎖定、收在下拉待補充。點任一位球員，就語音介紹那個人。"
 +"換區先回到首頁，再選第一區或第二區。";
 }
 if(isExcel())return enVoice?(XL_SPEECH_EN[xlSheet]||XL_SPEECH_EN.record):(XL_SPEECH[xlSheet]||XL_SPEECH.record);
@@ -6975,8 +7004,8 @@ else if(cur===1){var gg=g();extra=(enVoice?"Record table. ":"本場紀錄表。"
 +(enVoice?". Players: ":"。個人成績：")+gg.batting.map(function(b){return b.name+"，"+b.line;}).join(enVoice?"; ":"；")
 +(enVoice?". Defense: ":"。守備記載：")+((enVoice&&gg.defenseEn)?gg.defenseEn:gg.defense).join(enVoice?" ":"");}
 else if(cur===7){extra=enVoice
-?"Record tables for the other four games: Pakistan 8-3, Italy 0-8, Cuba 0-8, Great Britain 2-9, compiled from WBSC reports; NA where unpublished. Tap Open record table on any game to read it in full."
-:"其他四場紀錄表：巴基斯坦 8 比 3、義大利 0 比 8、古巴 0 比 8、英國 2 比 9，依 WBSC 報導整理，未公布寫 NA。點任一場的打開本場紀錄表，讀完整表。";}
+?"The other four games, Pakistan 8-3, Italy 0-8, Cuba 0-8 and Great Britain 2-9, have no submitted scorebook data yet and stay greyed out, locked, in the dropdown; only the Netherlands game opens."
+:"其他四場巴基斯坦 8 比 3、義大利 0 比 8、古巴 0 比 8、英國 2 比 9，沒有上交紀錄表數據，灰階鎖定、收在下拉待補充；只有荷蘭戰可以點。";}
 if(enVoice){
 var pageNamesEn=["Charts overview","Scoring flow and turning points","Team data","Batting highlights and leaders","Defense and baserunning","Player cards","Key play-by-play","Nations and records","Statement and feedback"];
 return "Taiwan Games, page "+(cur+1)+", "+pageNamesEn[cur]+". "+(items.length?items.join(". ")+". ":"")+extra;
@@ -6985,7 +7014,7 @@ return verLabel()+"，第 "+(cur+1)+" 頁，"+PAGES[cur].name+"。"+(items.lengt
 }
 var speaking=false,pointRead=false,chosenVoiceLang="zh-TW",lastZhVoiceLang="zh-TW",speakToken=0,readingEl=null;
 /* 後台預設挑聲（不顯示）：只在選好的語言裡挑，優先清亮的聲音，避開低沉的聲音 */
-var PREFERRED_RE=/mei-?jia|美佳|hsiaochen|曉臻|hsiaoyu|曉雨|ting-?ting|婷婷|sin-?ji|善怡|xiaoxiao|曉曉|xiaoyi|曉伊|yaoyao|瑤瑤|huihui|慧慧|yating|雅婷|yunxia|雲霞|aria|jenny|samantha|zira|susan|hazel|karen|moira|tessa|fiona|serena|veena/i;
+var PREFERRED_RE=/mei-?jia|美佳|hsiaochen|曉臻|hsiaoyu|曉雨|ting-?ting|婷婷|sin-?ji|善怡|tracy|xiaoxiao|曉曉|xiaoyi|曉伊|yaoyao|瑤瑤|huihui|慧慧|yating|雅婷|yunxia|雲霞|aria|jenny|samantha|zira|susan|hazel|karen|moira|tessa|fiona|serena|veena/i;
 var AVOID_RE=/yun-?jhe|雲哲|kangkang|康康|yunyang|雲揚|yunjian|雲健|yunxi|雲希|yunye|雲野|danny|zhiwei|志偉|liwei|david|daniel|alex|fred/i;
 function voiceLangName(code){
 return code==="zh-HK"?loc("港語","Cantonese"):code==="en"?loc("英文","English"):loc("台灣語","Taiwan Mandarin");
@@ -6995,15 +7024,24 @@ return code==="en"?"en-US":code==="zh-HK"?"zh-HK":"zh-TW";
 }
 function voiceMatches(v,code){
 var l=(v.lang||"").toLowerCase().replace(/_/g,"-");
-if(code==="en")return l==="en"||l.indexOf("en-")===0;
-if(code==="zh-HK")return l==="zh-hk"||l==="zh-hant-hk"||l.indexOf("yue")===0||/cantonese|粵語|廣東話/i.test(v.name||"");
-return l==="zh-tw"||l==="cmn-tw"||l==="zh-hant-tw"||l==="cmn-hant-tw";
+var n=(v.name||"").toLowerCase();
+var isHK=l==="zh-hk"||l==="zh-hant-hk"||l.indexOf("yue")===0||/cantonese|粵語|廣東話|sin-?ji|善怡|hong kong|香港/.test(n);
+var isTW=l==="zh-tw"||l==="cmn-tw"||l==="zh-hant-tw"||l==="cmn-hant-tw"||l==="zh-hant"||l==="cmn-hant"
+||/mei-?jia|美佳|hsiao-?chen|曉臻|hsiao-?yu|曉雨|ting-?ting|婷婷|ya-?ting|雅婷|taiwan|臺灣|台灣/.test(n);
+if(code==="en")return l==="en"||l.indexOf("en-")===0||(/english|英文/.test(n)&&!/chinese|中文|cantonese|粵/.test(n));
+if(code==="zh-HK")return isHK&&!isTW;
+return isTW&&!isHK;
 }
 function voiceScore(v,code){
 if(!voiceMatches(v,code))return -999;
 var n=v.name||"",l=(v.lang||"").toLowerCase(),s=0;
 if(code==="en"&&l==="en-us")s+=200;
 if(code==="en"&&l!=="en-us")s-=20;
+if(code==="zh-TW"&&(l==="zh-tw"||l==="zh-hant-tw"||l==="cmn-tw"||l==="cmn-hant-tw"))s+=40;
+if(code==="zh-TW"&&(l==="zh-hant"||l==="cmn-hant"))s+=12;
+if(code==="zh-HK"&&(l==="zh-hk"||l==="zh-hant-hk"||l.indexOf("yue")===0))s+=40;
+if(code==="zh-TW"&&/mei-?jia|美佳|hsiao|曉臻|曉雨|ting-?ting|婷婷/.test(n.toLowerCase()))s+=30;
+if(code==="zh-HK"&&/sin-?ji|善怡|cantonese|粵語|廣東話/.test(n.toLowerCase()))s+=30;
 if(code==="zh-TW"&&/國語|臺灣|台灣/.test(n))s+=18;
 if(code==="zh-HK"&&/hong kong|香港|粵|廣東|cantonese/i.test(n))s+=18;
 if(PREFERRED_RE.test(n))s+=70;
@@ -7055,7 +7093,7 @@ if(readingEl){readingEl.classList.remove("reading-now");readingEl=null;}
 }
 var recordedPlaying=false;
 var speechWatch=null,speechStartedAt=0,speechExpectedMs=0,speechIdleTicks=0,userPaused=false;
-function stopSpeechWatch(){if(speechWatch){clearInterval(speechWatch);speechWatch=null;}}
+function stopSpeechWatch(){if(speechWatch){clearInterval(speechWatch);speechWatch=null;}if(typeof clearSpeechFail==="function")clearSpeechFail();}
 /* 語音看門狗：utterance 被系統丟掉／Chrome 長句卡住／錄音被中斷時，
    狀態自動歸零，不會假裝還在唸、按鈕卡在停止。使用者自己暫停不算卡住。 */
 function startSpeechWatch(token,expectedMs){
@@ -7085,7 +7123,7 @@ speaking=false;clearReading();syncToggles();stopSpeechWatch();}
 },700);
 }
 function stopCurrent(){
-speakToken++;stopSpeechWatch();userPaused=false;
+speakToken++;stopSpeechWatch();userPaused=false;speechParts=[];speechIdx=0;lastPlayerSpeak=null;
 if("speechSynthesis" in window){speechSynthesis.cancel();try{speechSynthesis.resume();}catch(e){}}
 var au=document.getElementById("voiceAudio");
 if(au&&!au.paused)au.pause();
@@ -7100,13 +7138,15 @@ guide:"assets/audio-guide.mp3",info:"assets/audio-info.mp3",record:"assets/audio
 stats:"assets/audio-stats.mp3",codes:"assets/audio-codes.mp3"};
 function recordedKey(){
 if(lang==="en"&&!isExcel())return null;
-if(isCover())return null; /* 封面改唸更新後文字：五場紀錄表都已補上 */
+if(isCover())return null; /* 封面改唸更新後文字：只有荷蘭戰可點，其他四場待補充 */
 if(isExcel())return xlSheet;
 if(isNed()&&cur<8&&cur!==0&&cur!==5&&cur!==7)return "p"+(cur+1); /* 第1/6/8頁改裝置聲音唸最新內容與個人介紹 */
 return null;
 }
 function playRecorded(key,opts){
 opts=opts||{};
+if(chosenVoiceLang!=="zh-TW")return false; /* 港語／英文不播台灣語錄音，改裝置聲音 */
+unlockAudio();
 var au=document.getElementById("voiceAudio");
 if(!au||!RECORDED[key])return false;
 if("speechSynthesis" in window)speechSynthesis.cancel();
@@ -7187,60 +7227,103 @@ function splitSpeech(text){
 var parts=String(text).match(/[^。！？.!?；;]+[。！？.!?；;]?/g)||[String(text)];
 return parts.map(function(x){return x.trim();}).filter(Boolean);
 }
+var speechParts=[],speechIdx=0,speechOpts=null,speechVoice=null,speechStarted=false,speechFailTimer=null;
+var audioUnlocked=false,audioCtx=null,lastPlayerSpeak=null;
+/* 首次手勢同步解鎖音訊與 TTS，避免 iOS 靜音；之後每次發聲都在 click 當下同步 speak，不延遲 */
+function unlockAudio(){
+try{
+var AC=window.AudioContext||window.webkitAudioContext;
+if(AC){
+if(!audioCtx)audioCtx=new AC();
+if(audioCtx.state==="suspended")audioCtx.resume();
+if(!audioUnlocked){
+var buf=audioCtx.createBuffer(1,1,22050),src=audioCtx.createBufferSource();
+src.buffer=buf;src.connect(audioCtx.destination);src.start(0);
+audioUnlocked=true;
+}
+}
+}catch(e){}
+try{if("speechSynthesis" in window){speechSynthesis.getVoices();speechSynthesis.resume();}}catch(e){}
+}
+document.addEventListener("pointerdown",unlockAudio,true);
+document.addEventListener("touchend",unlockAudio,{capture:true,passive:true});
+function clearSpeechFail(){if(speechFailTimer){clearTimeout(speechFailTimer);speechFailTimer=null;}}
+function armSpeechFail(token){
+clearSpeechFail();speechStarted=false;
+speechFailTimer=setTimeout(function(){
+if(token!==speakToken||userPaused||speechStarted)return;
+if("speechSynthesis" in window&&speechSynthesis.speaking){speechStarted=true;return;}
+/* 1.8 秒沒開始播：明說改用 Safari／Chrome，不默默還原成沒事 */
+var msg=loc("語音沒有開始播。這台裝置的瀏覽器可能不支援點讀語音，請改用 Safari 或 Chrome 再點一次。",
+"Speech did not start. This browser may not support tap-to-read speech; please try Safari or Chrome and tap again.");
+try{if("speechSynthesis" in window)speechSynthesis.cancel();}catch(e){}
+stopSpeechWatch();speaking=false;speechParts=[];speechIdx=0;clearReading();syncToggles();
+var el=document.getElementById("voiceStatus");if(el)el.textContent=msg;
+announce(msg);
+},1800);
+}
+function finishSpeech(token){
+if(token!==speakToken)return;
+stopSpeechWatch();userPaused=false;speaking=false;speechParts=[];speechIdx=0;
+clearReading();syncToggles();updateVoiceStatus();
+if(speechOpts&&speechOpts.onDone)speechOpts.onDone();
+}
+function speakNextPart(token){
+if(token!==speakToken||userPaused)return;
+if(speechIdx>=speechParts.length){finishSpeech(token);return;}
+var u=new SpeechSynthesisUtterance(speechParts[speechIdx]);
+u.lang=targetVoiceLang(chosenVoiceLang);
+if(speechVoice)u.voice=speechVoice;
+u.rate=chosenVoiceLang==="en"?0.98:0.95;
+u.pitch=1.0;
+u.onstart=function(){if(token===speakToken){speechStarted=true;clearSpeechFail();}};
+u.onboundary=function(){if(token===speakToken){speechStarted=true;clearSpeechFail();}};
+u.onend=function(){if(token!==speakToken||userPaused)return;speechIdx++;speakNextPart(token);};
+u.onerror=function(ev){
+if(token!==speakToken||userPaused)return;
+if(ev&&(ev.error==="interrupted"||ev.error==="canceled"))return;
+speechIdx++;speakNextPart(token);
+};
+speechSynthesis.speak(u);
+}
 function speakText(text,isEn,opts){
 opts=opts||{};
+unlockAudio();
 if(!("speechSynthesis" in window)){announce("此裝置不支援語音播報");updateVoiceStatus();return;}
-var wasBusy=speechSynthesis.speaking||speechSynthesis.pending;
 speechSynthesis.cancel();try{speechSynthesis.resume();}catch(e){}
 var au0=document.getElementById("voiceAudio");
 if(au0&&!au0.paused)au0.pause();
 recordedPlaying=false;userPaused=false;stopSpeechWatch();
 var token=++speakToken;
 var clean=speechNormalize(text,chosenVoiceLang);
-/* 長句再切小段（逗號處優先），避免單句太長被瀏覽器中途卡住 */
+/* 每段約 80 字佇列依序播，不硬切長文；逗號／句號處優先斷 */
 var parts=[];
 splitSpeech(clean).forEach(function(seg){
-while(seg.length>170){
-var cut=Math.max(seg.lastIndexOf("，",170),seg.lastIndexOf("、",170),seg.lastIndexOf(",",170),seg.lastIndexOf("：",170));
-if(cut<60)cut=170;
+while(seg.length>80){
+var cut=Math.max(seg.lastIndexOf("，",80),seg.lastIndexOf("、",80),seg.lastIndexOf(",",80),
+seg.lastIndexOf("：",80),seg.lastIndexOf(":",80),seg.lastIndexOf("；",80),seg.lastIndexOf(";",80),
+seg.lastIndexOf(" ",80));
+if(cut<30)cut=80;
 parts.push(seg.slice(0,cut+1).trim());seg=seg.slice(cut+1).trim();
 }
 if(seg)parts.push(seg);
 });
 parts=parts.filter(Boolean);
-if(!parts.length){speaking=false;clearReading();syncToggles();updateVoiceStatus();return;}
+if(!parts.length){speaking=false;speechParts=[];clearReading();syncToggles();updateVoiceStatus();return;}
+speechParts=parts;speechIdx=0;speechOpts=opts;speechVoice=pickVoice();
 speaking=!opts.quiet;
 if(!opts.point)voiceOn=true;
 if(opts.el){clearReading();readingEl=opts.el;readingEl.classList.add("reading-now");}
 else clearReading();
 syncToggles();updateVoiceStatus();
-var voice=pickVoice();
 if(speaking)startSpeechWatch(token,clean.length*(chosenVoiceLang==="en"?150:540)+7000);
-var speakAll=function(){
-if(token!==speakToken)return;
-parts.forEach(function(part,i){
-var u=new SpeechSynthesisUtterance(part);
-u.lang=targetVoiceLang(chosenVoiceLang);
-if(voice)u.voice=voice;
-u.rate=chosenVoiceLang==="en"?0.98:0.95;
-u.pitch=1.0;
-if(i===parts.length-1){
-u.onend=u.onerror=function(){
-if(token!==speakToken)return;
-stopSpeechWatch();userPaused=false;
-speaking=false;clearReading();syncToggles();
-if(opts.onDone)opts.onDone();
-};
-}
-speechSynthesis.speak(u);
-});
-};
-/* 打斷上一段時 cancel 後立刻 speak 在部分手機會被丟掉，稍等再唸；
-   第一次唸（沒在忙）直接唸，保留使用者手勢授權。連點以 token 擋舊段。 */
-if(wasBusy)setTimeout(speakAll,70);else speakAll();
+armSpeechFail(token);
+speakNextPart(token); /* click 當下同步發聲：不 setTimeout 延遲，連點第二位也立刻換人唸 */
 }
 function speak(){
-if(!isCover()&&!isExcel()&&cur===5){speakPlayer(playerIdx);return;}
+if(!isCover()&&!isExcel()&&cur===5){
+if(lastPlayerSpeak&&lastPlayerSpeak.idx===playerIdx&&Date.now()-lastPlayerSpeak.at<2000)return;
+speakPlayer(playerIdx);return;}
 var key=chosenVoiceLang==="zh-TW"?recordedKey():null;
 if(key&&playRecorded(key))return;
 speakText(pageSpeechText(),chosenVoiceLang==="en");
@@ -7306,6 +7389,7 @@ function speakPlayer(idx){
 var game=g(),r=game.batting[idx===undefined?playerIdx:idx];
 if(!r)return;
 voiceOn=true;
+lastPlayerSpeak={idx:(idx===undefined?playerIdx:idx),at:Date.now()};
 announce(loc("正在介紹：","Introducing: ")+r.name);
 speakText(playerSpeechText(game,r),chosenVoiceLang==="en");
 }
@@ -7320,14 +7404,87 @@ else{userPaused=true;au.pause();announce(loc("已暫停。按繼續播報接著�
 syncToggles();return;
 }
 if(speaking&&"speechSynthesis" in window){
-if(speechSynthesis.paused||userPaused){userPaused=false;speechSynthesis.resume();announce(loc("繼續播報。","Resumed."));}
-else{userPaused=true;speechSynthesis.pause();announce(loc("已暫停。按繼續播報接著聽。","Paused. Press Resume to continue."));}
+if(userPaused){
+/* 繼續：從暫停記住的那一段重新唸，不靠 resume 卡死 */
+userPaused=false;
+var token=++speakToken;
+var remain=speechParts.slice(speechIdx).join("").length;
+startSpeechWatch(token,remain*(chosenVoiceLang==="en"?150:540)+7000);
+armSpeechFail(token);
+speakNextPart(token);
+announce(loc("繼續播報。","Resumed."));
+}else{
+/* 暫停：記住段落並停止，舊 utterance 事件以 token 擋掉 */
+userPaused=true;speakToken++;stopSpeechWatch();
+try{speechSynthesis.cancel();}catch(e){}
+announce(loc("已暫停。按繼續播報接著聽。","Paused. Press Resume to continue."));
+}
 syncToggles();return;
 }
 announce(loc("現在沒有正在播報。按語音播報開始聽。","Nothing is playing. Press Voice to start."));
 }
 /* ---------------- 點讀：點哪唸哪 ---------------- */
+/* 圖表點讀唸實際數字：標題＋每場／每系列數值，不只唸標題 */
+function chartSpeechText(el){
+if(!el||!el.closest)return "";
+var card=el.closest(".db-card,.pc-card,.card,details.chart-fold");
+var canvas=el.tagName==="CANVAS"?el:(card?card.querySelector("canvas"):null);
+var titleEl=card?card.querySelector("h2,h3,summary"):null;
+var title=titleEl?(titleEl.innerText||titleEl.textContent||"").replace(/\s+/g," ").replace(/點開|Open/g,"").trim():"";
+function withTitle(body){return body?(title&&body.indexOf(title.slice(0,8))<0?title+"。"+body:body):"";}
+if(el.classList&&el.classList.contains("vchart")){
+var vals=el.querySelectorAll(".vcol .vv");
+var labs=el.nextElementSibling&&el.nextElementSibling.classList.contains("vlabs")
+?el.nextElementSibling.querySelectorAll(":scope > span"):[];
+var pairs=[];
+vals.forEach(function(v,i){pairs.push(((labs[i]?(labs[i].innerText||labs[i].textContent||"").replace(/\s+/g," ").trim():"")+" "+(v.textContent||"").trim()).trim());});
+if(pairs.length)return withTitle(pairs.join("、")+"。");
+}
+if(canvas&&canvas.id==="pcLineChart"){
+var game=g(),r=game.batting[playerIdx];
+if(r){
+var base=r.name.replace(/（\d+）$/,"");
+var hv=GAMES.map(function(x){
+var hit=x.batting.filter(function(b){return b.name.replace(/（\d+）$/,"")===base;})[0];
+return loc(x.opp.name,x.opp.en)+" "+(hit&&hit.h!==null&&hit.h!==undefined?hit.h+" "+loc("安打","hits"):"NA");});
+var rv=GAMES.map(function(x){return loc(x.opp.name,x.opp.en)+" "+x.final.tpe+" "+loc("分","runs");});
+return withTitle(loc(r.name+"逐場安打：","Hits by game: ")+hv.join("、")
++"。"+loc("台灣隊逐場得分：","Taiwan runs by game: ")+rv.join("、")+"。");
+}
+}
+if(canvas&&canvas.id==="pcBarLineChart"){
+return withTitle(loc("台灣隊五場安打：巴基斯坦 18、義大利 3、荷蘭 14、古巴 1、英國 7，合計 43 支。累計得分：巴基斯坦後 8、義大利後 8、荷蘭後 13、古巴後 13、英國後 15，終點 15 分。",
+"Taiwan hits by game: Pakistan 18, Italy 3, Netherlands 14, Cuba 1, Great Britain 7; 43 total. Cumulative runs: 8, 8, 13, 13, 15."));
+}
+if(canvas&&canvas.id==="dbLineChart"){
+return withTitle(loc("逐場累計：巴基斯坦後得分 8、失分 3；義大利後得分 8、失分 11；荷蘭後得分 13、失分 11；古巴後得分 13、失分 19；英國後得分 15、失分 28。終點得分 15、失分 28。",
+"Cumulative by game: after Pakistan 8 scored and 3 allowed; Italy 8 and 11; Netherlands 13 and 11; Cuba 13 and 19; Great Britain 15 and 28."));
+}
+if(canvas){var aria=canvas.getAttribute("aria-label")||"";if(aria)return withTitle(aria);}
+var svg=el.tagName==="SVG"?el:(card?card.querySelector("svg[role='img']"):null);
+if(svg){var saria=svg.getAttribute("aria-label")||"";if(saria&&/\d/.test(saria))return withTitle(saria);}
+if(card){var body=(card.innerText||card.textContent||"").replace(/\s+/g," ").trim();if(body)return body;}
+return "";
+}
 function readableText(el){
+/* KPI 整卡：指標名＋數值＋說明 */
+var kpiEl=el.closest?el.closest(".db-kpi,.pc-kpi,.kpi,.kpi-cell,.stat,.metric"):null;
+if(kpiEl){
+var lab=kpiEl.querySelector(".lab"),val=kpiEl.querySelector(".val,.rv"),note=kpiEl.querySelector(".note,.tag2");
+var kparts=[lab,val,note].map(function(x){return x?(x.innerText||x.textContent||"").replace(/\s+/g," ").trim():"";}).filter(Boolean);
+if(kparts.length)return kparts.join("，");
+return (kpiEl.innerText||kpiEl.textContent||"").replace(/\s+/g," ").trim();
+}
+/* 裝飾圖示（國旗等）點到時唸所在按鈕，不唸整張卡 */
+if(el.tagName==="SVG"&&el.getAttribute("aria-hidden")==="true"){
+var btn=el.closest("button,a");
+if(btn)return (btn.getAttribute("aria-label")||btn.innerText||btn.textContent||"").replace(/\s+/g," ").trim();
+}
+var chartCard=el.closest?el.closest(".db-card,.pc-card,.card,details.chart-fold"):null;
+var isChartEl=el.closest&&el.closest("canvas,svg,.vchart,.db-chart,.pc-chart");
+var isChartHead=(/^H[1-4]$/.test(el.tagName)||el.tagName==="SUMMARY")&&chartCard
+&&chartCard.querySelector("canvas,svg[role='img'],.vchart");
+if(isChartEl||isChartHead){var ct=chartSpeechText(el);if(ct)return ct;}
 var t="";
 var aria=el.getAttribute?el.getAttribute("aria-label"):"";
 var inner=(el.innerText||el.textContent||"").replace(/\s+/g," ").trim();
@@ -7360,10 +7517,25 @@ t=t.replace(/\bNA\b/g,chosenVoiceLang==="en"?"not published":"未公布");
 if(el.tagName==="TD"||el.tagName==="TH"){
 var row=el.closest("tr"),table=el.closest("table"),ctx=[];
 if(table&&row&&el.tagName==="TD"){
-var head=table.querySelectorAll("thead th")[el.cellIndex];
-if(head&&head.textContent.trim())ctx.push(head.textContent.trim());
-var first=row.querySelector("th,td");
-if(first&&first!==el&&first.textContent.trim())ctx.push(first.textContent.trim().slice(0,80));
+/* 正確欄名：以視覺欄位（計入 colspan）對表頭；跨欄格只用列名 */
+if(!el.colSpan||el.colSpan===1){
+var visualCol=0;
+for(var ci=0;ci<row.cells.length&&row.cells[ci]!==el;ci++)visualCol+=row.cells[ci].colSpan||1;
+var headRow=table.querySelector("thead tr");
+var headCell=null;
+if(headRow){
+var acc=0;
+for(var hi=0;hi<headRow.cells.length;hi++){
+var span=headRow.cells[hi].colSpan||1;
+if(visualCol>=acc&&visualCol<acc+span){headCell=headRow.cells[hi];break;}
+acc+=span;
+}
+}
+if(headCell&&headCell.textContent.trim())ctx.push(headCell.textContent.replace(/\s+/g," ").trim());
+}
+var rowHead=row.querySelector("th[scope='row'],th,td");
+if(rowHead&&rowHead!==el&&rowHead.textContent.trim())
+ctx.push(rowHead.textContent.replace(/\s+/g," ").trim().slice(0,60));
 }
 if(ctx.length)t=ctx.join("，")+"："+t;
 }
@@ -7395,7 +7567,7 @@ if(t.closest("#voiceBtn")&&(speaking||voiceOn))return;
 e.preventDefault();e.stopPropagation();
 if(e.stopImmediatePropagation)e.stopImmediatePropagation();
 var playerBtn=t.closest("[data-player]");
-if(playerBtn&&!isExcel()&&!isCover()){
+if(playerBtn&&!isExcel()){
 var pIdx=Number(playerBtn.dataset.player),pGame=g(),pRow=pGame.batting[pIdx];
 if(pRow){
 if(speaking&&readingEl===playerBtn){stopCurrent();announce(loc("已停止。","Stopped."));return;}
@@ -7404,22 +7576,16 @@ speakText(playerSpeechText(pGame,pRow)+(chosenVoiceLang==="en"?". Tap-to-read is
 return;
 }
 }
-var el=t.closest("h1,h2,h3,h4,p,li,td,th,button,a,summary,figcaption,figure,img,canvas,svg,dt,dd,input,select,label,article,section,table,ul,ol,.kpi,.play,.stat,.chip,.cover-row,.card,[aria-label]");
+var el=t.closest("h1,h2,h3,h4,p,li,td,th,button,a,summary,figcaption,figure,img,canvas,svg,dt,dd,input,select,label,article,section,table,ul,ol,.kpi,.db-kpi,.pc-kpi,.kpi-cell,.stat,.metric,.play,.chip,.cover-row,.cover-feat,.cover-hero,.db-opp,.db-card,.pc-card,.card,.vchart,.bar-row,[aria-label]");
 if(!el&&(t.innerText||"").trim())el=t;
 if(!el){announce(loc("這裡沒有文字。點內容哪裡，就唸哪裡。","No text here. Tap the content to hear it."));return;}
 var text=readableText(el);
-/* 點到大卡片裡的小字時唸小字本身，不整卡唸到停不下來 */
-var own=(t.innerText||"").replace(/\s+/g," ").trim();
-if(text.length>1600&&own.length>=2&&own.length<=1600&&t!==el)text=own;
 if(!text){announce(loc("這裡沒有文字。點內容哪裡，就唸哪裡。","No text here. Tap the content to hear it."));return;}
 if(speaking&&readingEl===el){stopCurrent();announce(loc("已停止。","Stopped."));return;}
 var isEn=(lang==="en"&&!isExcel());
-var spoken=text,truncated=false;
-if(spoken.length>1600){spoken=spoken.slice(0,1600);truncated=true;}
+/* 長文不硬切：speakText 以約 80 字一段佇列依序唸完 */
+var spoken=text;
 if(chosenVoiceLang==="en"&&!isEn)spoken=trText(spoken);
-if(truncated)spoken+=chosenVoiceLang==="en"?"... That is long, so I will stop here for now."
-:chosenVoiceLang==="zh-HK"?"……內容好長，先讀到呢度。"
-:"……內容較長，先唸到這裡。";
 /* 按鈕／連結／展開收起被攔下時，順便告訴使用者怎麼操作 */
 if(el.closest("button,a,summary,input,select,label,[data-goto],[data-fold],[data-dba11y]")){
 spoken+=chosenVoiceLang==="en"?". Tap-to-read is on. To use controls, press the red floating button at the bottom right to turn it off first."
@@ -7638,7 +7804,7 @@ announce(isCover()?"封面首頁。"
 if(voiceOn)speak();
 }
 function pickGame(i){
-if(!gameReady(GAMES[i])){announce(loc("本場紀錄表已補上，點檢視詳情讀完整表。","Record table is in; open View details."));return;}
+if(!gameReady(GAMES[i])){announce(loc("本場紀錄表待補充數據，灰階鎖定；只有荷蘭戰可以點。","This record table has no submitted data yet and stays locked; only the Netherlands game opens."));return;}
 sel=i;playerIdx=0;batState={team:"ALL",q:"",sort:"h-desc"};playState={team:"ALL",inn:"ALL",type:"ALL",seg:0};
 render(false);
 refocus('[data-pick="'+sel+'"][aria-pressed="true"]');
@@ -7662,10 +7828,10 @@ stage.querySelectorAll("[data-pick]").forEach(function(b){
 b.addEventListener("click",function(){pickGame(Number(b.dataset.pick));});});
 stage.querySelectorAll("[data-player]").forEach(function(b){
 b.addEventListener("click",function(){playerIdx=Number(b.dataset.player);
-if(b.dataset.goto){setTimeout(function(){speakPlayer(playerIdx);},90);return;}
+speakPlayer(playerIdx); /* click 當下同步發聲，不延遲；連點第二位立刻換人 */
+if(b.dataset.goto)return;
 render(false);
-refocus('.rosterbtn[data-player="'+playerIdx+'"]');
-speakPlayer(playerIdx);});});
+refocus('.rosterbtn[data-player="'+playerIdx+'"]');});});
 stage.querySelectorAll("[data-seg]").forEach(function(b){
 b.addEventListener("click",function(){speakSegment(Number(b.dataset.seg));});});
 stage.querySelectorAll("[data-act='segprev'],[data-act='segnext']").forEach(function(b){
@@ -7724,7 +7890,7 @@ var bt=document.getElementById("batTeam");
 if(bt)bt.addEventListener("change",function(){batState.team=bt.value;
 document.getElementById("batBody").innerHTML=batBody();translateTree(document.body);});
 var ps=document.getElementById("playerSel");
-if(ps)ps.addEventListener("change",function(){playerIdx=Number(ps.value);render(false);speakPlayer(playerIdx);});
+if(ps)ps.addEventListener("change",function(){playerIdx=Number(ps.value);speakPlayer(playerIdx);render(false);});
 var pt=document.getElementById("plTeam");
 if(pt)pt.addEventListener("change",function(){playState.team=pt.value;
 document.getElementById("playBody").innerHTML=playBody();bindSegButtons();translateTree(document.body);});
@@ -7770,7 +7936,9 @@ if(!e.target.closest(".db-a11y-wrap")){
 document.querySelectorAll(".db-a11y-panel:not([hidden])").forEach(function(pn){pn.hidden=true;});
 document.querySelectorAll("[data-dba11y-toggle]").forEach(function(bt){bt.setAttribute("aria-expanded","false");});}
 var dbs=e.target.closest("[data-dbsel]");
-if(dbs){dbSel=Number(dbs.dataset.dbsel);refreshDashboard();
+if(dbs){var dbi=Number(dbs.dataset.dbsel);
+if(!DASHBOARD_DATA.opponents[dbi].ready){announce(loc("本場待補充數據，灰階鎖定；只有荷蘭戰可以點。","This game has no submitted data yet and stays locked; only the Netherlands game opens."));return;}
+dbSel=dbi;refreshDashboard();
 refocus('[data-dbsel="'+dbSel+'"]');
 var o=DASHBOARD_DATA.opponents[dbSel];
 announce(loc("已連動台灣隊對"+o.name+"：比分 "+o.score[0]+" 比 "+o.score[1]+"。","Showing Taiwan vs "+o.en+"."));
@@ -7792,9 +7960,11 @@ if(c){closeDrawer();setVersion("cover");return;}
 var sh=e.target.closest("[data-sheetnav]");
 if(sh){goSheet(sh.dataset.sheetnav);return;}
 var rg=e.target.closest("[data-recordgo]");
-if(rg){sel=Number(rg.dataset.recordgo);playerIdx=0;batState={team:"ALL",q:"",sort:"h-desc"};playState={team:"ALL",inn:"ALL",type:"ALL",seg:0};go(1);announce(loc("本場紀錄表：台灣隊對"+g().opp.name+"，"+g().final.tpe+" 比 "+g().final.opp+"。","Record table: Taiwan vs "+g().opp.en+"."));return;}
+if(rg){var rgi=Number(rg.dataset.recordgo);
+if(!gameReady(GAMES[rgi])){announce(loc("本場紀錄表待補充數據，灰階鎖定；只有荷蘭戰可以點。","This record table has no submitted data yet and stays locked; only the Netherlands game opens."));return;}
+sel=rgi;playerIdx=0;batState={team:"ALL",q:"",sort:"h-desc"};playState={team:"ALL",inn:"ALL",type:"ALL",seg:0};go(1);announce(loc("本場紀錄表：台灣隊對"+g().opp.name+"，"+g().final.tpe+" 比 "+g().final.opp+"。","Record table: Taiwan vs "+g().opp.en+"."));return;}
 var pg=e.target.closest("[data-pickgo]");
-if(pg){var pi=Number(pg.dataset.pickgo);if(!gameReady(GAMES[pi])){announce(loc("本場紀錄表已補上，點檢視詳情讀完整表。","Record table is in; open View details."));return;}sel=pi;playerIdx=0;go(0);return;}
+if(pg){var pi=Number(pg.dataset.pickgo);if(!gameReady(GAMES[pi])){announce(loc("本場紀錄表待補充數據，灰階鎖定；只有荷蘭戰可以點。","This record table has no submitted data yet and stays locked; only the Netherlands game opens."));return;}sel=pi;playerIdx=0;go(0);return;}
 var t=e.target.closest("[data-goto]");
 if(t)go(Number(t.dataset.goto));
 });
