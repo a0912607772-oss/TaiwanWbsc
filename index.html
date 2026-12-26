@@ -8,7 +8,7 @@
 <title>台灣盲棒｜第三屆 WBSC 盲人棒球國際盃</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 :root{
@@ -4191,6 +4191,129 @@ line-height:1.8;padding:1.1rem;border:2.5px dashed var(--line);border-radius:24p
 .cmp-vote-btn{min-height:78px}
 .cmp-bar-row{grid-template-columns:minmax(82px,auto) 1fr minmax(74px,auto);font-size:.98rem}
 }
+
+/* ============================================================
+   第三區復古電影風（2026-12-26 使用者定：1970 手繪大色塊）
+   紅 #C1271B／米白 #F7ECD2／金 #D9A441／黑 #14100C 四色，
+   粗黑線、硬陰影、放射光芒、襯線大標；輕鬆可愛說故事不變，
+   白話文案、數字、其他四場鎖定、第二區紀錄表全部不動。
+   只換裝：首頁第三區入口＋第三區本頁，其他區不受影響。
+   ============================================================ */
+.zone3{border:4px solid #14100C;border-radius:10px;color:#FFF9EA;
+background:repeating-conic-gradient(from -90deg at 88% 50%,rgba(217,164,65,.28) 0 7deg,transparent 7deg 14deg),#C1271B;
+box-shadow:7px 7px 0 #14100C}
+.zone3 .zone-no{background:#D9A441;border:3.5px solid #14100C;color:#14100C;border-radius:50%;
+font-family:"Noto Serif TC",serif;box-shadow:3px 3px 0 #14100C}
+.zone3 .zone-tx b{color:#FFF9EA;font-family:"Noto Serif TC",serif;letter-spacing:.02em}
+.zone3 .zone-tx small{color:#F7ECD2}
+.zone3 .zone-go{color:#FFD98A}
+body.reduced .zone3{background:#C1271B!important;box-shadow:none}
+.cmp{--cmp-off:#8A5A00;--cmp-off-deep:#14100C;--cmp-team:#C1271B;--cmp-team-deep:#14100C;
+--cmp-mint:#14100C;--cmp-lemon:#D9A441;
+background:radial-gradient(rgba(20,16,12,.13) 1.6px,transparent 1.7px) 0 0/22px 22px,#F7ECD2;
+color:#14100C;border:5px solid #14100C;border-radius:14px;
+box-shadow:10px 10px 0 #C1271B;padding:1.4rem 1.3rem 1.6rem}
+body.light .cmp{--cmp-off:#8A5A00;--cmp-team:#C1271B;--cmp-mint:#14100C;--cmp-lemon:#D9A441}
+.cmp h1{font-family:"Noto Serif TC",serif;font-weight:900;color:#14100C;
+font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.25;letter-spacing:.01em}
+.cmp h1 .k,body.light .cmp h1 .k{display:inline-block;background:#14100C;color:#FFD98A;
+padding:.08em .45em;border:3.5px solid #14100C;border-radius:6px;transform:rotate(-1.2deg);
+box-shadow:5px 5px 0 #C1271B;font-size:.62em}
+.cmp-ball{width:58px;height:58px;filter:drop-shadow(3px 3px 0 #14100C)}
+.cmp-lede{color:#3D2E1B;font-weight:700;font-size:1.16rem}
+.cmp-lede b{color:#C1271B}
+.cmp-hero{border:4.5px solid #14100C;border-radius:12px;color:#FFF9EA;
+background:repeating-conic-gradient(from -90deg at 16% 50%,rgba(217,164,65,.34) 0 8deg,transparent 8deg 16deg),#C1271B;
+box-shadow:8px 8px 0 #14100C;padding:1.3rem 1.4rem}
+.cmp-hero .big2,body.light .cmp-hero .big2{color:#FFF9EA;font-family:"Noto Serif TC",serif;
+text-shadow:5px 5px 0 #14100C}
+.cmp-hero .big2 small,body.light .cmp-hero .big2 small{color:#FFD98A;text-shadow:none}
+.cmp-hero p{color:#FFF9EA}
+.cmp-hero p b,body.light .cmp-hero p b{color:#FFD98A}
+.cmp-src-card{border:3.5px solid #14100C;border-radius:10px;background:#FFF9EA;box-shadow:5px 5px 0 #14100C}
+.cmp-src-card.off{border-color:#14100C}.cmp-src-card.team{border-color:#14100C;background:#14100C}
+.cmp-src-card.off b{color:#8A5A00}.cmp-src-card.team b{color:#FFD98A}
+.cmp-src-card span{color:#4A3B28}.cmp-src-card.team span{color:#F7ECD2}
+.cmp-sec{border:4px solid #14100C;border-radius:12px;background:#FFF9EA;box-shadow:7px 7px 0 #D9A441}
+.cmp-sec:nth-of-type(even){box-shadow:7px 7px 0 #C1271B}
+.cmp-sec>h2{font-family:"Noto Serif TC",serif;font-weight:900;color:#14100C;font-size:1.55rem}
+.cmp-sec>.cmp-note,.cmp-note{color:#4A3B28}
+.cmp-sticker,body.light .cmp-sticker{background:#D9A441;color:#14100C;border:3px solid #14100C;
+border-radius:6px;box-shadow:3.5px 3.5px 0 #14100C;font-family:"Noto Sans TC",sans-serif}
+.cmp-sticker.mint,body.light .cmp-sticker.mint{background:#14100C;color:#FFD98A;border-color:#14100C}
+.cmp-sticker.pink{background:#C1271B;color:#FFF9EA;border-color:#14100C}
+.cmp-same li{border:3.5px solid #14100C;border-radius:10px;background:#F7ECD2;color:#14100C;
+box-shadow:4.5px 4.5px 0 #14100C}
+.cmp-same li:nth-child(even){background:#14100C;color:#FFF9EA}
+.cmp-item{color:#14100C;font-family:"Noto Serif TC",serif}
+.cmp-item small{color:#4A3B28}
+.cmp-val{border:3.5px solid #14100C;border-radius:10px;box-shadow:4.5px 4.5px 0 #14100C}
+.cmp-val.off{background:#D9A441}.cmp-val.off .cmp-src,.cmp-val.off b{color:#14100C}
+.cmp-val.team{background:#C1271B}.cmp-val.team .cmp-src{color:#F7ECD2}.cmp-val.team b{color:#FFF9EA}
+.cmp-row.diff .cmp-val{background:#D9A441}.cmp-row.diff .cmp-val.team{background:#C1271B}
+.cmp-verdict{border:3.5px solid #14100C;border-radius:10px;font-family:"Noto Serif TC",serif}
+.cmp-verdict.same,body.light .cmp-verdict.same{background:#14100C;color:#FFD98A;border-color:#14100C}
+.cmp-verdict.diff{background:#FFF9EA;color:#C1271B;border-color:#14100C;box-shadow:4.5px 4.5px 0 #C1271B}
+.cmp-card,.cmp-game{border:3.5px solid #14100C;border-radius:10px;background:#F7ECD2;color:#14100C;
+box-shadow:5px 5px 0 #14100C}
+.cmp-card:nth-child(2n){transform:rotate(.5deg)}
+.cmp-card:nth-child(2n+1){transform:rotate(-.5deg)}
+.cmp-card h3,.cmp-game h3{font-family:"Noto Serif TC",serif;color:#C1271B}
+.cmp-game h3 small{color:#4A3B28}
+.cmp-card p,.cmp-card li{color:#14100C}
+.cmp-card .hl,body.light .cmp-card .hl{color:#C1271B}
+.cmp-eq .off{color:#8A5A00}.cmp-eq .team{color:#C1271B}
+.cmp-game .cmp-locked,body.light .cmp-game .cmp-locked{border:3px dashed #14100C;border-radius:8px;
+background:#E4DCC8;color:#3D2E1B}
+.cmp-vote-btn{border:4px solid #14100C;border-radius:12px;background:#F7ECD2;color:#14100C;
+box-shadow:5px 5px 0 #14100C;font-family:"Noto Serif TC",serif}
+.cmp-vote-btn small{color:#4A3B28}
+.cmp-vote-btn[data-vote="hit"]{background:#D9A441;border-color:#14100C}
+.cmp-vote-btn[data-vote="error"]{background:#C1271B;color:#FFF9EA;border-color:#14100C}
+.cmp-vote-btn[data-vote="error"] small{color:#F7ECD2}
+.cmp-vote-btn[data-vote="both"]{background:#14100C;color:#FFD98A;border-color:#14100C}
+.cmp-vote-btn[data-vote="both"] small{color:#F7ECD2}
+.cmp-vote-btn[aria-pressed="true"],body.light .cmp-vote-btn[aria-pressed="true"]{
+background:#FFF9EA;color:#14100C;border-color:#14100C;
+outline:4px solid #C1271B;outline-offset:2px;box-shadow:6px 6px 0 #C1271B}
+.cmp-vote-btn[aria-pressed="true"] small,body.light .cmp-vote-btn[aria-pressed="true"] small{color:#4A3B28}
+.cmp-track{border:3px solid #14100C;border-radius:6px;background:#FFF9EA;height:34px}
+.cmp-fill{border-radius:0}
+.cmp-fill.hit{background:repeating-linear-gradient(45deg,#D9A441 0 14px,#B9822E 14px 28px)}
+.cmp-fill.error{background:repeating-linear-gradient(45deg,#C1271B 0 14px,#8F1B12 14px 28px)}
+.cmp-fill.both{background:repeating-linear-gradient(45deg,#14100C 0 14px,#4A3B28 14px 28px)}
+.cmp-bar-row{color:#14100C}
+.cmp-form label{color:#14100C}
+.cmp-form input,.cmp-form textarea{background:#FFF9EA;border:3.5px solid #14100C;border-radius:10px;color:#14100C}
+.cmp-form input:focus,.cmp-form textarea:focus{border-color:#C1271B;outline:3px solid #D9A441}
+.cmp-count{color:#4A3B28}
+.cmp-mood{border:3px solid #14100C;border-radius:8px;background:#FFF9EA;color:#14100C;box-shadow:3.5px 3.5px 0 #14100C}
+.cmp-mood[aria-pressed="true"]{background:#14100C;border-color:#14100C;color:#FFD98A;box-shadow:3.5px 3.5px 0 #C1271B}
+.cmp-submit{border:4px solid #14100C;border-radius:10px;background:#C1271B;color:#FFF9EA;
+box-shadow:6px 6px 0 #14100C;font-family:"Noto Serif TC",serif}
+.cmp-form-msg.err,body.light .cmp-form-msg.err{color:#A81E14}
+.cmp-form-msg.ok{color:#14100C}
+.cmp-scope{border:3.5px dashed #14100C;border-radius:10px;background:#F7ECD2;color:#14100C}
+.cmp-post{border:3.5px solid #14100C;border-radius:10px;background:#F7ECD2;color:#14100C;box-shadow:5px 5px 0 #14100C}
+.cmp-post:nth-child(odd){border-color:#14100C}
+.cmp-post:nth-child(even){border-color:#14100C;background:#FFF9EA}
+.cmp-like{border:3px solid #14100C;border-radius:8px;background:#D9A441;color:#14100C}
+.cmp-like[aria-pressed="true"]{background:#C1271B;border-color:#14100C;color:#FFF9EA}
+.cmp-wall-empty{border:3.5px dashed #14100C;border-radius:10px;color:#4A3B28;background:#FFF9EA}
+.cmp-links a,.cmp-links button{border:3.5px solid #14100C;border-radius:10px;box-shadow:4.5px 4.5px 0 #14100C}
+.cmp-links a{background:#14100C;color:#FFD98A}
+.cmp-links button{background:#D9A441;color:#14100C}
+.cmp .btn{background:#C1271B;border:3.5px solid #14100C;color:#FFF9EA;border-radius:10px;box-shadow:4.5px 4.5px 0 #14100C}
+body.reduced .cmp h1 .k,body.reduced .cmp-card,body.reduced .cmp-sticker{transform:none}
+body.reduced .cmp,body.reduced .cmp-hero{background:#F7ECD2}
+body.reduced .cmp-hero{background:#C1271B}
+@media (max-width:860px){
+.cmp{padding:1.05rem .85rem 1.25rem;box-shadow:6px 6px 0 #C1271B}
+.cmp-hero{box-shadow:5px 5px 0 #14100C}
+.cmp-sec{box-shadow:5px 5px 0 #D9A441}
+.cmp-sec:nth-of-type(even){box-shadow:5px 5px 0 #C1271B}
+.cmp-card:nth-child(n){transform:none}
+}
 </style>
 </head>
 <body>
@@ -5454,9 +5577,9 @@ var cmpWall=[],cmpMood="cheer",cmpLastPost=0,cmpPostSeq=0;
 var CMP_MOODS=[["cheer","加油","Cheering"],["moved","感動","Moved"],["learned","學到了","Learned something"],["story","球場故事","Ballpark story"],["respect","兩份都留著","Keep both records"]];
 var CMP_VOTE_OPTS=[["hit","這場贏得漂亮","台灣隊 5 比 0","A beautiful win","Taiwan 5, Netherlands 0"],["error","那 2 球真好奇","到底哪 2 球呢","Curious about those two plays","Which two plays were they?"],["both","兩份紀錄都想留著","慢慢聊就好","Keep both records","Just chat slowly"]];
 function cmpBallSvg(){
-return '<svg class="cmp-ball" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#FFF7ED" stroke="#FF8FAB" stroke-width="3"/>'
-+'<path d="M12 9c6 8 6 22 0 30M36 9c-6 8-6 22 0 30" stroke="#DC143C" stroke-width="2.6" fill="none" stroke-dasharray="4 3" stroke-linecap="round"/>'
-+'<circle cx="24" cy="24" r="3.2" fill="#FFE66D" stroke="#E5C100" stroke-width="1.6"/></svg>';
+return '<svg class="cmp-ball" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#F7ECD2" stroke="#14100C" stroke-width="3.4"/>'
++'<path d="M12 9c6 8 6 22 0 30M36 9c-6 8-6 22 0 30" stroke="#C1271B" stroke-width="3" fill="none" stroke-dasharray="4 3" stroke-linecap="round"/>'
++'<circle cx="24" cy="24" r="3.4" fill="#D9A441" stroke="#14100C" stroke-width="1.8"/></svg>';
 }
 function cmpVoteChartHtml(){
 var tot=cmpVote.hit+cmpVote.error+cmpVote.both;
