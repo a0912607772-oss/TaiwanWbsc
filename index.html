@@ -4314,6 +4314,237 @@ body.reduced .cmp-hero{background:#C1271B}
 .cmp-sec:nth-of-type(even){box-shadow:5px 5px 0 #C1271B}
 .cmp-card:nth-child(n){transform:none}
 }
+
+/* ============================================================
+   第三區內文全面復古海報（2026-12-26 使用者定：不要只封面）
+   每一節、每一張內文卡片都是大色塊：紅／金／黑／米白輪替，
+   粗黑線（4.5–6px）＋硬陰影＋放射光芒／半調網點＋襯線大標。
+   只換裝：白話文案、數字、鎖定四場、投票與故事牆功能不動；
+   其他區不受影響。淺色模式同版海報；穩定護眼模式去光芒與傾斜，
+   色塊與粗黑線保留，字維持大而高對比。
+   ============================================================ */
+.zone3{border-width:5px;box-shadow:8px 8px 0 #D9A441}
+.cmp{--p-red:#C1271B;--p-cream:#F7ECD2;--p-paper:#FFF9EA;--p-gold:#D9A441;
+--p-goldlt:#FFD98A;--p-black:#14100C;--p-brown:#4A3B28;
+background:radial-gradient(rgba(217,164,65,.20) 2px,transparent 2.2px) 0 0/24px 24px,var(--p-black);
+color:var(--p-paper);border:6px solid var(--p-black);border-radius:14px;
+box-shadow:inset 0 0 0 4px var(--p-gold),12px 12px 0 var(--p-red);
+padding:1.7rem 1.5rem 1.9rem;gap:1.35rem;
+-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cmp :focus-visible{outline:4px solid var(--p-paper);outline-offset:3px;
+box-shadow:0 0 0 8px var(--p-black)}
+/* 刊頭與導言：紅色放射大標＋米白導言塊 */
+.cmp h1{background:repeating-conic-gradient(from -90deg at 92% 50%,rgba(217,164,65,.32) 0 8deg,transparent 8deg 16deg),var(--p-red);
+color:var(--p-paper);border:5.5px solid var(--p-black);border-radius:12px;
+box-shadow:9px 9px 0 var(--p-gold);padding:1.15rem 1.25rem;margin:0;
+text-shadow:4px 4px 0 var(--p-black)}
+.cmp h1 .k,body.light .cmp h1 .k{background:var(--p-black);color:var(--p-goldlt);
+border:4px solid var(--p-black);box-shadow:5px 5px 0 var(--p-gold);text-shadow:none}
+.cmp-lede{background:var(--p-cream);color:var(--p-black);max-width:none;
+border:5px solid var(--p-black);border-radius:12px;box-shadow:8px 8px 0 var(--p-red);
+padding:.95rem 1.15rem;font-size:1.2rem;line-height:1.75;font-weight:900}
+.cmp-lede b{color:var(--p-red)}
+/* 主視覺：金色大色塊（與紅刊頭分開） */
+.cmp-hero{background:repeating-conic-gradient(from -90deg at 14% 50%,rgba(193,39,27,.20) 0 8deg,transparent 8deg 16deg),var(--p-gold);
+color:var(--p-black);border:5.5px solid var(--p-black);border-radius:12px;
+box-shadow:9px 9px 0 var(--p-red);padding:1.4rem 1.5rem}
+.cmp-hero .big2,body.light .cmp-hero .big2{color:var(--p-black);text-shadow:6px 6px 0 var(--p-paper)}
+.cmp-hero .big2 small,body.light .cmp-hero .big2 small{color:var(--p-red);font-size:1.12rem}
+.cmp-hero p{color:var(--p-black);font-size:1.18rem}
+.cmp-hero p b,body.light .cmp-hero p b{color:var(--p-red)}
+/* 每一節都是整面大色塊 */
+.cmp .cmp-sec{border:5.5px solid var(--p-black);border-radius:12px;
+padding:1.3rem 1.35rem 1.45rem}
+.cmp .cmp-sec>h2{font-size:clamp(1.6rem,4.2vw,2.15rem);line-height:1.35;margin:0 0 1rem}
+.cmp .cmp-note{font-size:1.1rem;line-height:1.8;font-weight:700}
+.cmp-sticker,body.light .cmp-sticker{border:4px solid var(--p-black);
+box-shadow:4px 4px 0 var(--p-black);font-size:1rem;padding:.25rem .9rem}
+/* 第 1 節 一樣的地方：黑底，條目金／紅／米白／黑輪替 */
+.cmp .cmp-sec:nth-of-type(1){background:repeating-conic-gradient(from -90deg at 96% 0%,rgba(217,164,65,.22) 0 8deg,transparent 8deg 16deg),var(--p-black);
+box-shadow:9px 9px 0 var(--p-red)}
+.cmp .cmp-sec:nth-of-type(1)>h2{color:var(--p-paper);text-shadow:4px 4px 0 var(--p-red)}
+.cmp .cmp-same{gap:.85rem}
+.cmp .cmp-same li{border:4.5px solid var(--p-black);border-radius:10px;
+padding:.95rem 1.15rem;font-size:1.18rem}
+.cmp .cmp-same li b{font-family:"Noto Serif TC",serif;font-size:1.5rem}
+.cmp .cmp-same li:nth-child(4n+1){background:var(--p-gold);color:var(--p-black);box-shadow:6px 6px 0 var(--p-red)}
+.cmp .cmp-same li:nth-child(4n+2){background:var(--p-red);color:var(--p-paper);box-shadow:6px 6px 0 var(--p-gold)}
+.cmp .cmp-same li:nth-child(4n+3){background:var(--p-paper);color:var(--p-black);box-shadow:6px 6px 0 var(--p-gold)}
+.cmp .cmp-same li:nth-child(4n+4){background:var(--p-black);color:var(--p-goldlt);box-shadow:6px 6px 0 var(--p-cream)}
+/* 第 2 節 不一樣的地方：金底，每格都是色塊 */
+.cmp .cmp-sec:nth-of-type(2){background:radial-gradient(rgba(20,16,12,.16) 2px,transparent 2.2px) 0 0/22px 22px,var(--p-gold);
+box-shadow:9px 9px 0 var(--p-red)}
+.cmp .cmp-sec:nth-of-type(2)>h2{color:var(--p-black);text-shadow:3.5px 3.5px 0 var(--p-paper)}
+.cmp .cmp-sec:nth-of-type(2) .cmp-note{color:var(--p-black)}
+.cmp .cmp-rows{gap:.95rem}
+.cmp .cmp-item{background:var(--p-black);color:var(--p-paper);
+border:4.5px solid var(--p-black);border-radius:10px;box-shadow:6px 6px 0 var(--p-red);
+padding:.85rem 1.05rem;font-size:1.28rem;line-height:1.5}
+.cmp .cmp-item small{color:var(--p-goldlt)}
+.cmp .cmp-val{border:4.5px solid var(--p-black);border-radius:10px;
+box-shadow:6px 6px 0 var(--p-black);padding:.8rem 1rem}
+.cmp .cmp-val .cmp-src{font-size:.95rem}
+.cmp .cmp-val b{font-family:"Noto Serif TC",serif}
+.cmp .cmp-val.off,.cmp .cmp-row.diff .cmp-val.off{background:var(--p-paper)}
+.cmp .cmp-val.off .cmp-src{color:var(--p-red)}
+.cmp .cmp-val.off b{color:var(--p-black)}
+.cmp .cmp-val.team,.cmp .cmp-row.diff .cmp-val.team{background:var(--p-red)}
+.cmp .cmp-val.team .cmp-src{color:var(--p-cream)}
+.cmp .cmp-val.team b{color:var(--p-paper)}
+.cmp .cmp-verdict{border:4.5px solid var(--p-black);border-radius:10px;
+box-shadow:6px 6px 0 var(--p-red);font-size:1.18rem;padding:.7rem .6rem}
+.cmp .cmp-verdict.diff{background:var(--p-black);color:var(--p-goldlt)}
+.cmp .cmp-verdict.same,body.light .cmp .cmp-verdict.same{background:var(--p-paper);color:var(--p-red)}
+/* 第 3 節 那 2 球：紅底，四張故事卡輪替色塊 */
+.cmp .cmp-sec:nth-of-type(3){background:repeating-conic-gradient(from -90deg at 4% 0%,rgba(217,164,65,.26) 0 8deg,transparent 8deg 16deg),var(--p-red);
+box-shadow:9px 9px 0 var(--p-gold)}
+.cmp .cmp-sec:nth-of-type(3)>h2{color:var(--p-paper);text-shadow:4px 4px 0 var(--p-black)}
+.cmp .cmp-cards{gap:1rem}
+.cmp .cmp-card{border:5px solid var(--p-black);border-radius:12px;
+box-shadow:7px 7px 0 var(--p-black);padding:1.15rem 1.2rem}
+.cmp .cmp-card h3{font-size:1.42rem;line-height:1.45;margin:0 0 .55rem}
+.cmp .cmp-card p,.cmp .cmp-card li{font-size:1.11rem;line-height:1.85;font-weight:600}
+.cmp .cmp-card:nth-child(4n+1){background:var(--p-paper);color:var(--p-black)}
+.cmp .cmp-card:nth-child(4n+1) h3{color:var(--p-red)}
+.cmp .cmp-card:nth-child(4n+2){background:var(--p-gold);color:var(--p-black)}
+.cmp .cmp-card:nth-child(4n+2) h3{color:var(--p-black)}
+.cmp .cmp-card:nth-child(4n+3){background:var(--p-black);color:var(--p-paper)}
+.cmp .cmp-card:nth-child(4n+3) h3{color:var(--p-goldlt)}
+.cmp .cmp-card:nth-child(4n+4){background:var(--p-cream);color:var(--p-black)}
+.cmp .cmp-card:nth-child(4n+4) h3{color:var(--p-red)}
+.cmp .cmp-card p,.cmp .cmp-card li{color:inherit}
+.cmp .cmp-card .hl,body.light .cmp .cmp-card .hl{color:var(--p-red)}
+.cmp .cmp-card:nth-child(4n+3) .hl{color:var(--p-goldlt)}
+.cmp .cmp-eq{gap:.55rem;font-size:1.28rem}
+.cmp .cmp-eq>span{background:var(--p-black);color:var(--p-goldlt);
+border:3.5px solid var(--p-black);border-radius:8px;box-shadow:3.5px 3.5px 0 var(--p-black);
+padding:.28rem .65rem;line-height:1.45}
+.cmp .cmp-eq .off{background:var(--p-paper);color:var(--p-black)}
+.cmp .cmp-eq .team{background:var(--p-red);color:var(--p-paper)}
+/* 第 4 節 其他四場：黑底，四場卡輪替，鎖定章黑底金虛線 */
+.cmp .cmp-sec:nth-of-type(4){background:radial-gradient(rgba(217,164,65,.18) 2px,transparent 2.2px) 0 0/24px 24px,var(--p-black);
+box-shadow:9px 9px 0 var(--p-gold)}
+.cmp .cmp-sec:nth-of-type(4)>h2{color:var(--p-paper);text-shadow:4px 4px 0 var(--p-red)}
+.cmp .cmp-sec:nth-of-type(4) .cmp-note{color:var(--p-cream)}
+.cmp .cmp-games{gap:1rem}
+.cmp .cmp-game{border:5px solid var(--p-black);border-radius:12px;
+box-shadow:7px 7px 0 var(--p-red);padding:1.1rem 1.15rem}
+.cmp .cmp-game h3{font-family:"Noto Serif TC",serif;font-size:1.45rem;line-height:1.45;color:inherit}
+.cmp .cmp-game h3 small{color:inherit;opacity:.85}
+.cmp .cmp-game:nth-child(4n+1){background:var(--p-gold);color:var(--p-black)}
+.cmp .cmp-game:nth-child(4n+2){background:var(--p-paper);color:var(--p-black);box-shadow:7px 7px 0 var(--p-gold)}
+.cmp .cmp-game:nth-child(4n+3){background:var(--p-red);color:var(--p-paper);box-shadow:7px 7px 0 var(--p-gold)}
+.cmp .cmp-game:nth-child(4n+4){background:var(--p-cream);color:var(--p-black)}
+.cmp .cmp-game .cmp-locked,body.light .cmp .cmp-game .cmp-locked{
+background:var(--p-black);color:var(--p-paper);filter:none;opacity:1;
+border:4px dashed var(--p-gold);border-radius:10px;padding:.8rem 1rem;
+font-family:"Noto Serif TC",serif;font-size:1.12rem}
+/* 第 5 節 分享感受：金底，選項與圖表都是色塊 */
+.cmp .cmp-sec:nth-of-type(5){background:radial-gradient(rgba(20,16,12,.16) 2px,transparent 2.2px) 0 0/22px 22px,var(--p-gold);
+box-shadow:9px 9px 0 var(--p-red)}
+.cmp .cmp-sec:nth-of-type(5)>h2{color:var(--p-black)}
+.cmp .cmp-vote-btns{gap:1rem}
+.cmp .cmp-vote-btn{border:5px solid var(--p-black);border-radius:12px;
+box-shadow:7px 7px 0 var(--p-black);min-height:112px;font-size:1.32rem;padding:1rem .8rem}
+.cmp .cmp-vote-btn[data-vote="hit"]{background:var(--p-paper);color:var(--p-black)}
+.cmp .cmp-vote-btn[data-vote="hit"] small{color:var(--p-brown)}
+.cmp .cmp-vote-btn[data-vote="error"]{background:var(--p-red);color:var(--p-paper)}
+.cmp .cmp-vote-btn[data-vote="error"] small{color:var(--p-cream)}
+.cmp .cmp-vote-btn[data-vote="both"]{background:var(--p-black);color:var(--p-goldlt)}
+.cmp .cmp-vote-btn[data-vote="both"] small{color:var(--p-cream)}
+.cmp .cmp-vote-btn[aria-pressed="true"],body.light .cmp .cmp-vote-btn[aria-pressed="true"]{
+background:var(--p-cream);color:var(--p-black);border-color:var(--p-black);
+outline:5px solid var(--p-red);outline-offset:3px;box-shadow:8px 8px 0 var(--p-red)}
+.cmp .cmp-vote-btn[aria-pressed="true"] small,body.light .cmp .cmp-vote-btn[aria-pressed="true"] small{color:var(--p-brown)}
+.cmp .cmp-chart{background:var(--p-black);border:5px solid var(--p-black);border-radius:12px;
+box-shadow:7px 7px 0 var(--p-red);padding:1.05rem 1.15rem;margin-top:1.15rem;gap:.85rem}
+.cmp .cmp-bar-row{color:var(--p-paper);font-size:1.1rem}
+.cmp .cmp-track{border:4px solid var(--p-cream);border-radius:8px;background:var(--p-paper);height:36px}
+.cmp .cmp-bar-num{color:var(--p-goldlt)}
+.cmp .cmp-chart .cmp-note{color:var(--p-cream)}
+.cmp .cmp-scope{background:var(--p-black);color:var(--p-paper);
+border:4px dashed var(--p-gold);border-radius:12px;padding:.95rem 1.1rem;
+font-size:1.08rem;line-height:1.8}
+/* 第 6 節 故事牆：紅底，表單與留言卡全色塊 */
+.cmp .cmp-sec:nth-of-type(6){background:repeating-conic-gradient(from -90deg at 96% 0%,rgba(217,164,65,.26) 0 8deg,transparent 8deg 16deg),var(--p-red);
+box-shadow:9px 9px 0 var(--p-gold)}
+.cmp .cmp-sec:nth-of-type(6)>h2{color:var(--p-paper)}
+.cmp .cmp-sec:nth-of-type(6) .cmp-note{color:var(--p-paper)}
+.cmp .cmp-mood{border:4px solid var(--p-black);border-radius:10px;
+box-shadow:4.5px 4.5px 0 var(--p-black);font-size:1.06rem;padding:.6rem 1.1rem;min-height:56px}
+.cmp .cmp-mood:nth-child(3n+1){background:var(--p-gold);color:var(--p-black)}
+.cmp .cmp-mood:nth-child(3n+2){background:var(--p-paper);color:var(--p-black)}
+.cmp .cmp-mood:nth-child(3n+3){background:var(--p-black);color:var(--p-goldlt)}
+.cmp .cmp-mood[aria-pressed="true"]{background:var(--p-black);color:var(--p-goldlt);
+border-color:var(--p-black);outline:4px solid var(--p-paper);outline-offset:2px;
+box-shadow:5px 5px 0 var(--p-gold)}
+.cmp .cmp-form label{color:var(--p-paper);font-size:1.14rem}
+.cmp .cmp-form input,.cmp .cmp-form textarea{background:var(--p-paper);color:var(--p-black);
+border:5px solid var(--p-black);border-radius:12px;box-shadow:6px 6px 0 var(--p-black);
+padding:.9rem 1.05rem;font-size:1.14rem}
+.cmp .cmp-form input:focus,.cmp .cmp-form textarea:focus{border-color:var(--p-black);
+outline:4px solid var(--p-goldlt);outline-offset:2px}
+.cmp .cmp-count{color:var(--p-cream);font-size:1rem}
+.cmp .cmp-submit{background:var(--p-black);color:var(--p-goldlt);
+border:5px solid var(--p-black);border-radius:12px;box-shadow:7px 7px 0 var(--p-gold);
+min-height:70px;font-size:1.38rem;padding:.85rem 1.5rem}
+.cmp .cmp-form-msg.err,body.light .cmp .cmp-form-msg.err{background:var(--p-black);
+color:var(--p-paper);border:4px solid var(--p-black);border-radius:10px;padding:.6rem .9rem}
+.cmp .cmp-form-msg.ok{background:var(--p-black);color:var(--p-goldlt);
+border:4px solid var(--p-black);border-radius:10px;padding:.6rem .9rem}
+.cmp .cmp-wall{gap:1rem}
+.cmp .cmp-wall-empty{background:var(--p-gold);color:var(--p-black);
+border:5px dashed var(--p-black);border-radius:12px;box-shadow:7px 7px 0 var(--p-black);
+font-family:"Noto Serif TC",serif;font-size:1.22rem;line-height:1.85;padding:1.3rem 1.1rem}
+.cmp .cmp-post{border:5px solid var(--p-black);border-radius:12px;
+box-shadow:7px 7px 0 var(--p-black);padding:1.05rem 1.15rem}
+.cmp .cmp-post:nth-child(3n+1){background:var(--p-paper);color:var(--p-black)}
+.cmp .cmp-post:nth-child(3n+2){background:var(--p-gold);color:var(--p-black)}
+.cmp .cmp-post:nth-child(3n+3){background:var(--p-black);color:var(--p-paper);box-shadow:7px 7px 0 var(--p-gold)}
+.cmp .cmp-post-head b{font-family:"Noto Serif TC",serif;font-size:1.28rem}
+.cmp .cmp-post p{font-size:1.18rem;line-height:1.85;font-weight:600}
+.cmp .cmp-like{background:var(--p-red);color:var(--p-paper);
+border:4px solid var(--p-black);border-radius:10px;box-shadow:4.5px 4.5px 0 var(--p-black);
+font-size:1.06rem;padding:.6rem 1.15rem;min-height:56px}
+.cmp .cmp-post:nth-child(3n+3) .cmp-like{box-shadow:4.5px 4.5px 0 var(--p-gold)}
+.cmp .cmp-like[aria-pressed="true"]{background:var(--p-black);color:var(--p-goldlt);border-color:var(--p-black)}
+/* 第 7 節 想多讀一點：黑底，連結與聆聽鈕大色塊 */
+.cmp .cmp-sec:nth-of-type(7){background:repeating-conic-gradient(from -90deg at 4% 100%,rgba(217,164,65,.22) 0 8deg,transparent 8deg 16deg),var(--p-black);
+box-shadow:9px 9px 0 var(--p-red)}
+.cmp .cmp-sec:nth-of-type(7)>h2{color:var(--p-paper);text-shadow:4px 4px 0 var(--p-red)}
+.cmp .cmp-links{gap:.9rem}
+.cmp .cmp-links a,.cmp .cmp-links button{border:5px solid var(--p-black);border-radius:12px;
+box-shadow:7px 7px 0 var(--p-gold);min-height:64px;padding:.85rem 1.25rem;
+font-family:"Noto Serif TC",serif;font-size:1.14rem;line-height:1.55}
+.cmp .cmp-links a:nth-child(1){background:var(--p-gold);color:var(--p-black)}
+.cmp .cmp-links a:nth-child(2){background:var(--p-red);color:var(--p-paper)}
+.cmp .cmp-links button{background:var(--p-paper);color:var(--p-black)}
+.cmp .btn{background:var(--p-gold);color:var(--p-black);
+border:5px solid var(--p-black);border-radius:12px;box-shadow:7px 7px 0 var(--p-red);
+font-family:"Noto Serif TC",serif;font-size:1.28rem;padding:.9rem 1.5rem;min-height:66px}
+/* 穩定護眼：去放射光芒、傾斜與硬陰影，色塊粗線保留 */
+body.reduced .cmp{background:var(--p-black,#14100C);box-shadow:none}
+body.reduced .cmp h1,body.reduced .cmp-hero,body.reduced .cmp .cmp-sec,
+body.reduced .cmp-lede{background-image:none;box-shadow:none}
+body.reduced .cmp .cmp-card,body.reduced .cmp .cmp-game,body.reduced .cmp .cmp-post,
+body.reduced .cmp .cmp-same li,body.reduced .cmp .cmp-val,body.reduced .cmp .cmp-item,
+body.reduced .cmp .cmp-vote-btn,body.reduced .cmp .cmp-chart,body.reduced .cmp .cmp-submit,
+body.reduced .cmp .cmp-links a,body.reduced .cmp .cmp-links button,body.reduced .cmp .btn{
+box-shadow:none;transform:none}
+@media (max-width:860px){
+.cmp{padding:1.05rem .85rem 1.25rem;border-width:5px;
+box-shadow:inset 0 0 0 3px var(--p-gold),6px 6px 0 var(--p-red)}
+.cmp h1{padding:.95rem 1rem;box-shadow:6px 6px 0 var(--p-gold)}
+.cmp-lede{box-shadow:6px 6px 0 var(--p-red)}
+.cmp-hero{padding:1.15rem 1.1rem;box-shadow:6px 6px 0 var(--p-red)}
+.cmp .cmp-sec{padding:1.05rem 1rem 1.2rem}
+.cmp .cmp-sec:nth-of-type(n){box-shadow:6px 6px 0 var(--p-red)}
+.cmp .cmp-sec:nth-of-type(3),.cmp .cmp-sec:nth-of-type(4),.cmp .cmp-sec:nth-of-type(6){
+box-shadow:6px 6px 0 var(--p-gold)}
+.cmp .cmp-card:nth-child(n),.cmp .cmp-game,.cmp .cmp-post{transform:none;box-shadow:5px 5px 0 var(--p-black)}
+.cmp .cmp-vote-btn{min-height:92px}
+.cmp .cmp-bar-row{grid-template-columns:minmax(80px,auto) 1fr minmax(72px,auto)}
+}
 </style>
 </head>
 <body>
