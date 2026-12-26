@@ -4020,6 +4020,9 @@ body.light .cmp-hero .big2 small{color:#9a5b00}
 .cmp-sec>h2{margin:0 0 .35rem;font-size:1.34rem;font-weight:900}
 .cmp-sec>.cmp-note{color:var(--muted);font-size:1rem;line-height:1.7;margin:0 0 .8rem}
 .cmp-rows{display:flex;flex-direction:column;gap:.65rem}
+.cmp-same{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.65rem}
+.cmp-same li{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline;justify-content:space-between;border:2px solid #2fbf71;border-radius:20px;background:color-mix(in srgb,#2fbf71 10%,var(--panel2));padding:.7rem 1rem;font-size:1.12rem;font-weight:900;line-height:1.6;min-width:0}
+.cmp-same li b{font-size:1.3rem;overflow-wrap:anywhere}
 .cmp-row{display:grid;grid-template-columns:minmax(150px,1.15fr) 1fr 1fr minmax(104px,.72fr);
 gap:.65rem;align-items:stretch}
 .cmp-item{display:flex;flex-direction:column;justify-content:center;gap:.15rem;
@@ -5188,7 +5191,7 @@ var radarNote=loc("台灣隊（青）: "+game.opp.name+" 得分 "+d.rawT[0]+":"+
 +"、安打 "+(d.rawT[1]===null?"未公布":d.rawT[1])+":"+(d.rawO[1]===null?"未公布":d.rawO[1])
 +"、失誤 "+(d.rawT[2]===null?"未公布":d.rawT[2])+":"+(d.rawO[2]===null?"未公布":d.rawO[2])+"（越少越外）"
 +"、得分局 "+(d.rawT[3]===null?"未公布":d.rawT[3])+":"+(d.rawO[3]===null?"未公布":d.rawO[3])
-+"、轉折 "+d.rawT[4]+":"+d.rawO[4]+"；未公布的項目不畫點。安打與失誤依大會公布的紀錄；台灣隊的紀錄見第三區精彩時刻聊一聊，兩方一起輕鬆聊。",
++"、轉折 "+d.rawT[4]+":"+d.rawO[4]+"；未公布的項目不畫點。安打與失誤依大會公布的紀錄；台灣隊的紀錄見第三區精彩時刻聊一聊，兩份紀錄慢慢聊。",
 "Taiwan (cyan) vs "+game.opp.en+". Errors: fewer is further out. Unpublished items have no point.");
 var mid='<div class="db-mid">'
 +'<div class="db-card"><h2>'+esc(loc("五場安打","Hits by game"))+'</h2>'
@@ -5365,10 +5368,10 @@ return '<div class="cover">'
 +'<span class="zone-tx"><b>'+esc(loc("第二區 台灣隊紀錄表","Section 2 · Taiwan Scorebook"))+'</b>'
 +'<small>'+esc(loc("荷蘭場完整打席明細 · 說明／比賽資訊／紀錄／個人成績；其他四場資料整理中","Netherlands full play-by-play details · Guide / Info / Record / Stats; other four games, still being organised"))+'</small></span>'
 +'<span class="zone-go" aria-hidden="true">'+esc(loc("打開紀錄表","Open"))+' →</span></button>'
-+'<button class="zone-entry zone3" data-comparebtn="1" aria-label="'+esc(loc("第三區，精彩時刻聊一聊：大會公布的紀錄與台灣隊的紀錄，兩方一起輕鬆聊","Section 3, Great Moments, Let's Chat: the record published by the organisers and Taiwan's own record, a friendly chat about both sides"))+'">'
++'<button class="zone-entry zone3" data-comparebtn="1" aria-label="'+esc(loc("第三區，精彩時刻聊一聊：荷蘭這一場，兩份紀錄，慢慢聊","Section 3, Great Moments, Let's Chat: the Netherlands game, two records, a slow chat"))+'">'
 +'<span class="zone-no" aria-hidden="true">03</span>'
 +'<span class="zone-tx"><b>'+esc(loc("第三區 · 精彩時刻聊一聊","Section 3 · Great Moments, Let's Chat"))+'</b>'
-+'<small>'+esc(loc("荷蘭戰有 2 球，大會公布的紀錄與台灣隊的紀錄寫法不同，兩方一起輕鬆聊；還可以分享你的感受","Two plays in the Netherlands game were written differently in the organisers' published record and in Taiwan's own record. Come chat about both sides, then share how it felt"))+'</small></span>'
++'<small>'+esc(loc("荷蘭這一場，兩份紀錄，慢慢聊；還可以分享你的感受","The Netherlands game, two records, a slow chat; then share how it felt"))+'</small></span>'
 +'<span class="zone-go" aria-hidden="true">'+esc(loc("一起聊","Chat"))+' →</span></button>'
 +'</nav>'
 +dbDashboard("cover")
@@ -5394,8 +5397,8 @@ return '<div class="cover">'
 +'</ul></li>'
 +'<li class="sum-zone2"><span class="sum-tag">'+loc("第二區台灣隊紀錄表","Section 2: Taiwan Scorebook")+'</span><ul class="sum-points sum-points--cols">'+xlChips+'</ul></li>'
 +'<li class="tone-rose"><span class="sum-tag">'+loc("第三區 · 精彩時刻聊一聊","Section 3 · Great Moments")+'</span>'+'<ul class="sum-points">'
-+'<li class="sum-point"><span class="sum-body">'+loc('荷蘭戰有 <span class="sum-num">2</span> 球，大會公布的紀錄與台灣隊的紀錄<b class="sum-strong">寫法不同</b>，兩方一起輕鬆聊','Two plays in the Netherlands game were written <b class="sum-strong">differently on the two sides</b>: the organisers\' published record and Taiwan\'s own record')+'</span></li>'
-+'<li class="sum-point"><span class="sum-body">'+loc('大會公布寫荷蘭 <span class="sum-num">6</span> 安，台灣隊紀錄寫 <span class="sum-num">4</span> 安；不是誰寫錯，是兩方認定不同','The organisers\' published record says <span class="sum-num">6</span> Dutch hits; Taiwan\'s record says <span class="sum-num">4</span>. Neither side made a mistake; the two sides judged those plays differently')+'</span></li>'
++'<li class="sum-point"><span class="sum-body">'+loc('荷蘭這一場，有 <span class="sum-num">2</span> 球，<b class="sum-strong">兩份紀錄</b>寫得不一樣，慢慢聊','In the Netherlands game, <b class="sum-strong">two records</b> write two plays differently; a slow chat')+'</span></li>'
++'<li class="sum-point"><span class="sum-body">'+loc('大會公布寫荷蘭 <span class="sum-num">6</span> 支安打，台灣隊紀錄寫 <span class="sum-num">4</span> 支；不是誰寫錯，是同一球兩邊看法不同','The organisers\' published record says <span class="sum-num">6</span> Dutch hits; Taiwan\'s record says <span class="sum-num">4</span>. Nobody wrote it wrong; the same play was seen differently')+'</span></li>'
 +'</ul></li>'
 +'<li class="tone-orange"><span class="sum-tag">'+loc("荷蘭戰","Netherlands game")+'</span>'+'<ul class="sum-points">'
 +'<li class="sum-point"><span class="sum-body">'+loc('只有荷蘭戰可以點進去讀<b class="sum-strong">本場紀錄表</b>','Only the Netherlands game opens its <b class="sum-strong">record table</b>')+'</span></li>'
@@ -5441,19 +5444,15 @@ return '<div class="cover">'
 }
 
 
-/* ---------------- 第三區精彩時刻聊一聊：大會公布與台灣隊紀錄，兩方一起聊 ----------------
-   兩方紀錄分開標來源、不混算；官網沒提供標「未公布」，不補數字。
-   荷蘭戰差 2 球＝認定不同（球隊記失誤、官方記安打），
-   承辦賴佳欣已確認。其他四場只有官方逐局成績表，
-   球隊單場紀錄表未提供，標資料整理中，尚未開放，不解鎖。 */
-
-/* 第三區互動（分享感受＋故事牆）：只存在這次開啟的畫面記憶體，
-   不存 localStorage、不上傳，重新整理就消失。畫面明講保存範圍，
-   不假裝全站共享；真的全站交流需要伺服器版。 */
+/* ---------------- 第三區精彩時刻聊一聊：荷蘭這一場，兩份紀錄，慢慢聊（2026-12-26 白話版） ----------------
+   數字不變：台灣 5:0 荷蘭；台灣 14 安、荷蘭失誤 2 兩份相同；
+   大會公布荷蘭 6 安、台灣失誤 1、Dirk 3 安；台灣隊紀錄荷蘭 4 安、台灣失誤 3、Dirk 2 安。
+   其他四場維持鎖定，只留比分與「台灣隊紀錄還沒有」。
+   分享感受與故事牆只存在這次開啟的畫面記憶體，不上傳。 */
 var cmpVote={hit:0,error:0,both:0},cmpVoted=null;
 var cmpWall=[],cmpMood="cheer",cmpLastPost=0,cmpPostSeq=0;
-var CMP_MOODS=[["cheer","加油","Cheering"],["moved","感動","Moved"],["learned","學到了","Learned something"],["story","球場故事","Ballpark story"],["respect","兩方都尊重","Respect both sides"]];
-var CMP_VOTE_OPTS=[["hit","我聽見安打的聲音","打者那一棒，真漂亮","I hear a hit","What a swing by the batter"],["error","我聽見守備的嘆息","就差那麼一點點","I hear a sigh on defense","So close, just that little bit"],["both","兩方紀錄都值得聽","輕鬆聊就好","Both records are worth hearing","Just a friendly chat"]];
+var CMP_MOODS=[["cheer","加油","Cheering"],["moved","感動","Moved"],["learned","學到了","Learned something"],["story","球場故事","Ballpark story"],["respect","兩份都留著","Keep both records"]];
+var CMP_VOTE_OPTS=[["hit","這場贏得漂亮","台灣隊 5 比 0","A beautiful win","Taiwan 5, Netherlands 0"],["error","那 2 球真好奇","到底哪 2 球呢","Curious about those two plays","Which two plays were they?"],["both","兩份紀錄都想留著","慢慢聊就好","Keep both records","Just chat slowly"]];
 function cmpBallSvg(){
 return '<svg class="cmp-ball" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#FFF7ED" stroke="#FF8FAB" stroke-width="3"/>'
 +'<path d="M12 9c6 8 6 22 0 30M36 9c-6 8-6 22 0 30" stroke="#DC143C" stroke-width="2.6" fill="none" stroke-dasharray="4 3" stroke-linecap="round"/>'
@@ -5468,8 +5467,8 @@ return '<div class="cmp-bar-row"><span>'+esc(loc(o[1],o[3]))+'</span>'
 +'<span class="cmp-fill '+o[0]+'" style="display:block;width:'+pct+'%"></span></span>'
 +'<span class="cmp-bar-num">'+n+' '+esc(loc("票","votes"))+' · '+pct+'%</span></div>';}).join("")
 +'<p class="cmp-note" style="margin:.2rem 0 0">'+esc(tot
-?loc("這次開啟已經分享了 "+tot+" 次感受，可以換一個感覺，圖會跟著變。","Feelings shared this session: "+tot+". You can change yours any time.")
-:loc("還沒有人分享，你來留下第一種感覺。","No feelings shared yet this session. Be the first."))+'</p>';
+?loc("你選好了，可以換一個感覺，圖會跟著變。","You have picked one. You can change it any time and the chart will follow.")
+:loc("還沒有人選，你來留下第一種感覺。","Nobody has picked yet. Leave the first feeling."))+'</p>';
 }
 function cmpMoodLabel(id){
 var m=CMP_MOODS.filter(function(x){return x[0]===id;})[0]||CMP_MOODS[0];
@@ -5497,7 +5496,7 @@ stage.querySelectorAll("[data-vote]").forEach(function(x){x.setAttribute("aria-p
 var chart=document.getElementById("cmpVoteChart");
 if(chart)chart.innerHTML=cmpVoteChartHtml();
 var opt=CMP_VOTE_OPTS.filter(function(o){return o[0]===v;})[0];
-announce(loc("謝謝你分享感受："+opt[1]+"。兩方紀錄都值得好好聽。","Thanks for sharing: "+opt[3]+". Both records are worth hearing."));
+announce(loc("謝謝你分享感受："+opt[1]+"。","Thanks for sharing: "+opt[3]+"."));
 });});
 stage.querySelectorAll("[data-cmpmood]").forEach(function(b){
 b.addEventListener("click",function(){
@@ -5526,10 +5525,10 @@ if(msg.length<2){fail(loc("先寫一句話再送出，至少 2 個字。","Write
 if(/https?:|www\.|\.com|\.tw|\.net|\.org/i.test(msg)||/https?:|www\./i.test(nick)){
 fail(loc("留言不能放連結，拿掉連結再送。","Links are not allowed in messages. Remove the link and try again."));return;}
 if(cmpWall.length&&cmpWall[0].msg===msg&&cmpWall[0].nick===nick){
-fail(loc("這一句剛剛送過了，換一句新的吧。","That exact message was just posted. Try a new one."));return;}
+fail(loc("這一句剛剛送過了，換一句吧。","That exact message was just posted. Try a new one."));return;}
 var now=Date.now();
-if(now-cmpLastPost<5000){fail(loc("送太快了，休息幾秒再送下一句。","Too fast. Wait a few seconds before posting again."));return;}
-if(cmpWall.length>=30){fail(loc("這次開啟的故事牆滿了（30 句），重新整理後重新開始。","This session story wall is full (30 messages). Refresh to start again."));return;}
+if(now-cmpLastPost<5000){fail(loc("送太快了，等一下再試。","Too fast. Wait a moment and try again."));return;}
+if(cmpWall.length>=30){fail(loc("故事牆滿了（30 句），重新整理後重新開始。","The story wall is full (30 messages). Refresh to start again."));return;}
 cmpLastPost=now;
 cmpWall.unshift({id:++cmpPostSeq,nick:nick,msg:msg,mood:cmpMood,likes:0,liked:false});
 var wall=document.getElementById("cmpWall");
@@ -5559,99 +5558,81 @@ announce(post.liked?loc("已幫這句留言加油。","Cheered for that message.
 }
 
 function comparePage(){
-var rows=[
-{item:loc("最終比分","Final score"),sub:loc("台灣隊 : 荷蘭","Taiwan : Netherlands"),off:"5 : 0",team:"5 : 0",same:true},
-{item:loc("逐局得分","Runs by inning"),sub:loc("台灣隊 3 局下 1 分、6 局下 4 分；荷蘭全場 0 分","Taiwan: one in the 3rd, four in the 6th; Netherlands scoreless"),off:loc("台灣 0-0-1-0-0-4，荷蘭 1–7 局全 0","Taiwan 0-0-1-0-0-4, Netherlands 0 in innings 1-7"),team:loc("台灣 0-0-1-0-0-4，荷蘭 1–7 局全 0","Taiwan 0-0-1-0-0-4, Netherlands 0 in innings 1-7"),same:true,text:true},
-{item:loc("台灣隊安打","Taiwan hits"),sub:"",off:"14",team:"14",same:true},
-{item:loc("荷蘭安打","Netherlands hits"),sub:loc("兩方寫法不同，差 2 支","The two sides differ by 2"),off:"6",team:"4",same:false},
-{item:loc("台灣隊失誤","Taiwan errors"),sub:loc("兩方寫法不同，差 2 次","The two sides differ by 2"),off:"1",team:"3",same:false},
-{item:loc("荷蘭失誤","Netherlands errors"),sub:"",off:"2",team:"2",same:true},
-{item:loc("Dirk 安打","Dirk hits"),sub:loc("Dirk Van den Dikkenberg，台灣隊紀錄表記 Aiknenber，同一人","Dirk Van den Dikkenberg; Taiwan's record lists him as Aiknenber"),off:"3",team:"2",same:false}
+var sameRows=[
+[loc("比分","Score"),loc("台灣隊 5，荷蘭 0","Taiwan 5, Netherlands 0")],
+[loc("每一局得分","Runs by inning"),loc("台灣隊第 3 局 1 分、第 6 局 4 分；荷蘭每一局都是 0 分","Taiwan: 1 run in the 3rd, 4 in the 6th; Netherlands 0 in every inning")],
+[loc("台灣隊安打","Taiwan hits"),loc("14 支","14")],
+[loc("荷蘭失誤","Netherlands errors"),loc("2 次","2")]
 ];
-var rowsHtml=rows.map(function(r){
-return '<div class="cmp-row '+(r.same?"same":"diff")+'">'
-+'<div class="cmp-item">'+esc(r.item)+(r.sub?'<small>'+esc(r.sub)+'</small>':"")+'</div>'
-+'<div class="cmp-val off'+(r.text?" cmp-val--text":"")+'"><span class="cmp-src">'+esc(loc("大會公布","Published by the organisers"))+'</span><b>'+esc(r.off)+'</b></div>'
-+'<div class="cmp-val team'+(r.text?" cmp-val--text":"")+'"><span class="cmp-src">'+esc(loc("台灣隊紀錄","Taiwan record"))+'</span><b>'+esc(r.team)+'</b></div>'
-+'<div class="cmp-verdict '+(r.same?"same":"diff")+'">'+esc(r.same?loc("兩方相同","Both sides agree"):loc("兩方寫法不同","Written differently"))+'</div>'
+var sameHtml=sameRows.map(function(r){
+return '<li><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></li>';}).join("");
+var diffRows=[
+{item:loc("荷蘭安打","Netherlands hits"),off:loc("6 支","6"),team:loc("4 支","4")},
+{item:loc("台灣隊失誤","Taiwan errors"),off:loc("1 次","1"),team:loc("3 次","3")},
+{item:loc("荷蘭打者 Dirk 安打","Netherlands batter Dirk, hits"),off:loc("3 支","3"),team:loc("2 支","2")}
+];
+var diffHtml=diffRows.map(function(r){
+return '<div class="cmp-row diff">'
++'<div class="cmp-item">'+esc(r.item)+'</div>'
++'<div class="cmp-val off"><span class="cmp-src">'+esc(loc("大會公布","Published by the organisers"))+'</span><b>'+esc(r.off)+'</b></div>'
++'<div class="cmp-val team"><span class="cmp-src">'+esc(loc("台灣隊紀錄","Taiwan record"))+'</span><b>'+esc(r.team)+'</b></div>'
++'<div class="cmp-verdict diff">'+esc(loc("寫得不一樣","Written differently"))+'</div>'
 +'</div>';}).join("");
 var others=DASHBOARD_DATA.opponents.filter(function(o){return o.code!=="NED";});
 var otherHtml=others.map(function(o){
-var hitsTxt=loc("安打 台灣隊 "+o.hits[0]+" : "+o.name+" "+(o.hits[1]===null?"未公布":o.hits[1]),
-"Hits: Taiwan "+o.hits[0]+" : "+o.en+" "+(o.hits[1]===null?"not published":o.hits[1]));
-var errTxt=loc("失誤 台灣隊 "+o.errors[0]+" : "+o.name+" 未公布",
-"Errors: Taiwan "+o.errors[0]+" : "+o.en+" not published");
-return '<div class="cmp-game"><h3>'+esc(loc("台灣隊 "+o.score[0]+" : "+o.score[1]+" "+o.name,"Taiwan "+o.score[0]+" : "+o.score[1]+" "+o.en))
-+' <small>'+esc(loc(o.stage+" · "+o.date,o.code))+'</small></h3>'
-+'<p class="cmp-line"><span class="tag-src off">'+esc(loc("大會公布：WBSC 逐局成績表","Published by the organisers: WBSC line score"))+'</span><br>'
-+esc(hitsTxt)+'<br>'+esc(errTxt)+'</p>'
-+'<div class="cmp-locked" aria-disabled="true"><span>'+esc(loc("台灣隊的紀錄未提供","Taiwan record not provided"))+'</span>'
-+'<span class="pending-pill">'+esc(loc("資料整理中 · 尚未開放","Still being organised · Not open yet"))+'</span></div></div>';}).join("");
+return '<div class="cmp-game"><h3>'+esc(loc("台灣隊 "+o.score[0]+" : "+o.score[1]+" "+o.name,"Taiwan "+o.score[0]+" : "+o.score[1]+" "+o.en))+'</h3>'
++'<div class="cmp-locked" aria-disabled="true"><span>'+esc(loc("台灣隊紀錄還沒有","Taiwan record not yet available"))+'</span></div></div>';}).join("");
 return '<div class="cmp">'
-+'<h1 tabindex="-1" data-h>'+cmpBallSvg()+loc("第三區 · 精彩時刻聊一聊","Section 3 · Great Moments, Let's Chat")+' <span class="k">'+loc("大會公布與台灣隊紀錄，兩方一起聊","The organisers' published record and Taiwan's record: both sides, one friendly chat")+'</span><span class="cmp-sticker pink">'+esc(loc("像解說員慢慢講","Told like a commentator"))+'</span></h1>'
-+'<p class="cmp-lede">'+loc("為什麼有這一區呢？先破題說清楚：這裡只分兩方，一方是大會公布的紀錄，一方是台灣隊的紀錄。賴佳欣、郭亦倫同屬台灣隊這一方，負責紀錄整理，不是各寫一個版本。同一場比賽，兩方留下的數字有時不一樣，多半不是誰寫錯，而是那 2 球的認定不同。於是我們把這些精彩時刻收在這裡，不分對錯、不製造對立，慢慢聊、輕鬆聊，也歡迎你把你的看法留下來，一起聊一聊。",
-"Why does this section exist? Plainly put, there are only two sides here: on one side, the record published by the organisers; on the other, Taiwan's own record. 賴佳欣 and 郭亦倫 both belong to the Taiwan side and compiled that record; they did not each write a separate version. When the two sides' numbers differ, it is usually not that anyone made a mistake; those two plays were simply judged differently. So we keep those great moments here, with no right or wrong and no taking sides, to chat about slowly and lightly. You are warmly invited to leave your own view and join the chat.")+'</p>'
-+'<p class="cmp-lede">'+loc("接著說荷蘭戰：台灣隊 5 : 0 贏了，比分兩方相同；有趣的是中間有 <b>2 球</b>，<b>大會公布的紀錄</b>和<b>台灣隊的紀錄</b>寫法不同。台灣隊這一方由賴佳欣、郭亦倫整理紀錄，兩人同屬同一方。這一頁不分對錯，就像解說員把畫面倒帶，一球一球輕鬆聊：兩方各是怎麼寫的、差在哪裡。兩方紀錄分開標來源、<b>不混算</b>；大會沒公布的地方標「未公布」，我們不自己編。",
-"Now the Netherlands game: Taiwan won 5 : 0, and both sides agree on the score. The interesting part is <b>two plays</b> in the middle, written differently in <b>the organisers' published record</b> and in <b>Taiwan's own record</b>. On the Taiwan side, 賴佳欣 and 郭亦倫 compiled the record together, as one side. This page is not about right or wrong. Like a commentator rewinding the tape, we chat through it play by play: how each side wrote it, and where they differ. The two records stay separate and are <b>never combined</b>; anything the organisers have not published is marked not published, never made up.")+'</p>'
-+'<div class="cmp-hero"><div class="big2">2<small>'+esc(loc("球 · 兩方寫法不同","plays · written differently on the two sides"))+'</small></div>'
-+'<p>'+loc("轉折就在這 2 球：台灣隊的紀錄寫下<b>失誤</b>，大會公布的紀錄寫下<b>安打</b>。承辦<b>賴佳欣已確認</b>：這不是登打錯誤，而是兩方對這 2 球的認定不同。所以我們把兩方紀錄都原樣留著，慢慢對著聊，不改表、也不硬湊成一份。",
-"The turn comes on those <b>two plays</b>: Taiwan's record says <b>error</b>, while the organisers' published record says <b>hit</b>. Organiser <b>賴佳欣 has confirmed</b> this was not a data-entry mistake; the two sides judged those plays differently. So we keep both records exactly as they are and chat through them side by side, without rewriting either one or forcing them into one.")+'</p></div>'
-+'<div class="cmp-legend">'
-+'<div class="cmp-src-card off"><b>'+esc(loc("大會公布的紀錄怎麼寫","How the organisers' published record reads"))+'</b><span>'+esc(loc("大會這一方出自 WBSC Day 3 新聞與官方逐局成績表：荷蘭 6 安打，台灣隊失誤 1 次。","The organisers' side comes from the WBSC Day 3 report and official line score: Netherlands 6 hits, Taiwan 1 error."))+'</span></div>'
-+'<div class="cmp-src-card team"><b>'+esc(loc("台灣隊的紀錄怎麼寫","How Taiwan's record reads"))+'</b><span>'+esc(loc("台灣隊這一方是賴佳欣、郭亦倫共同整理的單場紀錄表，兩人同屬台灣隊這一方：荷蘭 4 安打，台灣隊失誤 3 次。第二區的完整打席明細照原樣保留。","The Taiwan side is the single-game record compiled together by 賴佳欣 and 郭亦倫, both on the Taiwan side: Netherlands 4 hits, Taiwan 3 errors. The full play-by-play details in Section 2 stay exactly as they are."))+'</span></div>'
-+'</div>'
-+summaryBox([
-[loc("先講結局","The result first"),loc("荷蘭戰有 2 球，兩方寫法不同；承辦賴佳欣已確認，不是登打錯誤","Two plays were written differently on the two sides; organiser 賴佳欣 confirmed it was not a data-entry mistake")],
-[loc("大會公布的紀錄","The organisers' published record"),loc("荷蘭 6 安打，台灣隊失誤 1 次，Dirk 3 安打","Netherlands 6 hits, Taiwan 1 error, Dirk 3 hits")],
-[loc("台灣隊的紀錄","Taiwan's record"),loc("荷蘭 4 安打，台灣隊失誤 3 次；賴佳欣、郭亦倫同屬台灣隊這一方，負責紀錄整理","Netherlands 4 hits, Taiwan 3 errors; 賴佳欣 and 郭亦倫 are both on the Taiwan side and compiled the record")],
-[loc("兩方相同的地方","Where both sides agree"),loc("比分台灣隊 5 比 0 荷蘭，逐局相同，台灣隊 14 安打，荷蘭失誤 2 次","Score Taiwan 5, Netherlands 0; same line score; Taiwan 14 hits; Netherlands 2 errors")],
-[loc("其他四場","Other four games"),loc("目前只有大會公布的逐局成績表，台灣隊的紀錄未提供，資料整理中，尚未開放","So far only the organisers' published line score is available; Taiwan's record has not been provided, not open yet")]
-])
-+'<section class="cmp-sec" aria-label="'+esc(loc("把兩方紀錄攤開來讀","Opening up both records"))+'">'
-+'<h2><span class="cmp-sticker">'+esc(loc("攤開來讀","Open it up"))+'</span>'+loc("把兩方紀錄攤開來，一行一行讀","Both records, opened side by side")+'</h2>'
-+'<p class="cmp-note">'+loc("先回到比賽那天：10 月 2 日，小組賽 B 組第 3 場，台灣隊 5 : 0 荷蘭。下面一行一行讀，標「兩方寫法不同」的三行，其實都來自那 2 球。","Back to game day: 2 October, Group B game 3, Taiwan 5 : 0 Netherlands. Read it line by line below. The three rows marked Written differently all come from those two plays.")+'</p>'
-+'<div class="cmp-rows">'+rowsHtml+'</div></section>'
-+'<section class="cmp-sec" aria-label="'+esc(loc("解說時間，那 2 球發生了什麼","Commentary time: what happened on those two plays"))+'">'
-+'<h2><span class="cmp-sticker mint">'+esc(loc("解說時間","Commentary time"))+'</span>'+loc("把畫面倒帶：那 2 球發生了什麼？","Rewind the tape: what happened on those two plays?")+'</h2>'
++'<h1 tabindex="-1" data-h>'+cmpBallSvg()+loc("第三區 · 精彩時刻聊一聊","Section 3 · Great Moments, Let's Chat")+' <span class="k">'+loc("荷蘭這一場，兩份紀錄，慢慢聊","The Netherlands game, two records, a slow chat")+'</span></h1>'
++'<p class="cmp-lede">'+loc("這一區來聊荷蘭這一場：台灣隊 5 比 0 贏了。",
+"This section is about the Netherlands game: Taiwan won 5 to 0.")+'</p>'
++'<div class="cmp-hero"><div class="big2">2<small>'+esc(loc("球 · 兩份紀錄寫得不一樣","plays · written differently in the two records"))+'</small></div>'
++'<p>'+loc("有趣的是，有 2 球，兩份紀錄寫得不一樣：一份是大會公布的紀錄，一份是台灣隊自己的紀錄。不是誰寫錯，是同一球，兩邊看法不同。我們把兩份都留著，慢慢聊，你也可以留一句你的感受。",
+"The interesting part is that two plays are written differently in the two records: one is the record published by the organisers, the other is Taiwan's own record. Nobody wrote it wrong; the same play was simply seen differently. We keep both records and chat slowly, and you can leave a feeling of your own.")+'</p></div>'
++'<section class="cmp-sec" aria-label="'+esc(loc("先說兩邊一樣的地方","First, where both records agree"))+'">'
++'<h2>'+loc("先說兩邊一樣的地方","First, where both records agree")+'</h2>'
++'<ul class="cmp-same">'+sameHtml+'</ul></section>'
++'<section class="cmp-sec" aria-label="'+esc(loc("不一樣的地方","Where they differ"))+'">'
++'<h2>'+loc("不一樣的地方","Where they differ")+'</h2>'
++'<div class="cmp-rows">'+diffHtml+'</div>'
++'<p class="cmp-note" style="margin:.8rem 0 0">'+esc(loc("台灣隊紀錄由賴佳欣、郭亦倫整理。","Taiwan's record was compiled by 賴佳欣 and 郭亦倫."))+'</p></section>'
++'<section class="cmp-sec" aria-label="'+esc(loc("那 2 球是怎麼回事","What happened with those two plays"))+'">'
++'<h2>'+loc("那 2 球是怎麼回事","What happened with those two plays")+'</h2>'
 +'<div class="cmp-cards">'
-+'<div class="cmp-card"><h3>'+loc("起：同一球，兩方寫法不同","The start: one play, written differently on the two sides")+'</h3>'
-+'<p>'+loc("把畫面倒帶到那一瞬間：球打出去，守備員追過去，打者往一壘跑。有 2 球，台灣隊的紀錄寫的是台灣隊守備<span class=\"hl\">失誤</span>，荷蘭打者靠失誤上壘；大會公布的紀錄寫的是荷蘭打者的<span class=\"hl\">安打</span>。一般來說，記安打，是看打者打得夠不夠好；記失誤，是看守備本來能不能處理。同一球，兩方認定不同，數字就從這裡差開了。","Rewind to that moment: the ball is put in play, a fielder gives chase, and the batter runs for first. On two plays, Taiwan's record says a Taiwan defensive <span class=\"hl\">error</span>, the Dutch batter reaching on the error; the organisers' published record says a Dutch <span class=\"hl\">hit</span>. In general, a hit credits how well the batter struck the ball; an error asks whether the fielder should have handled it. The same play, judged differently by the two sides, is where the numbers part ways.")+'</p></div>'
-+'<div class="cmp-card"><h3>'+loc("承：數字像拼圖，一塊一塊對上了","Next: the numbers fit like a puzzle")+'</h3>'
-+'<div class="cmp-eq"><span class="off">'+esc(loc("荷蘭安打 大會公布 6","Dutch hits, organisers 6"))+'</span><span>−</span><span class="team">'+esc(loc("台灣隊 4","Taiwan 4"))+'</span><span>= 2</span></div>'
-+'<div class="cmp-eq"><span class="team">'+esc(loc("台灣失誤 台灣隊紀錄 3","Taiwan errors, Taiwan record 3"))+'</span><span>−</span><span class="off">'+esc(loc("大會公布 1","organisers 1"))+'</span><span>= 2</span></div>'
-+'<p>'+loc("把兩方紀錄並排讀，你會發現數字自己對上了：兩個差額都是 2，正好就是那 2 球。一球在大會公布的紀錄裡記成安打，荷蘭安打就多 1、台灣失誤就少 1。Dirk 的安打數也對得上：大會公布 3 支，台灣隊紀錄 2 支，其中一球就是這 2 球之一。","Read the two records side by side and the numbers line up on their own: both gaps are exactly two, the very same two plays. Each play written as a hit in the organisers' published record adds one Dutch hit and takes away one Taiwan error. Dirk's hit total fits too: 3 in the organisers' record, 2 in Taiwan's record, and one of those plays is one of the two.")+'</p></div>'
-+'<div class="cmp-card"><h3>'+loc("轉：跑者回來了嗎？沒有","The turn: did the runners come home? They did not")+'</h3>'
-+'<p>'+loc("聊到這裡，你可能會問：那兩位上壘的荷蘭跑者，後來得分了嗎？答案是沒有，荷蘭全場 0 分。所以不管讀哪一方的紀錄，比分都是 5 : 0，逐局得分相同，台灣隊 14 安打、荷蘭失誤 2 次也相同。兩方只差在那 2 球怎麼寫，勝負從頭到尾沒有變過。","By now you may be wondering: did those two Dutch runners who reached base ever score? They did not; the Netherlands finished scoreless. So whichever side's record you read, the score is 5 : 0, the line score is the same, and Taiwan 14 hits and Netherlands 2 errors agree. The two sides differ only in how those two plays were written. The result never changed.")+'</p></div>'
-+'<div class="cmp-card"><h3>'+loc("合：還留了一個小問號，輕鬆收尾","To close: one small question mark remains")+'</h3>'
-+'<p>'+loc("台灣隊的紀錄裡，3 次失誤寫得很清楚：2 局上 E5、5 局上 E7、6 局上 E5。大會只公布台灣隊失誤總數 1 次，<span class=\"hl\">沒有逐球公布</span>。所以到底哪 2 球在大會公布的紀錄裡成了安打、哪 1 次失誤兩方都相同，還留著一個小問號，我們標<span class=\"hl\">未公布</span>，不猜、不編，等有新資料再接著聊。","Taiwan's record lists the three Taiwan errors clearly: E5 in the top 2nd, E7 in the top 5th, E5 in the top 6th. The organisers publish only the total of one Taiwan error, <span class=\"hl\">without going play by play</span>. So which two plays became hits in their record, and which error both sides agree on, remains a small question mark. We mark it <span class=\"hl\">not published</span>: no guessing, no making things up, until new information appears.")+'</p></div>'
++'<div class="cmp-card"><h3>'+loc("同一球，兩種看法","One play, two ways of seeing it")+'</h3>'
++'<p>'+loc("有 2 球，大會公布的紀錄記成荷蘭打者的安打；台灣隊的紀錄記成台灣隊守備失誤，荷蘭打者上壘。記安打，是覺得打者打得好；記失誤，是覺得守備本來接得住。同一球，兩邊看法不同，數字就差在這裡。",
+"On two plays, the organisers' published record says a hit for the Netherlands batter; Taiwan's record says a Taiwan defensive error, with the batter reaching base. A hit means the batter is credited with hitting well; an error means the fielder is felt to have been able to make the play. The same play, seen differently, is where the numbers part ways.")+'</p></div>'
++'<div class="cmp-card"><h3>'+loc("數字對得起來","The numbers line up")+'</h3>'
++'<div class="cmp-eq"><span class="off">'+esc(loc("荷蘭安打 大會公布 6","Dutch hits, organisers 6"))+'</span><span>−</span><span class="team">'+esc(loc("台灣隊紀錄 4","Taiwan record 4"))+'</span><span>= 2</span></div>'
++'<div class="cmp-eq"><span class="team">'+esc(loc("台灣隊失誤 台灣隊紀錄 3","Taiwan errors, Taiwan record 3"))+'</span><span>−</span><span class="off">'+esc(loc("大會公布 1","organisers 1"))+'</span><span>= 2</span></div>'
++'<p>'+loc("荷蘭安打差 2 支，台灣隊失誤也差 2 次，正好就是那 2 球：一球記成安打，荷蘭安打多 1 支，台灣隊失誤就少 1 次。",
+"Netherlands hits differ by 2, and Taiwan errors also differ by 2: exactly those two plays. Each play written as a hit adds one Netherlands hit and takes away one Taiwan error.")+'</p></div>'
++'<div class="cmp-card"><h3>'+loc("比分沒有變","The score did not change")+'</h3>'
++'<p>'+loc("那兩位上壘的荷蘭跑者，後來都沒有得分。所以讀哪一份紀錄，比分都是 5 比 0，贏的都是台灣隊。",
+"Neither of those two Netherlands runners who reached base went on to score. So whichever record you read, the score is 5 to 0, and Taiwan won either way.")+'</p></div>'
++'<div class="cmp-card"><h3>'+loc("還不知道的地方","What we still do not know")+'</h3>'
++'<p>'+loc("台灣隊紀錄寫了 3 次失誤的局數；大會只公布失誤總共 1 次，沒有寫是哪一球。所以到底哪 2 球看法不同，現在還不知道，我們不猜。等以後有新消息，再接著聊。",
+"Taiwan's record lists the innings of its 3 errors; the organisers publish only the total of 1 error, without saying which play it was. So exactly which two plays were seen differently is still not known, and we do not guess. When there is new word, we can pick the chat up again.")+'</p></div>'
 +'</div></section>'
-+'<section class="cmp-sec" aria-label="'+esc(loc("我們怎麼聊這兩方紀錄","How we chat about the two records"))+'">'
-+'<h2>'+loc("我們怎麼聊這兩方紀錄","How we chat about the two records")+'</h2>'
-+'<div class="cmp-cards"><div class="cmp-card"><ul>'
-+'<li>'+loc("只分<b>兩方</b>：大會公布的數字標 WBSC，台灣隊的數字標紀錄整理：賴佳欣、郭亦倫（兩人同屬台灣隊這一方），讀的人一眼分清是哪一方。","Just <b>two sides</b>: the organisers' figures labelled WBSC, and Taiwan's figures labelled with the record compilers, 賴佳欣 and 郭亦倫, both on the Taiwan side, so you always know which side is which.")+'</li>'
-+'<li>'+loc("<b>不把兩方數字混在一起</b>：不混算，不把大會公布的安打和台灣隊紀錄的失誤加在一起算新的總數。","<b>Never mixed together</b>: the two records are not combined, and the organisers' hits and Taiwan's errors are never added into a new total.")+'</li>'
-+'<li>'+loc("大會沒公布的地方標<b>未公布</b>，不補 0、不推算、不自己編。","Where the organisers have not published a detail, we mark <b>not published</b>: no filling with zero, no estimates, nothing invented.")+'</li>'
-+'</ul></div>'
-+'<div class="cmp-card"><ul>'
-+'<li>'+loc("台灣隊的紀錄<b>照原樣保留</b>在第二區，照原樣聊。","Taiwan's record <b>stays exactly as written</b> in Section 2.")+'</li>'
-+'<li>'+loc("大會公布的紀錄<b>照大會公布</b>，不為了讓數字整齊，改掉大會的 6 安。","The organisers' record <b>stays as published</b>; its 6 hits are not tidied away to make the numbers neater.")+'</li>'
-+'<li>'+loc("這樣聊，兩方紀錄都原樣留著，讀的人也聽得懂來龍去脈，不用選邊站。","Chatted through this way, both records stay as they are, the whole picture makes sense, and nobody has to pick a side.")+'</li>'
-+'</ul></div></div></section>'
-
-+'<section class="cmp-sec" aria-label="'+esc(loc("聊完之後，分享你的感受","After the chat, share how it felt"))+'">'
-+'<h2><span class="cmp-sticker pink">'+esc(loc("分享感受","Share a feeling"))+'</span>'+loc("聊完這兩方紀錄，你的感覺是？","After chatting through both records, how does it feel?")+'</h2>'
-+'<p class="cmp-vote-q">'+loc("這不是選邊站，也不用分對錯。就像聽完一段解說，心裡總會留下一種感覺：選最接近你心情的那一個就好。兩方紀錄都值得好好聽，輕鬆聊就好。","This is not about picking a side, and there is no right or wrong. Like the feeling that stays with you after a good piece of commentary, just pick the one closest to your mood. Both records are worth hearing; just a friendly chat.")+'</p>'
++'<section class="cmp-sec" aria-label="'+esc(loc("其他四場","The other four games"))+'">'
++'<h2>'+loc("其他四場","The other four games")+'</h2>'
++'<p class="cmp-note">'+loc("巴基斯坦、義大利、古巴、英國這四場，目前只有大會公布的紀錄，台灣隊的紀錄還沒有，所以這一區先聊荷蘭這一場。",
+"For Pakistan, Italy, Cuba and Great Britain, only the organisers' published record is available so far; Taiwan's record is not there yet, so this section chats about the Netherlands game first.")+'</p>'
++'<div class="cmp-games">'+otherHtml+'</div></section>'
++'<section class="cmp-sec" aria-label="'+esc(loc("分享感受","Share a feeling"))+'">'
++'<h2><span class="cmp-sticker pink">'+esc(loc("分享感受","Share a feeling"))+'</span>'+loc("聊完之後，你心裡留下的是哪一種感覺？","After the chat, which feeling stays with you?")+'</h2>'
 +'<div class="cmp-vote-btns" role="group" aria-label="'+esc(loc("感受選項","Feeling options"))+'">'
 +CMP_VOTE_OPTS.map(function(o){
 return '<button class="cmp-vote-btn" data-vote="'+o[0]+'" aria-pressed="'+(cmpVoted===o[0])+'">'
 +cmpBallSvg()+'<span>'+esc(loc(o[1],o[3]))+'</span><small>'+esc(loc(o[2],o[4]))+'</small></button>';}).join("")
 +'</div>'
 +'<div class="cmp-chart" id="cmpVoteChart">'+cmpVoteChartHtml()+'</div>'
-+'<p class="cmp-scope" style="margin-top:.9rem">'+loc("保存範圍先講清楚：這裡只算<b>你這次開啟</b>分享的感受，重新整理就歸零，<b>不是全站統計</b>，不會傳給其他人。想做真的大家一起分享，需要另做伺服器版。","Honest note: this counts only feelings shared in <b>your current session</b> and resets on refresh. It is <b>not a site-wide tally</b> and is not sent to anyone. A real shared version would need a server.")+'</p>'
++'<p class="cmp-scope" style="margin-top:.9rem">'+esc(loc("你選的感覺只留在你這次打開的畫面，關掉就不見，也不會傳給其他人。","The feeling you pick stays only on the screen you have open now; close it and it is gone, and it is not sent to anyone else."))+'</p>'
 +'</section>'
 +'<section class="cmp-sec" aria-label="'+esc(loc("故事牆","Story wall"))+'">'
-+'<h2><span class="cmp-sticker mint">'+esc(loc("故事牆","Story wall"))+'</span>'+loc("留一句你聊完之後的感受","Leave one feeling after the chat")+'</h2>'
-+'<p class="cmp-note">'+loc("分享你的感受，或你自己的球場故事。這裡不是辯論場，是輕鬆聊聊：友善、簡短、不放連結，兩方紀錄都值得好好聽。","Share how it felt, or a ballpark story of your own. This is not a debating hall; it is a friendly chat: kind, short, no links, and both records are worth hearing.")+'</p>'
++'<h2><span class="cmp-sticker mint">'+esc(loc("故事牆","Story wall"))+'</span>'+loc("留一句你的感受","Leave one feeling of yours")+'</h2>'
++'<p class="cmp-note">'+loc("留一句你的感受，或你自己的球場故事。友善、簡短就好，不能放連結。",
+"Leave a feeling, or a ballpark story of your own. Friendly and short is plenty, and no links, please.")+'</p>'
 +'<div class="cmp-moods" role="group" aria-label="'+esc(loc("分享靈感，點了自動填入","Writing prompts"))+'" style="margin-bottom:.8rem">'
 +[loc("聽完精彩時刻聊一聊，我想到","After hearing these great moments, I thought of"),loc("球場上最難忘的聲音是","The ballpark sound I will never forget is"),loc("想對台灣隊說一句","One thing I want to say to the Taiwan team")].map(function(pr){
 return '<button class="cmp-mood" data-cmpprompt="'+esc(pr)+'">'+esc(pr)+'…</button>';}).join("")
@@ -5670,20 +5651,15 @@ return '<button type="button" class="cmp-mood" data-cmpmood="'+m[0]+'" aria-pres
 +'<button class="cmp-submit" type="submit">'+esc(loc("貼上故事牆","Post to the story wall"))+'</button>'
 +'<p class="cmp-form-msg" id="cmpFormMsg" role="status"></p>'
 +'</form>'
-+'<p class="cmp-scope">'+loc("保存範圍先講清楚：留言只顯示在<b>你這次開啟的畫面</b>，重新整理或關閉就消失，<b>不會傳給其他人，也不是全站留言板</b>。基本防濫用：暱稱 12 字、留言 80 字、不能放連結、送太快會擋、重複句會擋、最多 30 句。想做真的大家一起接故事，需要另做伺服器版。","Honest note: messages appear only in <b>your current session</b> and disappear on refresh or close. They are <b>not sent to anyone and this is not a site-wide board</b>. Basic safeguards: nickname up to 12 characters, message up to 80, no links, rate limit, duplicate block, 30 messages max. A real shared story wall would need a server version.")+'</p>'
++'<p class="cmp-scope">'+esc(loc("留言只留在你這次打開的畫面，關掉就不見，也不會傳給其他人。","Messages stay only on the screen you have open now; close it and they are gone, and they are not sent to anyone else."))+'</p>'
 +'<div class="cmp-wall" id="cmpWall">'+cmpWallHtml()+'</div>'
 +'</section>'
-+'<section class="cmp-sec" aria-label="'+esc(loc("其他四場，台灣隊紀錄未提供","The other four games, Taiwan record not provided"))+'">'
-+'<h2>'+loc("其他四場：台灣隊的紀錄還沒提供","The other four games: Taiwan record not provided yet")+'</h2>'
-+'<p class="cmp-note">'+loc("巴基斯坦、義大利、古巴、英國四場，目前只有大會公布的紀錄（WBSC 逐局成績表），台灣隊的紀錄還沒提供，所以先收起，資料整理中，尚未開放。等台灣隊的紀錄送來，我們再兩方一起慢慢聊；在那之前先不開放、不先填。","Pakistan, Italy, Cuba and Great Britain currently have only the organisers' published record, the WBSC line score; Taiwan's record has not been provided yet, so they stay closed for now. When Taiwan's record arrives, we can chat through both sides together.")+'</p>'
-+'<div class="cmp-games">'+otherHtml+'</div></section>'
-+'<section class="cmp-sec" aria-label="'+esc(loc("來源","Sources"))+'">'
-+'<h2>'+loc("來源","Sources")+'</h2>'
-+'<p class="cmp-note">'+loc("兩方紀錄各有出處：大會公布的紀錄出自 WBSC Day 3 新聞與官方逐局成績表；台灣隊的紀錄出自賴佳欣、郭亦倫共同整理的荷蘭場單場紀錄表，兩人同屬台灣隊這一方（第二區完整打席明細，換區先回首頁再選第二區）。","Both records have their sources: the organisers' published record from the WBSC Day 3 report and official line score; Taiwan's record from the Netherlands single-game record compiled together by 賴佳欣 and 郭亦倫, both on the Taiwan side, with the full play-by-play details in Section 2. To switch sections, go back to the cover first.")+'</p>'
++'<section class="cmp-sec" aria-label="'+esc(loc("想多讀一點","Read a little more"))+'">'
++'<h2>'+loc("想多讀一點","Read a little more")+'</h2>'
 +'<div class="cmp-links">'
-+'<a href="'+OFFICIAL_AUDIT.newsUrl+'" target="_blank" rel="noopener">'+esc(loc("WBSC Day 3 新聞","WBSC Day 3 report"))+' →</a>'
-+'<a href="'+OFFICIAL_AUDIT.boxUrl+'" target="_blank" rel="noopener">'+esc(loc("WBSC 官方逐局成績表","WBSC official line score"))+' →</a>'
-+'<button data-coverbtn="1">'+esc(loc("回首頁選第二區讀完整打席明細","Back to cover for Section 2"))+' →</button>'
++'<a href="'+OFFICIAL_AUDIT.newsUrl+'" target="_blank" rel="noopener">'+esc(loc("大會第 3 天賽事報導","Organisers' Day 3 game report"))+' →</a>'
++'<a href="'+OFFICIAL_AUDIT.boxUrl+'" target="_blank" rel="noopener">'+esc(loc("大會每一局得分表","Organisers' runs-by-inning table"))+' →</a>'
++'<button data-coverbtn="1">'+esc(loc("台灣隊這場的紀錄在第二區，回首頁再選第二區就好","Taiwan's record for this game is in Section 2; go back to the cover and pick Section 2"))+' →</button>'
 +'</div>'
 +'<div class="btnrow"><button class="btn" data-act="speak">▶ '+loc("開始聽精彩時刻聊一聊","Listen to Great Moments, Let's Chat")+'</button></div>'
 +'</section>'
@@ -7452,40 +7428,22 @@ if(isCover()){
 if(enVoice)return "Cover. Taiwan at the 3rd WBSC Blind Baseball International Cup finished with two wins and three losses, in fourth place. "
 +"Key numbers: team batting average point three two eight, 43 hits, 15 runs scored, and 28 runs allowed. "
 +"Hits by game: Pakistan 18, Italy 3, Netherlands 14, Cuba 1, and Great Britain 7. "
-+"There are three sections to pick from the cover: Section 1, Taiwan Games, with nine pages; Section 2, the Taiwan Scorebook; and Section 3, Great Moments, Let's Chat, a friendly chat about the record published by the organisers and Taiwan's own record. "
++"There are three sections to pick from the cover: Section 1, Taiwan Games, with nine pages; Section 2, the Taiwan Scorebook; and Section 3, Great Moments, Let's Chat: the Netherlands game, two records, a slow chat. "
 +"The last page is the statement and feedback form, which takes about one minute to complete. "
 +"Only the Netherlands game opens its record table, play by play. Pakistan, Italy, Cuba and Great Britain have no record received yet and are not open yet, folded away. Tap any player to hear that player introduced. "
 +"To switch sections, go back to the cover first, then pick Section 1, Section 2 or Section 3.";
 return "封面首頁。台灣隊在第三屆 WBSC 盲人棒球國際盃，2 勝 3 敗，第四名。"
 +"重點數據：全隊打擊率 .328，安打 43 支，得分 15 分，失分 28 分。"
 +"五場安打：巴基斯坦 18 支，義大利 3 支，荷蘭 14 支，古巴 1 支，英國 7 支。"
-+"首頁有三個入口：第一區台灣隊賽事，共 9 頁；第二區台灣隊紀錄表；第三區精彩時刻聊一聊，大會公布的紀錄和台灣隊的紀錄兩方一起輕鬆聊。"
++"首頁有三個入口：第一區台灣隊賽事，共 9 頁；第二區台灣隊紀錄表；第三區精彩時刻聊一聊，荷蘭這一場，兩份紀錄，慢慢聊。"
 +"最後一頁是聲明與回饋，可以填寫表單，約一分鐘。"
 +"只有荷蘭戰可以點進去讀本場紀錄表，逐打席紀錄。其他四場巴基斯坦、義大利、古巴、英國尚未收到紀錄，尚未開放，收起，資料整理中。點任一位球員，就語音介紹那個人。"
 +"換區先回到首頁，再選第一區、第二區或第三區精彩時刻聊一聊。";
 }
 if(isExcel())return enVoice?(XL_SPEECH_EN[xlSheet]||XL_SPEECH_EN.record):(XL_SPEECH[xlSheet]||XL_SPEECH.record);
 if(isCompare()){
-if(enVoice)return "Section 3, Great Moments, Let's Chat. Why does this section exist? There are only two sides here: on one side, the record published by the organisers; on the other, Taiwan's own record. 賴佳欣 and 郭亦倫 both belong to the Taiwan side and compiled that record together; they did not each write a separate version. When the numbers differ, it is usually not a mistake; those plays were judged differently by the two sides. So we keep those great moments here to chat about lightly, with no right or wrong and no taking sides, and you are invited to share your view. "
-+"In the Netherlands game, Taiwan won five to nothing, and both sides agree on the score. The interesting part is two plays in the middle, written differently on the two sides. "
-+"In the organisers' published record: Netherlands six hits, Taiwan one error, Dirk three hits. "
-+"In Taiwan's record, compiled together by 賴佳欣 and 郭亦倫 on the Taiwan side: Netherlands four hits, Taiwan three errors. "
-+"Here is how it happened: on two plays, Taiwan's record says error, while the organisers' published record says hit. Organiser 賴佳欣 has confirmed this was not a data-entry mistake; the two sides judged those plays differently. "
-+"And did those two runners ever score? They did not. So whichever side's record you read, the score, the line score, Taiwan fourteen hits and Netherlands two errors all agree. "
-+"One small question mark remains: which two plays became hits in the organisers' record is not published, so we never guess. "
-+"Both records stay exactly as they are, labelled by source and never combined. Taiwan's record stays exactly as it is in Section 2. "
-+"After the chat, you can share how it felt: I hear a hit, I hear a sigh on defense, or both records are worth hearing. There is also a story wall for a feeling or a ballpark story of your own. Both live only in your current session and reset on refresh; they are not shared site-wide. "
-+"For the other four games, Pakistan, Italy, Cuba and Great Britain, only the organisers' published line score is available so far; Taiwan's record has not been provided yet, so they stay not open yet, still being organised.";
-return "第三區，精彩時刻聊一聊。為什麼有這一區呢？先說清楚，這裡只分兩方：一方是大會公布的紀錄，一方是台灣隊的紀錄。賴佳欣、郭亦倫同屬台灣隊這一方，共同整理紀錄，不是各寫一個版本。數字不一樣，多半不是誰寫錯，而是那 2 球兩方認定不同。所以我們把這些精彩時刻收在這裡，不分對錯、不製造對立，輕鬆聊，也歡迎你分享你的看法，一起聊一聊。"
-+"荷蘭戰台灣隊 5 比 0 獲勝，比分兩方相同。有趣的是中間有 2 球，兩方寫法不同。"
-+"大會公布的紀錄寫：荷蘭 6 支安打，台灣隊失誤 1 次，Dirk 3 支安打。"
-+"台灣隊的紀錄，由同屬台灣隊這一方的賴佳欣和郭亦倫共同整理，寫的是：荷蘭 4 支安打，台灣隊失誤 3 次。"
-+"轉折在這 2 球：台灣隊的紀錄寫下失誤，大會公布的紀錄寫下安打。承辦賴佳欣已確認，這不是登打錯誤，而是兩方認定不同。"
-+"那兩位上壘的跑者後來得分了嗎？沒有。所以不管讀哪一方的紀錄，比分、逐局得分、台灣隊 14 支安打、荷蘭失誤 2 次，都完全相同。"
-+"還留了一個小問號：哪 2 球在大會公布的紀錄裡成了安打，大會沒有逐球公布，標未公布，不猜、不編。"
-+"兩方紀錄都原樣留著，分開標來源，不混算；台灣隊的紀錄照原樣保留，在第二區。"
-+"聊完之後，你可以分享你的感覺：我聽見安打的聲音、我聽見守備的嘆息，或是兩方紀錄都值得聽。也有故事牆，可以留一句感受或你自己的球場故事。這些只存在這次開啟的畫面，重新整理就消失，不是全站共享。"
-+"其他四場巴基斯坦、義大利、古巴、英國，目前只有大會公布的逐局成績表，台灣隊的紀錄還沒提供，資料整理中，尚未開放。";
+if(enVoice)return "Section 3, Great Moments, Let's Chat. The Netherlands game: Taiwan won five to nothing. Two plays are written differently in the two records: one published by the organisers, one Taiwan's own. First, where they agree: the score is five to nothing, Taiwan fourteen hits, Netherlands two errors. Where they differ: Netherlands hits, six in the organisers' published record and four in Taiwan's record; Taiwan errors, one in the organisers' published record and three in Taiwan's record. The same play, written as a hit on one side and an error on the other: those are the two plays. Neither runner who reached base went on to score, so the score did not change. Exactly which two plays were seen differently is still not known, and we do not guess. For the other four games, Taiwan's record is not there yet, so this section chats about the Netherlands game first. After the chat you can pick a feeling, or leave a line of your own; both stay only on the screen you have open now.";
+return "第三區，精彩時刻聊一聊。荷蘭這一場，台灣隊 5 比 0 贏了。有 2 球，兩份紀錄寫得不一樣：一份是大會公布的，一份是台灣隊自己的。先說一樣的地方：比分 5 比 0，台灣隊 14 支安打，荷蘭失誤 2 次。不一樣的是：荷蘭安打，大會公布 6 支，台灣隊紀錄 4 支；台灣隊失誤，大會公布 1 次，台灣隊紀錄 3 次。同一球，一邊記安打，一邊記失誤，差的就是這 2 球。那兩位上壘的跑者都沒有得分，比分沒有變。到底哪 2 球看法不同，現在還不知道，我們不猜。其他四場，台灣隊的紀錄還沒有，這一區先聊荷蘭這一場。聊完可以選一種感覺，也可以留一句話，都只留在你這次打開的畫面。";
 }
 var el=document.querySelector(".page.on .summary");
 var items=el?Array.prototype.map.call(el.querySelectorAll(".summary-list > li"),function(li){
@@ -8273,7 +8231,7 @@ syncToggles();
 return;
 }
 if(isCompare()){
-stage.innerHTML='<div class="page on" role="region" aria-label="'+esc(loc("第三區，精彩時刻聊一聊，大會公布的紀錄與台灣隊的紀錄，兩方一起輕鬆聊","Section 3, Great Moments, Let's Chat"))+'">'+comparePage()+'</div>';
+stage.innerHTML='<div class="page on" role="region" aria-label="'+esc(loc("第三區，精彩時刻聊一聊，荷蘭這一場，兩份紀錄，慢慢聊","Section 3, Great Moments, Let's Chat: the Netherlands game, two records, a slow chat"))+'">'+comparePage()+'</div>';
 document.getElementById("pageInd").innerHTML=lang==="en"?"<b>Section 3</b>":"<b>第三區</b>";
 document.getElementById("progBar").style.width="100%";
 document.getElementById("prevBtn").disabled=false;
@@ -8286,7 +8244,7 @@ bindPage();
 translateTree(document.body);
 if(focus){
 var cmpH=stage.querySelector("[data-h]");if(cmpH)cmpH.focus({preventScroll:true});
-announce(loc("第三區，精彩時刻聊一聊。荷蘭戰有 2 球，大會公布的紀錄與台灣隊的紀錄寫法不同，兩方一起輕鬆聊。","Section 3, Great Moments, Let's Chat. Two plays were written differently in the organisers' published record and in Taiwan's own record."));
+announce(loc("第三區，精彩時刻聊一聊。荷蘭這一場，兩份紀錄，慢慢聊。","Section 3, Great Moments, Let's Chat. The Netherlands game, two records, a slow chat."));
 if(voiceOn)speak();
 }
 syncToggles();
@@ -8326,7 +8284,7 @@ if(v!=="cover"&&ver!=="cover"){zoneBlock();return;}
 ver=v;playerIdx=0;
 render(true);window.scrollTo(0,0);
 announce(isCover()?"封面首頁。"
-:isCompare()?"第三區，精彩時刻聊一聊。荷蘭戰有 2 球，大會公布的紀錄與台灣隊的紀錄寫法不同。"
+:isCompare()?"第三區，精彩時刻聊一聊。荷蘭這一場，兩份紀錄，慢慢聊。"
 :isExcel()?"台灣隊紀錄表，"+xlSheetName()+"。荷蘭 0 分 4 安 2 失誤，台灣隊 5 分 14 安 3 失誤。"
 :"台灣隊賽事，第 "+(cur+1)+" 頁："+PAGES[cur].name+"。"+gameSummaryText(g()));
 if(voiceOn)speak();
