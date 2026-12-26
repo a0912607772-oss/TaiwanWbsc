@@ -4613,25 +4613,24 @@ font-size:1.05rem;font-weight:900;letter-spacing:.06em;transform:rotate(-1.2deg)
 .fig-tap{display:inline-block;margin-top:1.1rem;background:#14100C;color:#FFF9EA;
 border:3.5px solid #14100C;border-radius:999px;padding:.45rem 1.25rem;
 font-family:"Noto Sans TC",sans-serif;font-size:1.15rem;font-weight:900}
-/* 圖1 一樣：紅底金字大比分＋77號照片完整不裁切 */
+/* 第三區文字不要重影：三圖與區內標題都不留偏移陰影，繼承來的也擋掉，只剩一層字本身 */
+.cmp-fig,.cmp-fig *,.cmp3 h1,.cmp3 .cmp-sec>h2{text-shadow:none!important}
+/* 圖1 一樣：紅底金字大比分，不放照片 */
 .fig-same{background:repeating-conic-gradient(from -90deg at 88% 18%,rgba(217,164,65,.34) 0 8deg,transparent 8deg 16deg),#C1271B;
 color:#FFF9EA;box-shadow:10px 10px 0 #D9A441}
-.fig-same .fig-title{text-shadow:4px 4px 0 #14100C}
-.fig-same-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,290px);gap:1.4rem;align-items:center}
+.fig-same-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.4rem;align-items:center;text-align:center}
 .fig-score{display:block;color:#FFD98A;font-size:clamp(4.6rem,14vw,8.2rem);font-weight:900;
-line-height:1.05;text-shadow:6px 6px 0 #14100C;white-space:nowrap}
-.fig-score small{font-size:clamp(1.3rem,3.4vw,1.9rem);color:#FFF9EA;text-shadow:3px 3px 0 #14100C;margin:0 .35em}
-.fig-lines{display:grid;gap:.8rem;margin-top:1.1rem}
+line-height:1.05;white-space:nowrap}
+.fig-score small{font-size:clamp(1.3rem,3.4vw,1.9rem);color:#FFF9EA;margin:0 .35em}
+.fig-lines{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.1rem}
 .fig-lines span{background:#FFF9EA;color:#14100C;border:4.5px solid #14100C;border-radius:10px;
 box-shadow:6px 6px 0 #14100C;padding:.75rem 1.1rem;font-size:clamp(1.45rem,4.4vw,2.1rem);font-weight:900;line-height:1.4}
 .fig-lines span:nth-child(2){background:#D9A441}
-.fig-photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;
-border:5px solid #14100C;border-radius:10px;box-shadow:7px 7px 0 #14100C;background:#F7ECD2}
 .fig-same .fig-tap{background:#FFD98A;color:#14100C}
 /* 圖2 不一樣：米白底左右兩欄紅黑數字牌 */
 .fig-diff{background:radial-gradient(rgba(20,16,12,.14) 2px,transparent 2.2px) 0 0/22px 22px,#F7ECD2;
 box-shadow:10px 10px 0 #C1271B}
-.fig-diff .fig-title{color:#C1271B;text-shadow:3.5px 3.5px 0 #D9A441}
+.fig-diff .fig-title{color:#C1271B}
 .fig-diff-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr) minmax(0,.85fr);gap:.85rem;margin-top:1rem}
 .fig-diff-grid>span{border:4.5px solid #14100C;border-radius:10px;box-shadow:5px 5px 0 #14100C;
 padding:.8rem .9rem;font-weight:900;line-height:1.4;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -4650,7 +4649,7 @@ font-size:1.05rem;font-weight:700;color:#4A3B28}
 .fig-two{background:repeating-conic-gradient(from -90deg at 50% 34%,rgba(217,164,65,.30) 0 8deg,transparent 8deg 16deg),#14100C;
 color:#FFF9EA;box-shadow:10px 10px 0 #C1271B;text-align:center}
 .fig-two .fig-no{background:#D9A441;color:#14100C}
-.fig-two .fig-title{color:#FFD98A;text-shadow:4px 4px 0 #C1271B}
+.fig-two .fig-title{color:#FFD98A}
 .fig-two-stage{display:flex;align-items:center;justify-content:center;gap:clamp(.6rem,4vw,2.2rem);margin:1.2rem 0 .4rem}
 .fig-two-side{font-size:clamp(1.9rem,6.5vw,3.2rem);font-weight:900;line-height:1.25;white-space:nowrap}
 .fig-two-side.hit{color:#FFD98A}.fig-two-side.err{color:#FF8F7A}
@@ -4680,14 +4679,14 @@ font-size:1.45rem;font-weight:900;line-height:1.5;padding:.35rem 0}
 .cmp-more .cmp-links a:nth-child(2){background:#C1271B;color:#FFF9EA}
 .cmp-more .cmp-links button{background:#FFF9EA;color:#14100C}
 .cmp-more .btnrow{margin-top:1rem}
-/* 字幕：透明單層，無底色塊、無邊框，只有一層文字，跟朗讀同步 */
+/* 點讀字幕：全站只有一個節點，透明無底色塊無邊框，單層文字跟朗讀段落同步 */
 .cmp-caption{position:fixed;left:50%;transform:translateX(-50%);
 bottom:calc(var(--pad-bottom,0px) + 118px);z-index:70;pointer-events:none;
 width:max-content;max-width:min(92vw,920px);box-sizing:border-box;text-align:center;
 background:transparent;border:none;box-shadow:none;padding:0 .4rem;
 color:#FFFFFF;font-family:"Noto Sans TC",sans-serif;font-weight:900;
 font-size:clamp(1.45rem,4.6vw,2.3rem);line-height:1.45;
-text-shadow:2px 2px 0 #000,-2px 2px 0 #000,2px -2px 0 #000,-2px -2px 0 #000,0 3px 6px rgba(0,0,0,.85)}
+text-shadow:0 2px 10px rgba(0,0,0,.95)}
 .cmp-caption[hidden]{display:none!important}
 body.reduced .cmp-fig{background-image:none;box-shadow:none}
 body.reduced .fig-same{background-color:#C1271B}
@@ -4704,7 +4703,7 @@ body.reduced .fig-no{transform:none}
 .fig-two-side{font-size:1.55rem}
 .fig-two-arrow{font-size:1.6rem}
 .fig-two-ball{width:92px}
-.fig-photo{width:min(72vw,300px);margin:0 auto}
+.fig-lines{grid-template-columns:1fr}
 .fig-diff-grid{gap:.6rem}
 .fig-diff-grid>span{padding:.65rem .5rem;border-width:4px;box-shadow:4px 4px 0 #14100C}
 .cmp-caption{bottom:calc(var(--pad-bottom,0px) + 132px);max-width:94vw}
@@ -4756,6 +4755,8 @@ body.reduced .fig-no{transform:none}
 <button class="navbtn next" id="nextBtn">下一頁 →</button>
 </div>
 </footer>
+
+<div class="cmp-caption" id="cmpCaption" aria-hidden="true" hidden></div>
 
 <button class="pointfab" id="pointReadFab" aria-pressed="false" aria-label="點讀已關閉，按此開啟點讀"><span class="pf-main">點讀已關閉</span><span class="pf-sub">點我開啟</span></button>
 
@@ -6088,7 +6089,7 @@ en:"Only three numbers differ. Netherlands hits, six against four. Taiwan errors
 two:{zh:"那兩球，同一球兩種看法，一邊記安打一邊記失誤，比分沒有變，哪兩球還不知道，我們不猜。",
 en:"Those two plays: the same play, two ways of seeing it. One side wrote a hit, the other an error. The score did not change. Which two plays they were is still unknown, and we do not guess."}
 };
-/* 字幕透明單層：同一個字幕節點跟著朗讀段落換字，唸完或停止就收起 */
+/* 點讀字幕透明單層：全站同一個字幕節點跟著朗讀段落換字，唸完或停止就收起 */
 function cmpShowCaption(part){
 var c=document.getElementById("cmpCaption");if(!c)return;
 c.textContent=part;c.hidden=false;
@@ -6135,7 +6136,6 @@ return '<div class="cmp cmp3">'
 +'<span class="fig-lines"><span>'+esc(loc("台灣 14 支安打","Taiwan: 14 hits"))+'</span>'
 +'<span>'+esc(loc("荷蘭失誤 2 次","Netherlands: 2 errors"))+'</span></span>'
 +'</span>'
-+'<img class="fig-photo" src="assets/img-55536fb966.jpg" alt="'+esc(loc("77 號宋晴天穿藍色球衣、戴墨鏡，在球場比讚","Number 77, SUNG Ching-Tian in a blue jersey and sunglasses, giving a thumbs-up at the ballpark"))+'">'
 +'</span>'
 +'<span class="fig-tap">▶ '+esc(loc("點圖朗讀","Tap to hear it"))+'</span></button>'
 /* 圖2 不一樣 */
@@ -6189,7 +6189,6 @@ return '<button class="cmp-vote-btn" data-vote="'+o[0]+'" aria-pressed="'+(cmpVo
 +'</div>'
 +'<div class="btnrow"><button class="btn" data-act="speak">▶ '+loc("用聽的：精彩時刻聊一聊","Listen: Great Moments, Let's Chat")+'</button></div>'
 +'</details>'
-+'<div class="cmp-caption" id="cmpCaption" aria-hidden="true" hidden></div>'
 +'</div>';
 }
 
@@ -8098,7 +8097,7 @@ if(!("speechSynthesis" in window)){speaking=false;clearReading();syncToggles();s
 if(speechSynthesis.paused&&!userPaused){try{speechSynthesis.resume();}catch(e){}}
 if(!speechSynthesis.speaking&&!speechSynthesis.pending&&!speechSynthesis.paused){
 speechIdleTicks++;
-if(speechIdleTicks>=2){speaking=false;clearReading();syncToggles();stopSpeechWatch();return;}
+if(speechIdleTicks>=2){speaking=false;clearReading();syncToggles();stopSpeechWatch();if(typeof cmpHideCaption==="function")cmpHideCaption();return;}
 }else speechIdleTicks=0;
 if(now-speechStartedAt>speechExpectedMs){
 try{speechSynthesis.cancel();}catch(e){}
@@ -8296,8 +8295,12 @@ parts.push(seg.slice(0,cut+1).trim());seg=seg.slice(cut+1).trim();
 if(seg)parts.push(seg);
 });
 parts=parts.filter(Boolean);
-if(!parts.length){speaking=false;speechParts=[];clearReading();syncToggles();updateVoiceStatus();return;}
-speechParts=parts;speechIdx=0;speechOpts=opts;speechVoice=pickVoice();
+if(!parts.length){speaking=false;speechParts=[];clearReading();syncToggles();updateVoiceStatus();if(typeof cmpHideCaption==="function")cmpHideCaption();return;}
+speechParts=parts;speechIdx=0;speechVoice=pickVoice();
+/* 點讀一律同步透明字幕：沒自帶 onPart 的點讀也掛上同一個單層字幕 */
+if(opts.point&&!opts.quiet&&!opts.onPart&&typeof cmpShowCaption==="function"){
+opts=Object.assign({},opts,{onPart:cmpShowCaption,onDone:cmpHideCaption});}
+speechOpts=opts;
 if(!opts.onPart&&typeof cmpHideCaption==="function")cmpHideCaption();
 speaking=!opts.quiet;
 if(!opts.point)voiceOn=true;
