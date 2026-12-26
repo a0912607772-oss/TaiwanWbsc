@@ -4895,6 +4895,68 @@ body.cover-mode .zone-entry.zone3{padding-left:2.5rem;padding-right:2.5rem}
 }
 @media print{.film-grain{display:none!important}}
 
+/* ============================================================
+   第三區方便閱讀版（2026-12-27 使用者拍板計畫）
+   一頁一件事往下滑：先一樣、再三圖、最後那2球與投票。
+   每圖只留圖＋一句話，說明收起點開才看；字放大、行距留白；
+   膠卷齒孔邊框縮窄不擋字；標題傳統海報宋體大字、內文清楚大字。
+   點讀懸浮鈕維持小半透明（見 .pointfab）。
+   ============================================================ */
+.cmp3{gap:3.2rem;padding:1.8rem clamp(3.4rem,9vw,5.2rem) 2.4rem}
+.cmp3::before,.cmp3::after{width:clamp(1.5rem,4vw,2.2rem)}
+.film-grain{opacity:.45}
+.cmp3 h1,.cmp-step>h2,.cmp3 .fig-title,.cmp3 .film-card .fc-main,.cmp3 .cmp-sec>h2{
+font-family:"Noto Serif TC","DFKai-SB","BiauKai","KaiTi",serif;font-weight:900;letter-spacing:.04em}
+.cmp3{font-family:"Noto Sans TC",system-ui,sans-serif}
+.cmp3-hint{font-size:1.45rem;line-height:1.9}
+.cmp-step{display:grid;gap:1.4rem;max-width:920px;width:100%;margin:0 auto}
+.cmp-step-no{margin:0;text-align:center;color:#FFD98A;font-size:1.25rem;font-weight:900;letter-spacing:.35em;text-indent:.35em}
+.cmp-step>h2{margin:0;text-align:center;color:#FFF9EA;font-size:clamp(2.3rem,7vw,3.6rem);line-height:1.35}
+.cmp-step-lead{margin:0;text-align:center;color:#F7ECD2;font-size:clamp(1.4rem,4.4vw,1.75rem);font-weight:700;line-height:1.95}
+.cmp-same-big{display:grid;gap:1rem;margin:0;padding:0;list-style:none}
+.cmp-same-big li{background:#F7ECD2;color:#14100C;border:5px solid #14100C;border-radius:14px;
+box-shadow:8px 8px 0 #C1271B;padding:1.2rem 1.4rem;text-align:center;
+font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;line-height:1.6}
+.cmp-same-big li b{color:#C1271B;font-size:1.35em}
+.cmp-figwrap{display:grid;gap:1rem}
+.cmp3 .cmp-fig{padding:1.7rem 1.6rem 1.5rem}
+.cmp3 .fig-title{font-size:clamp(2.1rem,6.5vw,3.2rem);line-height:1.35;margin:.8rem 0 1rem}
+.fig-one{display:block;margin-top:1.2rem;font-size:clamp(1.45rem,4.6vw,1.85rem);font-weight:900;line-height:1.85}
+.cmp-figmore{border:4px solid #D9A441;border-radius:12px;background:#0B0906;padding:.9rem 1.2rem 1.1rem}
+.cmp-figmore summary{cursor:pointer;color:#FFD98A;font-size:1.4rem;font-weight:900;line-height:1.7;padding:.3rem 0}
+.cmp-figmore p{margin:.8rem 0 0;color:#FFF9EA;font-size:1.35rem;font-weight:700;line-height:1.95}
+.cmp-why-big{margin:0;background:#14100C;color:#FFF9EA;border:5px solid #14100C;border-radius:14px;
+box-shadow:8px 8px 0 #D9A441;padding:1.5rem 1.5rem;text-align:center;
+font-size:clamp(1.55rem,5vw,2.15rem);font-weight:900;line-height:1.9}
+.cmp-why-big b{color:#FFD98A}
+.cmp3 .cmp-sec{padding:1.7rem 1.5rem 1.9rem}
+.cmp3 .cmp-sec>h2{font-size:clamp(2rem,6vw,2.9rem);line-height:1.4;margin-bottom:1.3rem}
+.cmp3 .cmp-vote-btn{min-height:140px;font-size:1.7rem;line-height:1.6}
+.cmp3 .cmp-vote-btn small{font-size:1.25rem}
+.cmp3 .cmp-form label{font-size:1.45rem;line-height:1.8}
+.cmp3 .cmp-form textarea{font-size:1.45rem;line-height:1.8;min-height:130px}
+.cmp3 .cmp-submit{min-height:88px;font-size:1.7rem}
+.cmp3 .cmp-scope{font-size:1.3rem;line-height:1.9}
+.cmp3 .cmp-other-one{font-size:1.45rem;line-height:1.9;padding:1.2rem 1.4rem}
+.cmp3 .cmp-more summary{font-size:1.6rem}
+@media (max-width:860px){
+.cmp3{gap:2.6rem;padding:1.4rem 2.05rem 2rem}
+.cmp-step-no{letter-spacing:.16em;text-indent:.16em}
+.cmp3::before,.cmp3::after{width:1.25rem}
+.cmp3 .cmp-fig{padding:1.3rem 1rem 1.2rem}
+.cmp-step{gap:1.15rem}
+.cmp-same-big li{box-shadow:6px 6px 0 #C1271B;padding:1rem 1rem}
+.cmp-why-big{box-shadow:6px 6px 0 #D9A441;padding:1.25rem 1rem}
+}
+
+/* 點讀懸浮鈕再縮小更透明（2026-12-27 使用者定：小半透明不佔空間） */
+.pointfab{min-height:44px;padding:.16rem .6rem;background:rgba(11,42,91,.32);
+border:1px solid rgba(255,196,0,.38);box-shadow:none;backdrop-filter:blur(3px)}
+.pointfab .pf-main{font-size:.88rem}
+.pointfab .pf-sub{font-size:.64rem;opacity:.8}
+.pointfab.is-on{background:rgba(217,45,32,.34);border-color:rgba(255,255,255,.4)}
+@media (max-width:640px){.pointfab{min-height:44px;padding:.16rem .6rem}.pointfab .pf-main{font-size:.88rem}}
+
 </style>
 </head>
 <body>
@@ -6317,14 +6379,11 @@ return '<span><span class="db-head"><span class="db-name">'+esc(r[0])+'</span>'
 +'</span></span>';
 }).join("")
 +'<span class="db-axis"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span>'
-+'<span class="fig-axis-title">'+esc(loc("橫軸：支／次（0–6）","Horizontal axis: hits / errors (0-6)"))+'</span>'
 +'</span>';
 }
 /* 圖2 背靠背長條圖：中間項目，左紅條大會公布、右金條台灣隊紀錄 */
 function cmpBackHtml(rows){
-return '<span class="bk-wrap" aria-hidden="true"><span class="bk-heads"><span class="bk-h-off">← '
-+esc(loc("大會公布","Published"))+'</span><span></span><span class="bk-h-team">'
-+esc(loc("台灣隊紀錄","Taiwan record"))+' →</span></span>'
+return '<span class="bk-wrap" aria-hidden="true">'
 +'<span class="bk-rows">'+rows.map(function(r){
 return '<span class="bk-row">'
 +'<span class="bk-side"><span class="bk-bar off" style="width:'+(r[1]/6*100)+'%"></span></span>'
@@ -6335,7 +6394,6 @@ return '<span class="bk-row">'
 +'<span class="bk-scale"><span class="bk-scale-side"><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span><span>0</span></span>'
 +'<span class="bk-scale-mid">'+esc(loc("支／次","count"))+'</span>'
 +'<span class="bk-scale-side"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></span></span>'
-+'<span class="fig-axis-title">'+esc(loc("橫軸：支／次（0–6），中間是 0，往兩邊變大","Horizontal axis: hits / errors (0-6), zero in the middle, growing both ways"))+'</span>'
 +'</span>';
 }
 /* 圖3 坡度圖：左大會公布、右台灣隊紀錄，三條線看升降 */
@@ -6364,54 +6422,74 @@ out+='<text x="232" y="'+(Y(r[1])+8)+'" font-size="'+fs+'" text-anchor="end" fil
 /* 右邊項目名：跟著線走，弱視不用回左邊找 */
 +'<text x="458" y="'+(Y(r[2])+8)+'" font-size="'+fs+'" text-anchor="start" fill="'+cols[i]+'" style="fill:'+cols[i]+'">'+esc(r[0])+'</text>';
 });
-return out+'</svg>'
-+'<span class="fig-axis-title">'+esc(loc("縱軸：支／次（0–6）；左邊大會公布，右邊台灣隊紀錄，線的兩頭都寫項目名","Vertical axis: hits / errors (0-6); left is the organisers' published record, right is Taiwan's record, and each line is named at both ends"))+'</span>';
+return out+'</svg>';
 }
 function comparePage(){
 var rows=cmpRows();
+function step(no,total,title,lead,inner){
+return '<section class="cmp-step" aria-label="'+esc(title)+'">'
++'<p class="cmp-step-no">'+esc(loc("第 "+no+" 件事 · 共 "+total+" 件","Step "+no+" of "+total))+'</p>'
++'<h2>'+esc(title)+'</h2>'
++(lead?'<p class="cmp-step-lead">'+lead+'</p>':"")
++inner+'</section>';
+}
+function figMore(sub,read){
+return '<details class="cmp-figmore"><summary>'+esc(loc("說明，點開看","Explanation, tap to open"))+'</summary>'
++'<p>'+esc(sub)+'</p><p>'+esc(read)+'</p></details>';
+}
 return '<div class="cmp cmp3"><span class="film-grain" aria-hidden="true"></span>'
 +'<h1 tabindex="-1" data-h>'+cmpBallSvg()+loc("第三區 · 精彩時刻聊一聊","Section 3 · Great Moments, Let's Chat")+' <span class="k">'+loc("荷蘭這一場，兩份紀錄，慢慢聊","The Netherlands game, two records, a slow chat")+'</span></h1>'
-+'<p class="cmp3-hint">'+esc(loc("三種對比圖都上：啞鈴圖、背靠背長條圖、坡度圖。點圖就朗讀，再點一次停止。","All three comparison charts are here: dumbbell, back-to-back bars, and slope. Tap a chart to hear it; tap again to stop."))+'</p>'
-+'<p class="cmp-agree-strip">'+loc("一樣的地方先說：台灣 <b>5 : 0</b> 荷蘭、台灣 <b>14</b> 支安打、荷蘭失誤 <b>2</b> 次，兩份紀錄都一樣。下面三張圖，只看不一樣的三個數字。","First, where they agree: Taiwan <b>5 : 0</b> Netherlands, Taiwan <b>14</b> hits, Netherlands <b>2</b> errors. Both records agree. The three charts below show only the three numbers that differ.")+'</p>'
-/* 默片字卡一：開場 */
-+'<p class="film-card"><span class="fc-no">'+esc(loc("第一幕","Act One"))+'</span>'
-+'<span class="fc-main">'+loc("同一場球，<b>兩份紀錄</b>","One game, <b>two records</b>")+'</span>'
-+'<span class="fc-sub">'+esc(loc("數字不一樣，故事慢慢聊","The numbers differ; let's chat slowly"))+'</span></p>'
-/* 圖1 啞鈴圖 */
++'<p class="cmp3-hint">'+esc(loc("往下滑，一次看一件事。點圖會唸。","Scroll down, one thing at a time. Tap a chart to hear it."))+'</p>'
+/* 第1件事：一樣的地方 */
++step(1,6,loc("一樣的地方","Where they agree"),
+loc("兩份紀錄，這三樣寫得一樣。","Both records agree on these three things."),
+'<ul class="cmp-same-big">'
++'<li>'+loc("台灣 <b>5 : 0</b> 贏荷蘭","Taiwan beat the Netherlands <b>5 : 0</b>")+'</li>'
++'<li>'+loc("台灣 <b>14</b> 支安打","Taiwan <b>14</b> hits")+'</li>'
++'<li>'+loc("荷蘭失誤 <b>2</b> 次","Netherlands <b>2</b> errors")+'</li>'
++'</ul>')
+/* 第2件事：圖1 啞鈴圖，只留圖＋一句話，說明收起 */
++step(2,6,loc("不一樣的地方","Where they differ"),"",
+'<div class="cmp-figwrap">'
 +'<button class="cmp-fig fig-chart fig-dumbbell" data-cmpfig="dumbbell" aria-label="'+esc(loc("圖一，啞鈴圖。紅球大會公布，金球台灣隊紀錄。荷蘭安打 6 對 4，差 2；台灣失誤 1 對 3，差 2；Dirk 安打 3 對 2，差 1。Dirk 的 3 支就在荷蘭 6 支裡面，不是另外再加。點圖朗讀","Picture 1, dumbbell chart. Red ball: published by the organisers. Gold ball: Taiwan record. Netherlands hits 6 against 4, gap 2; Taiwan errors 1 against 3, gap 2; Dirk hits 3 against 2, gap 1. Dirk's 3 hits are inside the Netherlands' 6, not extra on top. Tap to hear it"))+'">'
 +'<span class="fig-no">'+esc(loc("圖 1 · 啞鈴圖","Picture 1 · Dumbbell chart"))+'</span>'
 +'<span class="fig-title">'+esc(loc("兩顆球，差多少一眼看","Two balls: see the gap at a glance"))+'</span>'
-+'<span class="fig-sub">'+esc(loc("一條線兩顆球，離得越遠，差得越多。","One line, two balls. The farther apart, the bigger the gap."))+'</span>'
 +cmpLegendHtml()+cmpDumbbellHtml(rows)
-+'<span class="fig-read">'+esc(loc("白話讀法：荷蘭安打差 2、台灣失誤差 2、Dirk 安打差 1。Dirk 的 3 支，就在荷蘭 6 支裡面，不是另外再加 3 支。","In plain words: Netherlands hits differ by 2, Taiwan errors by 2, Dirk hits by 1. Dirk's 3 hits are inside the Netherlands' 6, not 3 more on top."))+'</span>'
++'<span class="fig-one">'+esc(loc("荷蘭安打差 2、台灣失誤差 2、Dirk 安打差 1。","Netherlands hits differ by 2, Taiwan errors by 2, Dirk hits by 1."))+'</span>'
 +'<span class="fig-tap">▶ '+esc(loc("點圖朗讀","Tap to hear it"))+'</span></button>'
-/* 圖2 背靠背長條圖 */
++figMore(loc("一條線兩顆球，離得越遠，差得越多。橫軸是支／次，0 到 6。","One line, two balls. The farther apart, the bigger the gap. The horizontal axis counts hits and errors, 0 to 6."),
+loc("Dirk 的 3 支，就在荷蘭 6 支裡面，不是另外再加 3 支。","Dirk's 3 hits are inside the Netherlands' 6, not 3 more on top."))
++'</div>')
+/* 第3件事：圖2 背靠背長條圖 */
++step(3,6,loc("換一種圖看","The same numbers, another way"),"",
+'<div class="cmp-figwrap">'
 +'<button class="cmp-fig fig-chart fig-back" data-cmpfig="back" aria-label="'+esc(loc("圖二，背靠背長條圖。中間是項目，左邊紅條大會公布，右邊金條台灣隊紀錄。荷蘭安打 6 對 4，台灣失誤 1 對 3，Dirk 安打 3 對 2。Dirk 的 3 支就在荷蘭 6 支裡面，不是另外再加。點圖朗讀","Picture 2, back-to-back bar chart. Item in the middle, red bar on the left: published by the organisers, gold bar on the right: Taiwan record. Netherlands hits 6 against 4, Taiwan errors 1 against 3, Dirk hits 3 against 2. Dirk's 3 hits are inside the Netherlands' 6, not extra on top. Tap to hear it"))+'">'
 +'<span class="fig-no">'+esc(loc("圖 2 · 背靠背長條圖","Picture 2 · Back-to-back bars"))+'</span>'
 +'<span class="fig-title">'+esc(loc("左右兩條，誰長誰大","Left and right bars: longer means bigger"))+'</span>'
-+'<span class="fig-sub">'+esc(loc("中間是項目，左邊是大會公布，右邊是台灣隊紀錄。","The item is in the middle. Left is the organisers' published record; right is Taiwan's record."))+'</span>'
 +cmpLegendHtml()+cmpBackHtml(rows)
-+'<span class="fig-read">'+esc(loc("白話讀法：荷蘭安打左邊長，台灣失誤右邊長，Dirk 安打左邊長一點。Dirk 的 3 支，就在荷蘭 6 支裡面。","In plain words: Netherlands hits are longer on the left, Taiwan errors longer on the right, Dirk hits a little longer on the left. Dirk's 3 hits are inside the Netherlands' 6."))+'</span>'
++'<span class="fig-one">'+esc(loc("荷蘭安打左邊長，台灣失誤右邊長。","Netherlands hits are longer on the left; Taiwan errors are longer on the right."))+'</span>'
 +'<span class="fig-tap">▶ '+esc(loc("點圖朗讀","Tap to hear it"))+'</span></button>'
-/* 圖3 坡度圖 */
++figMore(loc("中間是項目，左邊是大會公布，右邊是台灣隊紀錄。橫軸是支／次，0 到 6，中間是 0，往兩邊變大。","The item is in the middle. Left is the organisers' published record; right is Taiwan's record. The horizontal axis counts hits and errors, 0 to 6, zero in the middle, growing both ways."),
+loc("Dirk 安打左邊長一點，3 對 2。Dirk 的 3 支，就在荷蘭 6 支裡面。","Dirk hits are a little longer on the left, 3 against 2. Dirk's 3 hits are inside the Netherlands' 6."))
++'</div>')
+/* 第4件事：圖3 坡度圖 */
++step(4,6,loc("再換一種圖看","One more way to see it"),"",
+'<div class="cmp-figwrap">'
 +'<button class="cmp-fig fig-chart fig-slope" data-cmpfig="slope" aria-label="'+esc(loc("圖三，坡度圖。左邊大會公布，右邊台灣隊紀錄，每條線右邊都寫了項目名。荷蘭安打從 6 降到 4，台灣失誤從 1 升到 3，Dirk 安打從 3 降到 2。Dirk 的 3 支就在荷蘭 6 支裡面，不是另外再加。點圖朗讀","Picture 3, slope chart. Left: published by the organisers. Right: Taiwan record, and every line is named on the right. Netherlands hits go down from 6 to 4, Taiwan errors go up from 1 to 3, Dirk hits go down from 3 to 2. Dirk's 3 hits are inside the Netherlands' 6, not extra on top. Tap to hear it"))+'">'
 +'<span class="fig-no">'+esc(loc("圖 3 · 坡度圖","Picture 3 · Slope chart"))+'</span>'
 +'<span class="fig-title">'+esc(loc("線往下變少，往上變多","Down means fewer, up means more"))+'</span>'
-+'<span class="fig-sub">'+esc(loc("左邊是大會公布，右邊是台灣隊紀錄，看線怎麼走。","Left is the organisers' published record; right is Taiwan's record. Follow each line."))+'</span>'
 +cmpLegendHtml()+cmpSlopeSvg(rows)
-+'<span class="fig-read">'+esc(loc("白話讀法：只有台灣失誤往上走，從 1 變 3；另外兩條都往下。Dirk 的 3 支，就在荷蘭 6 支裡面。台灣隊紀錄由賴佳欣、郭亦倫整理。","In plain words: only Taiwan errors go up, from 1 to 3; the other two lines go down. Dirk's 3 hits are inside the Netherlands' 6. Taiwan's record was compiled by 賴佳欣 and 郭亦倫."))+'</span>'
++'<span class="fig-one">'+esc(loc("只有台灣失誤往上走，另外兩條都往下。","Only Taiwan errors go up; the other two lines go down."))+'</span>'
 +'<span class="fig-tap">▶ '+esc(loc("點圖朗讀","Tap to hear it"))+'</span></button>'
-/* 默片字卡二：Dirk 的 3 支在荷蘭 6 支裡面，講清不是另外加 */
-+'<p class="film-card"><span class="fc-no">'+esc(loc("第二幕","Act Two"))+'</span>'
-+'<span class="fc-main">'+loc("Dirk 的 <b>3 支</b>，就在荷蘭 <b>6 支</b>裡面","Dirk's <b>3 hits</b> are inside the Netherlands' <b>6</b>")+'</span>'
-+'<span class="fc-sub">'+esc(loc("不是另外再加 3 支。台灣隊紀錄裡，Dirk 是 2 支，荷蘭全隊 4 支。","Not 3 more on top. In Taiwan's record, Dirk has 2, and the Netherlands team has 4."))+'</span></p>'
-+'<p class="cmp-why-strip">'+loc("為什麼差？同一球，一邊記<b>安打</b>，一邊記<b>失誤</b>。不是誰寫錯，比分沒變；哪 2 球還不知道，不猜。","Why the difference? The same play: one side wrote a <b>hit</b>, the other an <b>error</b>. Nobody wrote it wrong; the score did not change. Which two plays is still unknown, and we do not guess.")+'</p>'
-/* 默片字卡三：換觀眾說 */
-+'<p class="film-card"><span class="fc-no">'+esc(loc("第三幕","Act Three"))+'</span>'
-+'<span class="fc-main">'+loc("聊完，<b>換你說</b>","Now, <b>your turn</b> to talk")+'</span>'
-+'<span class="fc-sub">'+esc(loc("選一種感覺，再留一句話","Pick a feeling, then leave one line"))+'</span></p>'
-/* 圖下只留：投票、留言、其他四場一句、想多讀一點折疊 */
-+'<section class="cmp-sec cmp-after-vote" aria-label="'+esc(loc("選一種感覺","Pick a feeling"))+'">'
++figMore(loc("左邊是大會公布，右邊是台灣隊紀錄，看線怎麼走。縱軸是支／次，0 到 6，線的兩頭都寫項目名。","Left is the organisers' published record; right is Taiwan's record. Follow each line. The vertical axis counts hits and errors, 0 to 6, and each line is named at both ends."),
+loc("台灣失誤從 1 變 3；荷蘭安打從 6 變 4，Dirk 安打從 3 變 2。台灣隊紀錄由賴佳欣、郭亦倫整理。","Taiwan errors go from 1 to 3; Netherlands hits from 6 to 4; Dirk hits from 3 to 2. Taiwan's record was compiled by 賴佳欣 and 郭亦倫."))
++'</div>')
+/* 第5件事：那2球 */
++step(5,6,loc("那 2 球","Those two plays"),"",
+'<p class="cmp-why-big">'+loc("同一球，一邊記<b>安打</b>，一邊記<b>失誤</b>。<br>不是誰寫錯，比分沒變。<br>哪 2 球還不知道，不猜。","The same play: one side wrote a <b>hit</b>, the other an <b>error</b>.<br>Nobody wrote it wrong; the score did not change.<br>Which two plays is still unknown, and we do not guess.")+'</p>')
+/* 第6件事：投票與留言 */
++step(6,6,loc("換你說","Your turn"),"",
+'<section class="cmp-sec cmp-after-vote" aria-label="'+esc(loc("選一種感覺","Pick a feeling"))+'">'
 +'<h2>'+loc("聊完，你的感覺是？","After the chat, how do you feel?")+'</h2>'
 +'<div class="cmp-vote-btns" role="group" aria-label="'+esc(loc("感受選項","Feeling options"))+'">'
 +CMP_VOTE_OPTS.map(function(o){
@@ -6439,7 +6517,7 @@ return '<button class="cmp-vote-btn" data-vote="'+o[0]+'" aria-pressed="'+(cmpVo
 +'<button data-coverbtn="1">'+esc(loc("台灣隊這場的紀錄在第二區，回首頁再選第二區","Taiwan's record for this game is in Section 2; go back to the cover and pick Section 2"))+' →</button>'
 +'</div>'
 +'<div class="btnrow"><button class="btn" data-act="speak">▶ '+loc("用聽的：精彩時刻聊一聊","Listen: Great Moments, Let's Chat")+'</button></div>'
-+'</details>'
++'</details>')
 +'</div>';
 }
 
@@ -8219,8 +8297,8 @@ return "封面首頁。台灣隊在第三屆 WBSC 盲人棒球國際盃，2 勝 
 }
 if(isExcel())return enVoice?(XL_SPEECH_EN[xlSheet]||XL_SPEECH_EN.record):(XL_SPEECH[xlSheet]||XL_SPEECH.record);
 if(isCompare()){
-if(enVoice)return "Section 3, Great Moments, Let's Chat. All three comparison charts are here: a dumbbell chart, a back-to-back bar chart, and a slope chart. Tap a chart to hear it. Where they agree: Taiwan beat the Netherlands five to nothing, fourteen hits, Netherlands two errors. The three numbers that differ: Netherlands hits six against four, Taiwan errors one against three, Dirk three hits against two. Dirk's three hits are inside the Netherlands' six, not extra on top. The same play was written as a hit on one side and an error on the other; the score did not change; which two plays is still unknown, and we do not guess. Taiwan's record for the other four games is not there yet, so we chat about the Netherlands game first. After the chat you can pick a feeling and leave one line; both stay only on this screen.";
-return "第三區，精彩時刻聊一聊。三種對比圖都上：啞鈴圖、背靠背長條圖、坡度圖，點圖就朗讀。一樣的地方：台灣五比零贏荷蘭，十四支安打，荷蘭失誤兩次。不一樣的三個數字：荷蘭安打六支對四支，台灣失誤一次對三次，Dirk三支對兩支。Dirk 的三支，就在荷蘭六支裡面，不是另外再加。同一球，一邊記安打，一邊記失誤，比分沒有變，哪兩球還不知道，我們不猜。其他四場台灣隊紀錄還沒有，先聊荷蘭這一場。聊完可以選一種感覺，也可以留一句話，都只留在這次打開的畫面。";
+if(enVoice)return "Section 3, Great Moments, Let's Chat. Scroll down, one thing at a time: first where they agree, then three comparison charts, then those two plays and the vote. Tap a chart to hear it. Where they agree: Taiwan beat the Netherlands five to nothing, fourteen hits, Netherlands two errors. The three numbers that differ: Netherlands hits six against four, Taiwan errors one against three, Dirk three hits against two. Dirk's three hits are inside the Netherlands' six, not extra on top. The same play was written as a hit on one side and an error on the other; the score did not change; which two plays is still unknown, and we do not guess. Taiwan's record for the other four games is not there yet, so we chat about the Netherlands game first. After the chat you can pick a feeling and leave one line; both stay only on this screen.";
+return "第三區，精彩時刻聊一聊。往下滑，一次看一件事：先一樣，再三種對比圖，最後那兩球和投票。點圖就朗讀。一樣的地方：台灣五比零贏荷蘭，十四支安打，荷蘭失誤兩次。不一樣的三個數字：荷蘭安打六支對四支，台灣失誤一次對三次，Dirk三支對兩支。Dirk 的三支，就在荷蘭六支裡面，不是另外再加。同一球，一邊記安打，一邊記失誤，比分沒有變，哪兩球還不知道，我們不猜。其他四場台灣隊紀錄還沒有，先聊荷蘭這一場。聊完可以選一種感覺，也可以留一句話，都只留在這次打開的畫面。";
 }
 var el=document.querySelector(".page.on .summary");
 var items=el?Array.prototype.map.call(el.querySelectorAll(".summary-list > li"),function(li){
