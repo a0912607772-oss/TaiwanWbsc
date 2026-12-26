@@ -9685,5 +9685,5 @@ else speechSynthesis.onvoiceschanged=populateVoiceSel;
 if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)document.body.classList.add("reduced");
 render(false);syncToggles();
 </script>
-</body>
+<script>if(new URLSearchParams(location.search).get("zone")==="3"||location.hash==="#zone3"){setTimeout(()=>{document.querySelectorAll("*").forEach(e=>{if(e.children.length==0&&e.textContent.includes("一起聊"))(e.closest("button,a,[onclick]")||e).click()})},600)}</script></body>
 </html>
