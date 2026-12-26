@@ -1266,16 +1266,19 @@ body.light .pending-pill{color:#334155;border-color:#64748B;background:#E2E8F0}
 /* 點讀常駐懸浮開關：同一顆開/關切換，滑到哪都能按。
    靠右下、浮在底部導覽上方（--fab-bottom 由 JS 量導覽高度設定），不擋導覽；
    主內容底部多留空間，最後一段也能捲到懸浮鈕上方讀。 */
-.pointfab{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--pad-bottom) + var(--fab-bottom,96px));z-index:80;max-width:calc(100vw - 20px);box-sizing:border-box;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;min-width:158px;min-height:68px;padding:.55rem 1rem;border-radius:999px;background:#0B2A5B;color:#fff;border:3px solid #FFC400;font-weight:900;box-shadow:0 10px 28px rgba(0,0,0,.45);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.15}
-.pointfab .pf-main{font-size:1.18rem;white-space:nowrap}
-.pointfab .pf-sub{font-size:.88rem;font-weight:800;opacity:.94;white-space:nowrap}
-.pointfab.is-on{background:#D92D20;border-color:#fff}
-.pointfab:focus-visible{outline:4px solid #FFC400;outline-offset:3px}
-body:not(.excel-mode) main{padding-bottom:7.5rem!important}
-.xl-sheet{padding-bottom:7.5rem!important}
+.pointfab{position:fixed;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(var(--pad-bottom) + var(--fab-bottom,96px));z-index:80;max-width:calc(100vw - 20px);box-sizing:border-box;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;min-width:0;min-height:48px;padding:.28rem .8rem;border-radius:999px;background:rgba(11,42,91,.52);color:#fff;border:1.5px solid rgba(255,196,0,.6);font-weight:900;box-shadow:0 2px 10px rgba(0,0,0,.22);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.pointfab .pf-main{font-size:1rem;white-space:nowrap}
+.pointfab .pf-sub{font-size:.72rem;font-weight:800;opacity:.88;white-space:nowrap}
+.pointfab.is-on{background:rgba(217,45,32,.52);border-color:rgba(255,255,255,.65)}
+.pointfab:hover,.pointfab:active{background:rgba(11,42,91,.88)}
+.pointfab.is-on:hover,.pointfab.is-on:active{background:rgba(217,45,32,.88)}
+.pointfab:focus-visible{outline:3px solid #FFC400;outline-offset:2px;background:rgba(11,42,91,.92)}
+.pointfab.is-on:focus-visible{background:rgba(217,45,32,.92)}
+body:not(.excel-mode) main{padding-bottom:4.75rem!important}
+.xl-sheet{padding-bottom:4.75rem!important}
 button,a,summary,input,select{touch-action:manipulation}
-@media (max-width:380px){.pointfab{min-width:148px}.pointfab .pf-main{font-size:1.05rem;white-space:normal;text-align:center}.pointfab .pf-sub{white-space:normal;text-align:center}}
-@media (max-width:640px){.pointfab{right:max(10px,env(safe-area-inset-right,0px));min-width:166px;min-height:72px;padding:.6rem 1.05rem}.pointfab .pf-main{font-size:1.22rem}}
+@media (max-width:380px){.pointfab{min-width:0;padding:.28rem .7rem}.pointfab .pf-main{font-size:.95rem}}
+@media (max-width:640px){.pointfab{right:max(8px,env(safe-area-inset-right,0px));min-width:0;min-height:48px;padding:.28rem .75rem}.pointfab .pf-main{font-size:1rem}}
 @media print{.pointfab{display:none}}
 body.pointread main{cursor:pointer}
 body.pointread main :is(h1,h2,h3,h4,p,li,td,th,button,a,summary,.card,.kpi,.db-kpi,.pc-kpi,.kpi-cell,.cover-feat,.db-opp,.play,.stat,.chip):hover{outline:3px dashed #FFC400;outline-offset:2px}
@@ -4681,12 +4684,12 @@ font-size:1.45rem;font-weight:900;line-height:1.5;padding:.35rem 0}
 .cmp-more .btnrow{margin-top:1rem}
 /* 點讀字幕：全站只有一個節點，透明無底色塊無邊框，單層文字跟朗讀段落同步 */
 .cmp-caption{position:fixed;left:50%;transform:translateX(-50%);
-bottom:calc(var(--pad-bottom,0px) + 118px);z-index:70;pointer-events:none;
-width:max-content;max-width:min(92vw,920px);box-sizing:border-box;text-align:center;
-background:transparent;border:none;box-shadow:none;padding:0 .4rem;
+bottom:calc(var(--pad-bottom,0px) + var(--fab-bottom,96px) + 54px);z-index:70;pointer-events:none;
+width:max-content;max-width:min(88vw,720px);box-sizing:border-box;text-align:center;
+background:transparent;border:none;box-shadow:none;padding:0 .3rem;
 color:#FFFFFF;font-family:"Noto Sans TC",sans-serif;font-weight:900;
-font-size:clamp(1.45rem,4.6vw,2.3rem);line-height:1.45;
-text-shadow:0 2px 10px rgba(0,0,0,.95)}
+font-size:clamp(1.1rem,3.6vw,1.6rem);line-height:1.35;
+text-shadow:0 1px 6px rgba(0,0,0,.85)}
 .cmp-caption[hidden]{display:none!important}
 body.reduced .cmp-fig{background-image:none;box-shadow:none}
 body.reduced .fig-same{background-color:#C1271B}
@@ -4706,7 +4709,7 @@ body.reduced .fig-no{transform:none}
 .fig-lines{grid-template-columns:1fr}
 .fig-diff-grid{gap:.6rem}
 .fig-diff-grid>span{padding:.65rem .5rem;border-width:4px;box-shadow:4px 4px 0 #14100C}
-.cmp-caption{bottom:calc(var(--pad-bottom,0px) + 132px);max-width:94vw}
+.cmp-caption{bottom:calc(var(--pad-bottom,0px) + var(--fab-bottom,96px) + 54px);max-width:92vw}
 }
 /* ============================================================
    第三區三種對比圖（2026-12-27 使用者定：啞鈴圖、背靠背長條圖、
