@@ -3422,7 +3422,7 @@ html.big .db-mid .db-note,html.big .db-rail .db-note{display:block}}
 /* ============================================================
    2026-12-25 七點修正＋兩區入口上移＋無障礙膠囊
    固定五色票共用／副標藍線移除／折線珊瑚紅／單屏壓縮／
-   重點數據 靠左／資料整理中虛線標籤／看完整紀錄實心鈕／護眼停動畫陰影
+   重點數據 靠左／資料整理中虛線標籤／讀完整紀錄實心鈕／護眼停動畫陰影
    ============================================================ */
 /* 副標「第」字異常藍色短橫線：標題與副標清掉所有裝飾底線／邊框／偽元素 */
 .db-brand .db-title,.db-brand h1{
@@ -3441,7 +3441,7 @@ clip-path:none!important;text-decoration:none!important;padding:0!important}
 border:1.5px dashed rgba(148,163,184,.55);background:transparent;color:#94A3B8;
 border-radius:999px;padding:.22rem .8rem;font-weight:700;font-size:.88rem;white-space:nowrap;cursor:default}
 body.light .db .pending-pill{border-color:rgba(71,85,105,.55);color:#64748B}
-/* 荷蘭場看完整紀錄：亮色實心按鈕 */
+/* 荷蘭場讀完整紀錄：亮色實心按鈕 */
 .db-detail{background:#2563EB;border:1px solid #3B82F6;color:#fff;font-weight:900;
 min-height:40px;border-radius:999px;padding:.4rem 1.05rem;white-space:nowrap;
 box-shadow:0 4px 14px rgba(37,99,235,.35)}
@@ -6197,6 +6197,40 @@ body:not(.excel-mode) section.db h1,body:not(.excel-mode) section.db h2{color:#1
 body:not(.excel-mode) section.db .db-sub,body:not(.excel-mode) section.db p{color:#3A2A18!important}
 body:not(.excel-mode) section.db .db-top *,body:not(.excel-mode) section.db .db-source{color:#8E1B22!important}
 body:not(.excel-mode) section.db .db-top h1,body:not(.excel-mode) section.db .db-top h2{color:#14100C!important}
+
+/* ===== P1 修復層 2026-12-27：副標對比／底部標籤／第二區表高 ===== */
+/* 副標：金字壓米白底對比不足，改深紅褐實色（米白底上約 9:1），字級放大 */
+body:not(.excel-mode) section.db .db-brand small{color:#6E1420!important;font-size:15px!important;font-weight:900;white-space:normal}
+body:not(.excel-mode) .brand small{color:#FFD98A!important;font-weight:900}
+body.light:not(.excel-mode) .brand small{color:#6E1420!important}
+body.excel-mode .brand{color:#FFF6DE!important}
+body .verbtn small{color:#4A2C14!important;font-weight:800}
+/* 底部標籤：頁碼一列排滿不換行不裁切，觸控高 44px */
+@media(max-width:860px){
+footer.nav .navin{flex-wrap:wrap;gap:.45rem;padding:.5rem .6rem calc(.5rem + var(--pad-bottom,0px))}
+footer.nav .dots{order:3;flex:1 1 100%;flex-wrap:nowrap;gap:.3rem;justify-content:space-between}
+footer.nav .dot{flex:1 1 0;min-width:0!important;width:auto!important;height:44px;min-height:44px}
+footer.nav .navbtn{min-height:44px}
+}
+/* 第二區手機：頂欄一列橫捲、工具列一列橫捲，表體拿回高度；Excel 本體不動 */
+@media(max-width:860px){
+body.excel-mode header.top .topin{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:.35rem .5rem;gap:.35rem;scrollbar-width:none}
+body.excel-mode header.top .topin::-webkit-scrollbar{display:none}
+body.excel-mode header.top .topin>*{flex:none}
+body.excel-mode .brand small{display:none}
+body.excel-mode .goldbar{display:none}
+body.excel-mode .versionbar{flex-wrap:nowrap;padding:.3rem .5rem;gap:.4rem}
+body.excel-mode .vercur{flex:none}
+body.excel-mode .verbtn{flex:1;min-width:0;min-height:44px}
+body.excel-mode .verbtn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.excel-mode .xl-toolbar{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;padding:.4rem .5rem;gap:.4rem;scrollbar-width:none}
+.xl-toolbar::-webkit-scrollbar{display:none}
+body.excel-mode .xl-toolbar>*{flex:0 0 auto!important;white-space:nowrap}
+body.excel-mode .xl-toolbar .xl-tool{min-height:44px}
+.xl-status{white-space:nowrap}
+body.excel-mode .xl-credit{padding:.35rem .6rem;font-size:.95rem}
+.xl-sheet{padding-bottom:1rem!important}
+}
 </style>
 
 </head>
@@ -6724,12 +6758,12 @@ return '<svg viewBox="0 0 200 200" role="img" aria-label="得分占比圓餅圖�
 +'<circle cx="100" cy="100" r="70" fill="none" stroke="'+game.opp.color+'" stroke-width="34"/>'
 +'<circle cx="100" cy="100" r="70" fill="none" stroke="#38BDF8" stroke-width="34" stroke-dasharray="'+(frac*C)+' '+C+'" transform="rotate(-90 100 100)"/>'
 +'<text x="100" y="96" text-anchor="middle" fill="var(--ink)" font-size="30" font-weight="900" font-family="Archivo,sans-serif">'+a+':'+b+'</text>'
-+'<text x="100" y="124" text-anchor="middle" fill="var(--muted)" font-size="15" font-weight="700">得分占比</text></svg>'
++'<text x="100" y="124" text-anchor="middle" fill="var(--muted)" font-size="17" font-weight="700">得分占比</text></svg>'
 +'<div class="radar-legend" style="justify-content:center"><span><i style="background:#38BDF8"></i>台灣隊 '+a+' 分</span>'
 +'<span><i style="background:'+game.opp.color+'"></i>'+esc(game.opp.name)+' '+b+' 分</span></div>';
 }
 function lineSVG(series,labels,title){
-var W=440,H=250,L=42,R=16,T=24,B=42,max=1;
+var W=440,H=262,L=50,R=16,T=26,B=46,max=1;
 series.forEach(function(sr){sr.values.forEach(function(v){if(v!==null&&v!==undefined&&v>max)max=v;});});
 var n=labels.length;
 function X(i){return L+(W-L-R)*(n===1?.5:i/(n-1));}
@@ -6737,9 +6771,9 @@ function Y(v){return T+(H-T-B)*(1-v/max);}
 var out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title)+'">';
 [0,.5,1].forEach(function(f){var y=Y(max*f);
 out+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="var(--line)"/>'
-+'<text x="'+(L-6)+'" y="'+(y+5)+'" text-anchor="end" fill="var(--muted)" font-size="13">'+Math.round(max*f)+'</text>';});
++'<text x="'+(L-6)+'" y="'+(y+5)+'" text-anchor="end" fill="var(--muted)" font-size="16">'+Math.round(max*f)+'</text>';});
 labels.forEach(function(lab,i){
-out+='<text x="'+X(i)+'" y="'+(H-14)+'" text-anchor="middle" fill="var(--muted)" font-size="13.5" font-weight="700">'+esc(lab)+'</text>';});
+out+='<text x="'+X(i)+'" y="'+(H-14)+'" text-anchor="middle" fill="var(--muted)" font-size="17" font-weight="700">'+esc(lab)+'</text>';});
 series.forEach(function(sr){
 for(var i=0;i<n-1;i++){
 if(sr.values[i]===null||sr.values[i]===undefined||sr.values[i+1]===null||sr.values[i+1]===undefined)continue;
@@ -6749,7 +6783,7 @@ sr.values.forEach(function(v,i){
 if(v===null||v===undefined){
 return;}
 out+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="5.5" fill="'+sr.color+'" stroke="var(--bg)" stroke-width="2"/>'
-+'<text x="'+X(i)+'" y="'+(Y(v)-11)+'" text-anchor="middle" fill="var(--ink)" font-size="14" font-weight="900">'+v+'</text>';
++'<text x="'+X(i)+'" y="'+(Y(v)-11)+'" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="900">'+v+'</text>';
 });
 });
 return out+'</svg><div class="radar-legend">'+series.map(function(sr){
@@ -6982,12 +7016,12 @@ var out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(loc("五場
 out+='<defs>'+cols.map(function(c,i){return '<linearGradient id="dbg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".55"/></linearGradient>';}).join("")+'</defs>';
 [0,5,10,15,20].forEach(function(v){var y=T+plotH*(1-v/max);
 out+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="'+gridC+'" stroke-width="1" stroke-dasharray="4 5"/>'
-+'<text x="'+(L-7)+'" y="'+(y+5)+'" text-anchor="end" font-size="14" font-weight="700" fill="'+tickC+'" font-family="Archivo,sans-serif">'+v+'</text>';});
++'<text x="'+(L-7)+'" y="'+(y+5)+'" text-anchor="end" font-size="17" font-weight="700" fill="'+tickC+'" font-family="Archivo,sans-serif">'+v+'</text>';});
 base.forEach(function(x,i){var v=x.hits.tpe,h=plotH*v/max,cx=L+slot*i+slot/2,y=T+plotH-h;
 out+='<rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,3)+'" rx="8" fill="url(#dbg'+i+')"/>'
-+'<text x="'+cx+'" y="'+(y-9)+'" text-anchor="middle" font-size="19" font-weight="900" fill="'+valC+'" font-family="Archivo,sans-serif">'+v+'</text>'
-+'<text x="'+cx+'" y="'+(H-20)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+tickC+'">'+esc(loc(x.opp.name,x.opp.code))+'</text>'
-+'<text x="'+cx+'" y="'+(H-3)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+tickC+'" font-family="Archivo,sans-serif">'+esc(x.opp.code)+'</text>';});
++'<text x="'+cx+'" y="'+(y-9)+'" text-anchor="middle" font-size="22" font-weight="900" fill="'+valC+'" font-family="Archivo,sans-serif">'+v+'</text>'
++'<text x="'+cx+'" y="'+(H-20)+'" text-anchor="middle" font-size="18" font-weight="700" fill="'+tickC+'">'+esc(loc(x.opp.name,x.opp.code))+'</text>'
++'<text x="'+cx+'" y="'+(H-3)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+tickC+'" font-family="Archivo,sans-serif">'+esc(x.opp.code)+'</text>';});
 return out+'</svg>';
 }
 function dbRadarData(game){
@@ -7034,7 +7068,7 @@ var out='<svg viewBox="0 0 420 360" role="img" aria-label="'+esc(aria)+'">';
 out+='<polygon points="'+d.labels.map(function(_,i){return pt(i,f).join(",");}).join(" ")+'" fill="none" stroke="'+gridC+'" stroke-width="1"/>';});
 d.labels.forEach(function(lab,i){var e=pt(i,1),lp=pt(i,1.17);
 out+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="'+gridC+'" stroke-width="1"/>'
-+'<text x="'+lp[0]+'" y="'+(lp[1]+5)+'" text-anchor="middle" font-size="16" font-weight="700" fill="'+tickC+'">'+esc(lab)+'</text>';});
++'<text x="'+lp[0]+'" y="'+(lp[1]+5)+'" text-anchor="middle" font-size="19" font-weight="700" fill="'+tickC+'">'+esc(lab)+'</text>';});
 [{vals:d.opp,color:DB_C[dbSel===null?2:dbSel]},{vals:d.tpe,color:"#22D3EE"}].forEach(function(sr){
 var known=sr.vals.filter(function(v){return v!==null;}).length;
 if(known===5)out+='<polygon points="'+sr.vals.map(function(v,i){return pt(i,v).join(",");}).join(" ")+'" fill="'+sr.color+'" fill-opacity=".22" stroke="'+sr.color+'" stroke-width="3" stroke-linejoin="round"/>';
@@ -7060,7 +7094,7 @@ var out='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(loc("累計
 +'<defs><linearGradient id="dblinefill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38BDF8" stop-opacity=".32"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></linearGradient></defs>';
 [0,10,20,30].forEach(function(v){var y=Y(v);
 out+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="'+gridC+'" stroke-width="1" stroke-dasharray="4 5"/>'
-+'<text x="'+(L-7)+'" y="'+(y+5)+'" text-anchor="end" font-size="14" font-weight="700" fill="'+tickC+'" font-family="Archivo,sans-serif">'+v+'</text>';});
++'<text x="'+(L-7)+'" y="'+(y+5)+'" text-anchor="end" font-size="17" font-weight="700" fill="'+tickC+'" font-family="Archivo,sans-serif">'+v+'</text>';});
 out+='<path d="'+smooth(cumT)+' L'+X(base.length-1)+','+Y(0)+' L'+X(0)+','+Y(0)+' Z" fill="url(#dblinefill)"/>'
 +'<path d="'+smooth(cumO)+'" fill="none" stroke="#FB7185" stroke-width="3" stroke-dasharray="8 6" stroke-linecap="round"/>'
 +'<path d="'+smooth(cumT)+'" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>';
@@ -7069,8 +7103,8 @@ cumO.forEach(function(v,i){out+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4.5" fil
 out+='<text x="'+(X(4)+10)+'" y="'+(Y(15)+6)+'" font-size="20" font-weight="900" fill="#38BDF8" font-family="Archivo,sans-serif">15</text>'
 +'<text x="'+(X(4)+10)+'" y="'+(Y(28)+6)+'" font-size="20" font-weight="900" fill="#FB7185" font-family="Archivo,sans-serif">28</text>';
 base.forEach(function(x,i){
-out+='<text x="'+X(i)+'" y="'+(H-20)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+tickC+'">'+esc(loc(x.opp.name,x.opp.code))+'</text>'
-+'<text x="'+X(i)+'" y="'+(H-3)+'" text-anchor="middle" font-size="12" font-weight="700" fill="'+tickC+'" font-family="Archivo,sans-serif">'+esc(x.opp.code)+'</text>';});
+out+='<text x="'+X(i)+'" y="'+(H-20)+'" text-anchor="middle" font-size="18" font-weight="700" fill="'+tickC+'">'+esc(loc(x.opp.name,x.opp.code))+'</text>'
++'<text x="'+X(i)+'" y="'+(H-3)+'" text-anchor="middle" font-size="15" font-weight="700" fill="'+tickC+'" font-family="Archivo,sans-serif">'+esc(x.opp.code)+'</text>';});
 return out+'</svg>';
 }
 function dbDonut(withLegend){
@@ -7085,7 +7119,7 @@ ring+='<circle cx="100" cy="100" r="70" fill="none" stroke="'+s.c+'" stroke-widt
 +' stroke-dasharray="'+Math.max(len-3,1)+' '+(C-len+3)+'" stroke-dashoffset="'+(-acc*C)+'" transform="rotate(-90 100 100)"/>';
 acc+=frac;});
 ring+='<text x="100" y="98" text-anchor="middle" font-size="40" font-weight="900" fill="currentColor" font-family="Archivo,sans-serif">43</text>'
-+'<text x="100" y="124" text-anchor="middle" font-size="15" font-weight="800" fill="'+(dk?"#CBD5E1":"#475569")+'">'+esc(loc("總安打","Total hits"))+'</text></svg>';
++'<text x="100" y="124" text-anchor="middle" font-size="17" font-weight="800" fill="'+(dk?"#CBD5E1":"#475569")+'">'+esc(loc("總安打","Total hits"))+'</text></svg>';
 var legend='<ul>'+segs.map(function(s){
 return '<li><i style="background:'+s.c+'"></i>'+esc(s.lab)+' '+s.v+' '+esc(loc("支","H"))
 +'<span class="pc">'+(s.v/tot*100).toFixed(2)+'%</span></li>';}).join("")+'</ul>';
@@ -7121,7 +7155,7 @@ if(!o.ready)return '<div class="db-opp pending" aria-disabled="true" aria-label=
 +'<span class="sc tabular-nums">'+o.score[0]+':'+o.score[1]+'</span>'
 +'<small class="sub">'+esc(loc(stageLab+" · 資料整理中",o.code+" · Still being organised"))+'</small></div>';
 return '<button class="db-opp'+(on?" on":"")+'" data-dbsel="'+i+'" aria-pressed="'+on+'" aria-label="'
-+esc(loc("同步顯示台灣隊對"+o.name+"，比分 "+o.score[0]+" 比 "+o.score[1]+"，可點「看完整紀錄」讀本場紀錄表",
++esc(loc("同步顯示台灣隊對"+o.name+"，比分 "+o.score[0]+" 比 "+o.score[1]+"，可點「讀完整紀錄」讀本場紀錄表",
 "Show Taiwan vs "+o.en+", "+o.score[0]+"-"+o.score[1]+", see the full record table"))+'">'
 +flagIcon(o.code)
 +'<span class="nm"><span class="db-dot" style="background:'+DB_C[i]+'" aria-hidden="true"></span>'+esc(loc(o.name,o.en))+'</span>'
@@ -7129,13 +7163,13 @@ return '<button class="db-opp'+(on?" on":"")+'" data-dbsel="'+i+'" aria-pressed=
 +'<small class="sub">'+esc(loc(stageLab,o.code))+'</small></button>';}).join("");
 return '<nav class="db-card db-rail" aria-label="'+esc(loc("五場對手導覽，只有荷蘭戰可點，同步顯示右側數據","Five opponents; only the Netherlands game opens"))+'"><h2>'
 +esc(loc("五場對手","OPPONENTS"))+'</h2><div class="db-opp-list">'+items+'</div>'
-+'<p class="db-note">'+esc(loc("只有荷蘭戰可以點：點荷蘭，右側重點數據、雷達與表格同步顯示，點「看完整紀錄」讀逐打席紀錄表。其他四場尚未收到紀錄，尚未開放、資料整理中。",
-"Only the Netherlands game opens: select it to update the key numbers, radar and table, then See the full record for the play-by-play record. The other four games have no record received yet and are not open yet; their records are still being organised."))+'</p></nav>';
++'<p class="db-note">'+esc(loc("只有荷蘭戰可以點：點荷蘭，右側重點數據、雷達與表格同步顯示，點「讀完整紀錄」讀逐打席紀錄表。其他四場尚未收到紀錄，尚未開放、資料整理中。",
+"Only the Netherlands game opens: select it to update the key numbers, radar and table, then Read the full record for the play-by-play record. The other four games have no record received yet and are not open yet; their records are still being organised."))+'</p></nav>';
 }
 function dbTable(ctx){
 var rows=DASHBOARD_DATA.opponents.map(function(o,i){
 var detail=o.ready
-?'<button class="db-detail" data-recordgo="'+i+'" aria-label="'+esc(loc("讀台灣隊對"+o.name+"本場紀錄表","View Taiwan vs "+o.en+" record table"))+'">'+esc(loc("看完整紀錄","See the full record"))+'</button>'
+?'<button class="db-detail" data-recordgo="'+i+'" aria-label="'+esc(loc("讀台灣隊對"+o.name+"本場紀錄表","View Taiwan vs "+o.en+" record table"))+'">'+esc(loc("讀完整紀錄","Read the full record"))+'</button>'
 :'<span class="pending-pill" aria-label="'+esc(loc("台灣隊對"+o.name+"紀錄表資料整理中，尚未開放","Taiwan vs "+o.en+" record table, still being organised, not open yet"))+'">'+esc(loc("資料整理中","Still being organised"))+'</span>';
 var hl=(dbSel!==null&&i===dbSel)?' class="db-hl"':(o.ready?"":' class="db-pending"');
 return '<tr'+hl+'><td class="opp-cell">'+flagIcon(o.code)+'<span class="db-dot" style="background:'+DB_C[i]+'" aria-hidden="true"></span><b>'+esc(loc(o.name,o.en))+'</b> <small>'+esc(loc(["小組賽 · 9/30","小組賽 · 10/1","小組賽 · 10/2","準決賽 · 10/3","銅牌戰 · 10/3"][i],o.code))+'</small></td>'
@@ -7590,7 +7624,7 @@ announce(post.liked?loc("已幫這句留言加油。","Cheered for that message.
 var CMP_FIG_SPEECH={
 dumbbell:{zh:"圖一，啞鈴圖。紅球是大會公布，老紙色球是台灣隊紀錄。荷蘭安打，六對四，差二。台灣失誤，一對三，差二。Dirk安打，三對二，差一。Dirk 的三支，就在荷蘭六支裡面，不是另外再加三支。兩顆球離得越遠，差得越多。",
 en:"Picture 1, the dumbbell chart. The red ball is the organisers' published record; the gold ball is Taiwan's record. Netherlands hits, six against four, a gap of two. Taiwan errors, one against three, a gap of two. Dirk's hits, three against two, a gap of one. Dirk's three hits are inside the Netherlands' six, not three more on top. The farther apart the two balls, the bigger the gap."},
-back:{zh:"圖二，背靠背長條圖。中間是項目，左邊紅條是大會公布，右邊老紙色條是台灣隊紀錄。荷蘭安打，六對四。台灣失誤，一對三。Dirk安打，三對二。Dirk 的三支，就在荷蘭六支裡面，不是另外再加。左邊看大會，右邊看台灣隊，條長數字大就是比較多。",
+back:{zh:"圖二，背靠背長條圖。中間是項目，左邊紅條是大會公布，右邊老紙色條是台灣隊紀錄。荷蘭安打，六對四。台灣失誤，一對三。Dirk安打，三對二。Dirk 的三支，就在荷蘭六支裡面，不是另外再加。左邊讀大會，右邊讀台灣隊，條長數字大就是比較多。",
 en:"Picture 2, the back-to-back bar chart. The item is in the middle; the red bar on the left is the organisers' published record, and the gold bar on the right is Taiwan's record. Netherlands hits, six against four. Taiwan errors, one against three. Dirk's hits, three against two. Dirk's three hits are inside the Netherlands' six, not extra on top. Left is the organisers, right is Taiwan; a longer bar and a bigger number mean more."},
 slope:{zh:"圖三，坡度圖。左邊是大會公布，右邊是台灣隊紀錄，每條線右邊都寫了項目名。荷蘭安打，從六降到四。台灣失誤，從一升到三。Dirk安打，從三降到二。Dirk 的三支，就在荷蘭六支裡面，不是另外再加。線往下是變少，往上是變多。",
 en:"Picture 3, the slope chart. The left side is the organisers' published record; the right side is Taiwan's record, and every line is named on the right. Netherlands hits go down from six to four. Taiwan errors go up from one to three. Dirk's hits go down from three to two. Dirk's three hits are inside the Netherlands' six, not extra on top. A line going down means fewer; going up means more."}
@@ -7704,12 +7738,12 @@ return '<section class="cmp-step" aria-label="'+esc(title)+'">'
 +inner+'</section>';
 }
 function figMore(sub,read){
-return '<details class="cmp-figmore"><summary>'+esc(loc("說明，點開看","Explanation, tap to open"))+'</summary>'
+return '<details class="cmp-figmore"><summary>'+esc(loc("說明，點開讀","Explanation, tap to open"))+'</summary>'
 +'<p>'+esc(sub)+'</p><p>'+esc(read)+'</p></details>';
 }
 return '<div class="cmp cmp3"><span class="film-grain" aria-hidden="true"></span>'
 +'<h1 tabindex="-1" data-h>'+cmpBallSvg()+loc("第三區 · 精彩時刻聊一聊","Section 3 · Great Moments, Let's Chat")+' <span class="k">'+loc("荷蘭這一場，兩份紀錄，慢慢聊","The Netherlands game, two records, a slow chat")+'</span></h1>'
-+'<p class="cmp3-hint">'+esc(loc("往下滑，一次看一件事。點圖會唸。","Scroll down, one thing at a time. Tap a chart to hear it."))+'</p>'
++'<p class="cmp3-hint">'+esc(loc("往下滑，一次讀一件事。點圖會唸。","Scroll down, one thing at a time. Tap a chart to hear it."))+'</p>'
 +'<p class="cmp-credits">'+esc(loc("Dirk 是 Dirk Jan Van den Dikkenberg，荷蘭第三棒、背號 30。台灣隊紀錄由賴佳欣、郭亦倫整理。","Dirk is Dirk Jan Van den Dikkenberg, the Netherlands No. 3 hitter, No. 30. Taiwan record compiled by the Taiwan team record keepers."))+'</p>'
 +'<nav class="cmp-jump" aria-label="'+esc(loc("跳到三張圖或投票","Jump to a chart or the vote"))+'">'
 +'<a href="#cmp-fig1">'+esc(loc("圖 1 啞鈴圖","Picture 1"))+'</a><a href="#cmp-fig2">'+esc(loc("圖 2 背靠背","Picture 2"))+'</a><a href="#cmp-fig3">'+esc(loc("圖 3 坡度圖","Picture 3"))+'</a><a href="#cmp-vote">'+esc(loc("投票留言","Vote"))+'</a></nav>'
@@ -7726,7 +7760,7 @@ loc("兩份紀錄，這三樣寫得一樣。","Both records agree on these three
 '<div class="cmp-figwrap" id="cmp-fig1">'
 +'<button class="cmp-fig fig-chart fig-dumbbell" data-cmpfig="dumbbell" aria-label="'+esc(loc("圖一，啞鈴圖。紅球大會公布，老紙色球台灣隊紀錄。荷蘭安打 6 對 4，差 2；台灣失誤 1 對 3，差 2；Dirk 安打 3 對 2，差 1。Dirk 的 3 支就在荷蘭 6 支裡面，不是另外再加。點圖朗讀","Picture 1, dumbbell chart. Red ball: published by the organisers. Paper-coloured ball: Taiwan record. Netherlands hits 6 against 4, gap 2; Taiwan errors 1 against 3, gap 2; Dirk hits 3 against 2, gap 1. Dirk's 3 hits are inside the Netherlands' 6, not extra on top. Tap to hear it"))+'">'
 +'<span class="fig-no">'+esc(loc("圖 1 · 啞鈴圖","Picture 1 · Dumbbell chart"))+'</span>'
-+'<span class="fig-title">'+esc(loc("兩顆球，差多少一眼看","Two balls: see the gap at a glance"))+'</span>'
++'<span class="fig-title">'+esc(loc("兩顆球，差多少一讀就懂","Two balls: see the gap at a glance"))+'</span>'
 +cmpLegendHtml()+cmpDumbbellHtml(rows)
 +'<span class="fig-one">'+esc(loc("荷蘭安打差 2、台灣失誤差 2、Dirk 安打差 1。","Netherlands hits differ by 2, Taiwan errors by 2, Dirk hits by 1."))+'</span>'
 +'<span class="fig-tap">▶ '+esc(loc("點圖朗讀","Tap to hear it"))+'</span></button>'
@@ -7734,19 +7768,19 @@ loc("兩份紀錄，這三樣寫得一樣。","Both records agree on these three
 loc("Dirk 的 3 支，就在荷蘭 6 支裡面，不是另外再加 3 支。","Dirk's 3 hits are inside the Netherlands' 6, not 3 more on top."))
 +'</div>')
 /* 第3件事：圖2 背靠背長條圖 */
-+step(3,6,loc("換一種圖看","The same numbers, another way"),"",
++step(3,6,loc("換一種圖讀","The same numbers, another way"),"",
 '<div class="cmp-figwrap" id="cmp-fig2">'
 +'<button class="cmp-fig fig-chart fig-back" data-cmpfig="back" aria-label="'+esc(loc("圖二，背靠背長條圖。中間是項目，左邊紅條大會公布，右邊老紙色條台灣隊紀錄。荷蘭安打 6 對 4，台灣失誤 1 對 3，Dirk 安打 3 對 2。Dirk 的 3 支就在荷蘭 6 支裡面，不是另外再加。點圖朗讀","Picture 2, back-to-back bar chart. Item in the middle, red bar on the left: published by the organisers, paper-coloured bar on the right: Taiwan record. Netherlands hits 6 against 4, Taiwan errors 1 against 3, Dirk hits 3 against 2. Dirk's 3 hits are inside the Netherlands' 6, not extra on top. Tap to hear it"))+'">'
 +'<span class="fig-no">'+esc(loc("圖 2 · 背靠背長條圖","Picture 2 · Back-to-back bars"))+'</span>'
 +'<span class="fig-title">'+esc(loc("左右兩條，誰長誰大","Left and right bars: longer means bigger"))+'</span>'
 +cmpLegendHtml()+cmpBackHtml(rows)
-+'<span class="fig-one">'+esc(loc("左邊看大會，右邊看台灣隊，條長數字大就是比較多。","Left is the organisers, right is Taiwan; a longer bar and a bigger number mean more."))+'</span>'
++'<span class="fig-one">'+esc(loc("左邊讀大會，右邊讀台灣隊，條長數字大就是比較多。","Left is the organisers, right is Taiwan; a longer bar and a bigger number mean more."))+'</span>'
 +'<span class="fig-tap">▶ '+esc(loc("點圖朗讀","Tap to hear it"))+'</span></button>'
 +figMore(loc("中間是項目，左邊是大會公布，右邊是台灣隊紀錄。橫軸是支／次，0 到 6，中間是 0，往兩邊變大。","The item is in the middle. Left is the organisers' published record; right is Taiwan's record. The horizontal axis counts hits and errors, 0 to 6, zero in the middle, growing both ways."),
 loc("Dirk 安打左邊長一點，3 對 2。Dirk 的 3 支，就在荷蘭 6 支裡面。","Dirk hits are a little longer on the left, 3 against 2. Dirk's 3 hits are inside the Netherlands' 6."))
 +'</div>')
 /* 第4件事：圖3 坡度圖 */
-+step(4,6,loc("再換一種圖看","One more way to see it"),"",
++step(4,6,loc("再換一種圖讀","One more way to see it"),"",
 '<div class="cmp-figwrap" id="cmp-fig3">'
 +'<button class="cmp-fig fig-chart fig-slope" data-cmpfig="slope" aria-label="'+esc(loc("圖三，坡度圖。左邊大會公布，右邊台灣隊紀錄，每條線右邊都寫了項目名。荷蘭安打從 6 降到 4，台灣失誤從 1 升到 3，Dirk 安打從 3 降到 2。Dirk 的 3 支就在荷蘭 6 支裡面，不是另外再加。點圖朗讀","Picture 3, slope chart. Left: published by the organisers. Right: Taiwan record, and every line is named on the right. Netherlands hits go down from 6 to 4, Taiwan errors go up from 1 to 3, Dirk hits go down from 3 to 2. Dirk's 3 hits are inside the Netherlands' 6, not extra on top. Tap to hear it"))+'">'
 +'<span class="fig-no">'+esc(loc("圖 3 · 坡度圖","Picture 3 · Slope chart"))+'</span>'
@@ -7754,7 +7788,7 @@ loc("Dirk 安打左邊長一點，3 對 2。Dirk 的 3 支，就在荷蘭 6 支�
 +cmpLegendHtml("slope")+cmpSlopeSvg(rows)
 +'<span class="fig-one">'+esc(loc("只有台灣失誤往上走，另外兩條都往下。","Only Taiwan errors go up; the other two lines go down."))+'</span>'
 +'<span class="fig-tap">▶ '+esc(loc("點圖朗讀","Tap to hear it"))+'</span></button>'
-+figMore(loc("左邊是大會公布，右邊是台灣隊紀錄，看線怎麼走。縱軸是支／次，0 到 6，線的兩頭都寫項目名。","Left is the organisers' published record; right is Taiwan's record. Follow each line. The vertical axis counts hits and errors, 0 to 6, and each line is named at both ends."),
++figMore(loc("左邊是大會公布，右邊是台灣隊紀錄，讀線怎麼走。縱軸是支／次，0 到 6，線的兩頭都寫項目名。","Left is the organisers' published record; right is Taiwan's record. Follow each line. The vertical axis counts hits and errors, 0 to 6, and each line is named at both ends."),
 loc("台灣失誤從 1 變 3；荷蘭安打從 6 變 4，Dirk 安打從 3 變 2。台灣隊紀錄由賴佳欣、郭亦倫整理。","Taiwan errors go from 1 to 3; Netherlands hits from 6 to 4; Dirk hits from 3 to 2. Taiwan's record was compiled by the Taiwan team record keepers."))
 +'</div>')
 /* 第5件事：那2球 */
@@ -8502,7 +8536,7 @@ return '<button class="chip" data-pick="'+i+'" aria-pressed="'+(i===sel)+'">vs '
 /* ---------------- 最後一頁：聲明與回饋 ---------------- */
 var FEEDBACK_FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSerl2TAB85_vW7483iNdoyywswVSjrsYa0n-aBm3ufKqQeNyg/viewform";
 function page9(){
-var s1=loc("本儀表板僅供學術研究與身心障礙平權推廣使用，期盼透過賽事紀錄與資料整理，讓更多人認識盲人棒球，並看見視障運動員的努力與可能。","This dashboard is for academic research and disability-rights advocacy. Through these game records and statistics, we hope more people will discover blind baseball and see the effort and potential of visually impaired athletes.");
+var s1=loc("本儀表板僅供學術研究與身心障礙平權推廣使用，期盼透過賽事紀錄與資料整理，讓更多人認識盲人棒球，並認識視障運動員的努力與可能。","This dashboard is for academic research and disability-rights advocacy. Through these game records and statistics, we hope more people will discover blind baseball and recognise the effort and potential of visually impaired athletes.");
 var s2=loc("若您願意給予回饋或任何建議，誠摯邀請您填寫回饋表單。您的每一份意見，都將成為我們持續修正與前進的重要力量。","If you would like to share feedback or any suggestion, please fill in the feedback form. Every comment helps us keep improving.");
 var meta1=loc("填寫約 1 分鐘","About 1 minute to complete");
 var meta2=loc("聯繫方式選填，僅用於回覆您的建議","Contact details are optional and only used to reply to your suggestions");
@@ -8715,7 +8749,7 @@ var lines=[
 "換人隊伍／上場背號／換下背號／新守位：只有換人列填。",
 "雙殺、三殺：GO 的打者加上跑者欄的 X，共 2 個是雙殺 DP、3 個是三殺 TP，自動統計在「個人成績」。只算有效的出局：兩出局時的 GO 加 X 不算雙殺。",
 ["比賽規則與自動檢查","b"],
-"・所有攻防都在二壘：跑者是否出局看球回傳到二壘時，是否已到下一個壘（timing play）。二、三壘有人、無人出局時可能三殺；全壘打最多 3 分。",
+"・所有攻防都在二壘：跑者是否出局，依球回傳到二壘時，是否已到下一個壘（timing play）。二、三壘有人、無人出局時可能三殺；全壘打最多 3 分。",
 "・同一列造成第 3 個出局時，那一列的得分一律不計；未滿 3 出局時，三壘跑者在出局發生前回到本壘才得分。",
 "・兩出局後壘上跑者提前起跑（RLE）出局：不論打者有沒有打出去，結果都留空，只在二壘跑者／三壘跑者填 RLE，其他欄位留空。",
 "　這一列只計出局，不算打者的打席；棒次不往前推，該隊下次進攻自動由同一位打者重新打。",
@@ -8724,7 +8758,7 @@ var lines=[
 "・單局得分超過 5 分（強迫換場）、已滿 3 出局後又填打席、結果與打者去向不符、缺失誤欄等，「檢查」欄會提示。",
 "・壘上是誰不必填，表格會依前面的紀錄自動推算，用來把得分記給個人（「個人成績」的得分 R）。壘上沒人卻填了跑者欄，或打者、跑者推進到有人的壘卻沒填原跑者去向，「檢查」欄會提示。",
 ["換人規則","b"],
-"・換人列：結果留空，填換人隊伍、上場背號、換下背號、新守位（表格看到這幾欄有填、結果空白，就當成換人列）。換人隊伍一定要填，因為兩隊可能有相同背號。代打、代跑的新守位選「代打」「代跑」。",
+"・換人列：結果留空，填換人隊伍、上場背號、換下背號、新守位（表格讀到這幾欄有填、結果空白，就當成換人列）。換人隊伍一定要填，因為兩隊可能有相同背號。代打、代跑的新守位選「代打」「代跑」。",
 "・場上球員只調動守位、沒有人被換下時，換下背號留空。",
 "・退場：球員受傷退場、沒有替補可換時，新守位選「退場」，填換下背號，上場背號留空。之後輪到那一棒，背號會自動空白，結果填 OOT。",
 "・DH（指定打擊）只打擊不守備；DF（指定守備）只守備不打擊。名單上 DH 的守位填 DH，DF 的打序留空。",
@@ -8734,7 +8768,7 @@ var lines=[
 "・替補球員被換下後不能再上場；換人列出現這種情況時，「檢查」欄會提示。",
 ["守備統計：助殺 A、刺殺 PO（自動）","b"],
 "・GO：守備路徑第一個號碼（傳球的野手）記助殺 A，SDP 記刺殺 PO；U：SDP 記刺殺、沒有助殺；跑者的 X：SDP 記刺殺。",
-"・每位球員整場的打擊與守備數據（AVG、SLG、OBP、OPS、A、PO、E、FLD、DP、TP 等）在「個人成績」工作表自動計算，頒獎時直接看那一張。",
+"・每位球員整場的打擊與守備數據（AVG、SLG、OBP、OPS、A、PO、E、FLD、DP、TP 等）在「個人成績」工作表自動計算，頒獎時直接讀那一張。",
 "・誰守哪個位置，依名單的先發守位，以及換人列「新守位」填 4–9 的紀錄自動推算。守位調動一定要記換人列，A、PO、E 才會記給對的人。",
 "・三振（KS、KF、KSR、KLR）、FO、A、BIN、OOT 的打者出局，不記 PO 給任何守備員或 SDP。",
 "・每一列各記一次，雙殺、三殺記在助殺的野手身上，不重複灌入 PO／A。出局代碼 A（結果欄或跑者欄）與各種違規出局不記給任何守備員。",
@@ -8988,8 +9022,8 @@ return '<div class="xl-toolbar" role="group" aria-label="紀錄表工具">'
 +'<button class="xl-tool" id="xlDlBtn">下載保存修改</button>'
 +'<label class="xl-tool xl-file filepick"><span>匯入修改</span><small id="xlImpName">尚未選擇檔案</small><input type="file" id="xlImpFile" accept=".json,application/json" aria-label="匯入修改檔案"></label>'
 +'<button class="xl-tool" id="xlResetBtn">'+(xlResetArm?"確定還原？再按一次":"還原")+'</button>'
-+'<button class="xl-tool" id="xlLeftBtn" aria-label="表格向左移，看左邊欄位">◀ 表格左移</button>'
-+'<button class="xl-tool" id="xlRightBtn" aria-label="表格向右移，看右邊欄位">表格右移 ▶</button>'
++'<button class="xl-tool" id="xlLeftBtn" aria-label="表格向左移，讀左邊欄位">◀ 表格左移</button>'
++'<button class="xl-tool" id="xlRightBtn" aria-label="表格向右移，讀右邊欄位">表格右移 ▶</button>'
 +'<span class="xl-legend" aria-label="黃底可填，灰底唯讀"><span><i class="sw-manual"></i>黃底可填</span><span><i class="sw-auto"></i>灰底唯讀 🔒</span></span>'
 +'<span class="xl-status" id="xlStatus" role="status">'+esc(xlStatusText())+'</span></div>';
 }
@@ -8998,7 +9032,7 @@ if(!el)return;
 var t=String(val);
 if(el.textContent===t)return;
 el.textContent=t;
-if(el.dataset.xlKey)xlEdits[el.dataset.xlKey]=t;
+if(el.dataset.xlKey&&el.classList&&el.classList.contains("manual"))xlEdits[el.dataset.xlKey]=t;
 el.classList.add("xl-edited");
 el.classList.toggle("empty",t==="");
 el.classList.toggle("na-cell",t==="NA");
@@ -9107,9 +9141,10 @@ var els=sheet.querySelectorAll("td,th,p,h1");
 els.forEach(function(el,i){
 var key=xlSheet+":"+i;
 el.dataset.xlKey=key;
-if(Object.prototype.hasOwnProperty.call(xlEdits,key)){
+var editableCell=el.tagName==="TD"&&el.classList.contains("manual");
+if(editableCell&&Object.prototype.hasOwnProperty.call(xlEdits,key)){
 el.textContent=xlEdits[key];el.classList.add("xl-edited");
-}else if((xlSheet==="record"||xlSheet==="stats")&&Object.prototype.hasOwnProperty.call(xlReplaceMap,el.textContent.trim())){
+}else if(editableCell&&(xlSheet==="record"||xlSheet==="stats")&&Object.prototype.hasOwnProperty.call(xlReplaceMap,el.textContent.trim())){
 var nv=xlReplaceMap[el.textContent.trim()];
 el.textContent=nv;xlEdits[key]=nv;el.classList.add("xl-edited");
 }
@@ -9147,6 +9182,10 @@ var t=(e.clipboardData||window.clipboardData).getData("text").replace(/\s+/g," "
 document.execCommand("insertText",false,t);
 });
 });
+/* 唯讀格不吃匯入值：一律由可填格即時重算 */
+if(xlSheet==="record")sheet.querySelectorAll("tr").forEach(function(tr){xlRecalcRecordRow(tr);});
+else if(xlSheet==="stats")sheet.querySelectorAll(".xl-stats tr").forEach(function(tr){xlRecalcStatsRow(tr);});
+else if(xlSheet==="info")xlRecalcInfo();
 }
 function xlBindToolbar(){
 var cb=document.getElementById("xlContrastBtn");
@@ -9171,8 +9210,16 @@ var reader=new FileReader();
 reader.onload=function(){
 try{
 var data=JSON.parse(String(reader.result||""));
-if(!data||typeof data.edits!=="object")throw new Error("檔案內容不對");
-xlEdits=data.edits||{};xlReplaceMap=data.replaceMap||{};xlResetArm=false;
+if(!data||typeof data.edits!=="object"||!data.edits)throw new Error("檔案內容不對");
+var cleanEdits={},cleanMap={};
+Object.keys(data.edits).slice(0,5000).forEach(function(k){
+if(!/^(guide|info|record|stats|codes):\d{1,5}$/.test(k))return;
+var v=data.edits[k];if(typeof v!=="string"&&typeof v!=="number")return;
+cleanEdits[k]=String(v).slice(0,200);});
+if(data.replaceMap&&typeof data.replaceMap==="object")Object.keys(data.replaceMap).slice(0,500).forEach(function(k){
+var v=data.replaceMap[k];if(typeof v!=="string"||k.length>60)return;
+cleanMap[k]=v.slice(0,60);});
+xlEdits=cleanEdits;xlReplaceMap=cleanMap;xlResetArm=false;
 render(false);refocus("#xlImpFile");announce("已匯入修改，共 "+xlEditCount()+" 格。");
 }catch(err){announce("匯入失敗：請選之前下載的修改檔案。");}
 };
@@ -9182,7 +9229,7 @@ function xlScrollSheet(dir){
 var sheet=document.getElementById("xlPanel");if(!sheet)return;
 sheet.scrollBy({left:dir*Math.max(240,sheet.clientWidth*0.8),
 behavior:document.body.classList.contains("reduced")?"auto":"smooth"});
-announce(dir>0?"表格向右移，看右邊欄位。":"表格向左移，看左邊欄位。");
+announce(dir>0?"表格向右移，讀右邊欄位。":"表格向左移，讀左邊欄位。");
 }
 var lb=document.getElementById("xlLeftBtn");
 if(lb)lb.addEventListener("click",function(){xlScrollSheet(-1);});
@@ -9571,7 +9618,7 @@ return "封面首頁。台灣隊在第三屆 WBSC 盲人棒球國際盃，2 勝 
 if(isExcel())return enVoice?(XL_SPEECH_EN[xlSheet]||XL_SPEECH_EN.record):(XL_SPEECH[xlSheet]||XL_SPEECH.record);
 if(isCompare()){
 if(enVoice)return "Section 3, Great Moments, Let's Chat. Scroll down, one thing at a time: first where they agree, then three comparison charts, then those two plays and the vote. Tap a chart to hear it. Where they agree: Taiwan beat the Netherlands five to nothing, fourteen hits, Netherlands two errors. The three numbers that differ: Netherlands hits six against four, Taiwan errors one against three, Dirk three hits against two. Dirk's three hits are inside the Netherlands' six, not extra on top. The same play was written as a hit on one side and an error on the other; the score did not change; which two plays is still unknown, and we do not guess. Taiwan's record for the other four games is not there yet, so we chat about the Netherlands game first. After the chat you can pick a feeling and leave one line; both stay only on this screen.";
-return "第三區，精彩時刻聊一聊。往下滑，一次看一件事：先一樣，再三種對比圖，最後那兩球和投票。點圖就朗讀。一樣的地方：台灣五比零贏荷蘭，十四支安打，荷蘭失誤兩次。不一樣的三個數字：荷蘭安打六支對四支，台灣失誤一次對三次，Dirk三支對兩支。Dirk 的三支，就在荷蘭六支裡面，不是另外再加。同一球，一邊記安打，一邊記失誤，比分沒有變，哪兩球還不知道，我們不猜。其他四場台灣隊紀錄還沒有，先聊荷蘭這一場。聊完可以選一種感覺，也可以留一句話，都只留在這次打開的畫面。";
+return "第三區，精彩時刻聊一聊。往下滑，一次讀一件事：先一樣，再三種對比圖，最後那兩球和投票。點圖就朗讀。一樣的地方：台灣五比零贏荷蘭，十四支安打，荷蘭失誤兩次。不一樣的三個數字：荷蘭安打六支對四支，台灣失誤一次對三次，Dirk三支對兩支。Dirk 的三支，就在荷蘭六支裡面，不是另外再加。同一球，一邊記安打，一邊記失誤，比分沒有變，哪兩球還不知道，我們不猜。其他四場台灣隊紀錄還沒有，先聊荷蘭這一場。聊完可以選一種感覺，也可以留一句話，都只留在這次打開的畫面。";
 }
 var el=document.querySelector(".page.on .summary");
 var items=el?Array.prototype.map.call(el.querySelectorAll(".summary-list > li"),function(li){
@@ -10332,7 +10379,7 @@ document.body.classList.toggle("xl-show-empty",xlShowEmpty);
 stage.innerHTML='<div class="xl-wrap" role="region" aria-label="台灣隊紀錄表，'+esc(xlSheetName())+'。出處：紀錄整理：賴佳欣、郭亦倫。荷蘭 0 分 4 安 2 失誤，台灣隊 5 分 14 安 3 失誤">'
 +'<p class="xl-credit"><span class="xl-credit-label">出處：紀錄整理：</span>賴佳欣、郭亦倫</p>'
 +xlToolbarHtml()
-+'<div class="xl-sheet" id="xlPanel" role="tabpanel" tabindex="0" aria-label="工作表，可左右橫移看右邊欄位" aria-labelledby="xlTab-'+xlSheet+'">'+xlRenderSheet()+'</div>'
++'<div class="xl-sheet" id="xlPanel" role="tabpanel" tabindex="0" aria-label="工作表，可左右橫移讀右邊欄位" aria-labelledby="xlTab-'+xlSheet+'">'+xlRenderSheet()+'</div>'
 +'<nav class="xl-tabs" role="tablist" aria-label="台灣隊紀錄表">'+XL_SHEETS.map(function(x){
 return '<button class="xl-tab" role="tab" id="xlTab-'+x.id+'" data-sheet="'+x.id+'" aria-selected="'+(x.id===xlSheet)+'" aria-controls="xlPanel" tabindex="'+(x.id===xlSheet?"0":"-1")+'" aria-label="'+esc(x.name)+'">'+esc(x.name)+'</button>';}).join("")+'</nav></div>';
 document.getElementById("pageInd").innerHTML="台灣隊紀錄表 · <b>"+esc(xlSheetName())+"</b>";
