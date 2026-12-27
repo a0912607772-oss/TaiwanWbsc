@@ -5849,6 +5849,8 @@ body.light.compare-mode .scroller::after{color:#0D0C0A;
 text-shadow:0 1px 3px #F2EAD8,0 0 8px #F2EAD8;
 background:linear-gradient(to bottom,transparent 0%,rgba(242,234,216,.32) 55%,rgba(242,234,216,.82) 100%)}
 body.compare-mode .scroller.at-bottom::after{opacity:0;visibility:hidden}
+/* 初始主標題下緣避開漸層提示（2026-12-27）：手機縮小第三區上間距，主標題上移約20px */
+@media (max-width:600px){body.compare-mode .cmp3{padding-top:.35rem}}
 @media (prefers-reduced-motion:reduce){
 body.compare-mode .scroller::after{transition:none}}
 @media print{
