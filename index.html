@@ -5754,11 +5754,96 @@ body.light.compare-mode .cmp3 .cmp-sec>h2,
 body.light.compare-mode .cmp3 .cmp-sec p{color:#0D0C0A}
 body.light.compare-mode .cmp3 .cmp-sec.cmp-after-vote>h2{color:#0D0C0A}
 @media print{.pointfab,footer.nav{display:none!important}}
+
+/* ============================================================
+   底部列不壓字・定版（2026-12-27 使用者拍板：實底不透＋
+   點讀浮鈕收進底部列，手機 390 驗證）
+   作法：頁首＋主內容進 .scroller 自己捲，底部列在捲動區
+   外面、實底不透，捲動中永遠不蓋任何一行字；點讀鈕改為
+   底部列裡的實色膠囊鈕，不再懸浮壓右緣。首頁／紀錄表
+   原本藏底部列，現在只留點讀鈕的實底列；紀錄表分頁籤
+   回到工作表下方排版，不再 fixed 蓋表格。內容底部不再
+   需要預留浮鈕／底部列高度，只留一般呼吸距。
+   ============================================================ */
+body{height:100dvh;overflow:hidden}
+.scroller{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;
+overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+scroll-padding-bottom:24px;scrollbar-width:thin}
+body.excel-mode .scroller{display:contents}
+footer.nav{position:static;flex:none;z-index:auto;
+background:#050B16;backdrop-filter:none;
+border-top:2px solid #FFC400;box-shadow:none;
+padding-bottom:var(--pad-bottom)}
+body.light footer.nav{background:#FFFFFF;border-top:2px solid #0A1B3D}
+body.compare-mode footer.nav{background:#0D0C0A;border-top:2px solid #E6D9BC}
+body.light.compare-mode footer.nav{background:#FFFFFF;border-top:2px solid #0D0C0A}
+footer.nav .navin{padding:.45rem .7rem;gap:.5rem}
+/* 首頁／紀錄表：底部列只留點讀鈕，靠右實底列 */
+body.cover-mode footer.nav,body.excel-mode footer.nav{display:block}
+body.cover-mode footer.nav #prevBtn,body.cover-mode footer.nav #nextBtn,
+body.cover-mode footer.nav .dots,
+body.excel-mode footer.nav #prevBtn,body.excel-mode footer.nav #nextBtn,
+body.excel-mode footer.nav .dots{display:none}
+body.cover-mode footer.nav .navin,body.excel-mode footer.nav .navin{
+justify-content:flex-end}
+/* 紀錄表分頁籤回到排版流：工作表捲自己的，分頁籤不蓋表格 */
+body.excel-mode .xl-tabs{position:static;flex:none;
+padding-bottom:.35rem}
+/* 點讀鈕：底部列內實色膠囊，44px 可按，不透、不浮、不壓字 */
+.pointfab{position:static;flex:none;width:auto;height:auto;
+min-width:76px;min-height:44px;padding:.3rem .95rem;
+border-radius:999px;background:#0B2A5B;color:#FFFFFF;
+border:2px solid #FFC400;box-shadow:none;text-shadow:none;
+font-size:15px;line-height:1.2}
+.pointfab .pf-main{font-size:15px;letter-spacing:.06em}
+.pointfab.is-on{background:#BE1E14;border-color:#FFFFFF;color:#FFFFFF}
+.pointfab:hover,.pointfab:active,.pointfab:focus-visible{background:#123B7A}
+.pointfab.is-on:hover,.pointfab.is-on:active,
+.pointfab.is-on:focus-visible{background:#8F150D}
+body.light .pointfab{background:#0D0C0A;color:#F2EAD8;border-color:#B33A2B}
+body.light .pointfab.is-on{background:#B33A2B;color:#FFFFFF;border-color:#0D0C0A}
+body.light .pointfab:hover,body.light .pointfab:active,
+body.light .pointfab:focus-visible{background:#2A241C}
+body.light .pointfab.is-on:hover,body.light .pointfab.is-on:active,
+body.light .pointfab.is-on:focus-visible{background:#8F2A1F}
+body.compare-mode .pointfab{background:#0D0C0A;color:#F2EAD8;border-color:#E6D9BC}
+body.compare-mode .pointfab.is-on{background:#B33A2B;color:#FFFFFF;border-color:#E6D9BC}
+body.light.compare-mode .pointfab{background:#0D0C0A;color:#F2EAD8;border-color:#0D0C0A}
+body.light.compare-mode .pointfab.is-on{background:#B33A2B;color:#FFFFFF;border-color:#0D0C0A}
+/* 內容底部只留呼吸距：底部列在捲動區外，不必再預留高度 */
+body:not(.excel-mode) main,
+body.cover-mode:not(.excel-mode) main,
+body.compare-mode:not(.excel-mode) main{
+padding-bottom:20px!important}
+.xl-sheet{padding-bottom:20px!important}
+html{scroll-padding-bottom:24px}
+.cmp3 :is(section,details,.cmp-figwrap,.cmp-step,.cmp-fig){
+scroll-margin-bottom:24px}
+/* 點讀字幕停在底部列上方 10px，不疊列、不疊鈕 */
+.cmp-caption{bottom:calc(var(--pad-bottom,0px) + var(--fab-bottom,64px) + 10px)}
+@media (max-width:640px){
+/* 390px：第三區一列放下 上一頁＋故＋下一頁＋點讀，字不縮到看不清 */
+body.compare-mode footer.nav .navin{flex-wrap:nowrap;gap:.4rem;padding:.4rem .5rem}
+body.compare-mode footer.nav .navbtn{min-height:44px;padding:.3rem .6rem;font-size:15px}
+body.compare-mode footer.nav .dot{width:36px;height:36px;min-height:36px;font-size:15px}
+.pointfab{min-width:70px;padding:.3rem .7rem}
+footer.nav .navin{gap:.45rem;padding:.45rem .55rem}
+/* 第一區 9 個頁碼點一列放下，底部列不長高 */
+footer.nav .dots{gap:4px;flex-wrap:nowrap}
+footer.nav .dot{width:34px;height:34px;min-height:34px;font-size:14px}
+footer.nav .navbtn{min-height:44px;padding:.3rem .8rem;font-size:15px}
+}
+@media print{
+body{height:auto;overflow:visible}
+.scroller{overflow:visible}
+.pointfab,footer.nav{display:none!important}
+}
 </style>
 </head>
 <body>
 <a class="skip-link" id="skipLink" href="#stage">跳至主內容</a>
 
+<div class="scroller" id="scroller">
 <header class="top">
 <div class="topin">
 <div class="brand">
@@ -5781,7 +5866,7 @@ body.light.compare-mode .cmp3 .cmp-sec.cmp-after-vote>h2{color:#0D0C0A}
 </div>
 <div class="goldbar"><button class="cardjump" id="goldCards" aria-label="球員卡，台灣全隊十一人">球員卡 → 台灣全隊十一人</button></div>
 <div class="voicebar" id="voiceBar">
-<span class="vhint" id="voiceHint">點讀開啟中：點內容哪裡，就唸哪裡；再點同一處停止。要關閉，按右下方紅色圓鈕「關閉」。</span>
+<span class="vhint" id="voiceHint">點讀開啟中：點內容哪裡，就唸哪裡；再點同一處停止。要關閉，按底部列紅色「✕ 關閉」鈕。</span>
 <label><span id="voiceSelLabel">點讀聲音</span><select id="voiceSel" aria-label="選擇點讀聲音"><option value="zh-TW">台灣語</option><option value="zh-HK">港語</option><option value="en">英文</option></select></label>
 <button class="vpause" id="voicePauseBtn" aria-pressed="false">暫停播報</button>
 <button class="vstop" id="voiceStopBtn">停止</button>
@@ -5792,18 +5877,18 @@ body.light.compare-mode .cmp3 .cmp-sec.cmp-after-vote>h2{color:#0D0C0A}
 
 <main id="stage" tabindex="-1"></main>
 <noscript><section class="static-zone3"><h1>第三區 · 精彩時刻聊一聊</h1><p>荷蘭這一場，兩份紀錄，慢慢聊。台灣 5 : 0 贏荷蘭，台灣 14 支安打，荷蘭失誤 2 次，兩份紀錄一樣。</p><p>不一樣：荷蘭安打大會公布 6、台灣隊紀錄 4；台灣失誤 1 對 3；Dirk Jan Van den Dikkenberg 安打 3 對 2。Dirk 的 3 支就在荷蘭 6 支裡面，不是另外再加。</p><p>同一球一邊記安打、一邊記失誤，比分沒變；哪 2 球還不知道，不猜。台灣隊紀錄由賴佳欣、郭亦倫整理。投票和留言只留在這次打開的畫面，不會存到手機或雲端。</p></section></noscript>
+</div>
 
 <footer class="nav">
 <div class="navin">
 <button class="navbtn" id="prevBtn">← 上一頁</button>
 <nav class="dots" id="dots" aria-label="頁面導覽"></nav>
 <button class="navbtn next" id="nextBtn">下一頁 →</button>
+<button class="pointfab" id="pointReadFab" aria-pressed="false" aria-label="點讀已關閉，按此開啟點讀"><span class="pf-main">點讀</span></button>
 </div>
 </footer>
 
 <div class="cmp-caption" id="cmpCaption" aria-hidden="true" hidden></div>
-
-<button class="pointfab" id="pointReadFab" aria-pressed="false" aria-label="點讀已關閉，按此開啟點讀"><span class="pf-main">點讀</span></button>
 
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
 <div class="shade" id="drawerShade"></div>
@@ -6740,7 +6825,7 @@ pointReadBtn:!!(typeof pointRead!=="undefined"&&pointRead),
 langBtn:(typeof lang!=="undefined"&&lang==="en")};
 document.querySelectorAll("[data-dba11y]").forEach(function(b){
 b.setAttribute("aria-pressed",!!states[b.dataset.dba11y]);
-if(b.dataset.dba11y==="pointReadBtn")b.textContent=states.pointReadBtn?loc("點讀開啟中（按懸浮鈕關閉）","Tap-to-read on (floating button turns it off)"):loc("點讀：點哪唸哪","Tap to read");});
+if(b.dataset.dba11y==="pointReadBtn")b.textContent=states.pointReadBtn?loc("點讀開啟中（按底部列關閉）","Tap-to-read on (bottom-bar button turns it off)"):loc("點讀：點哪唸哪","Tap to read");});
 var sel=document.querySelector("[data-dbvoice]");
 var main=document.getElementById("voiceSel");
 if(sel&&main)sel.value=main.value;
@@ -8785,9 +8870,9 @@ var PHRASES=[
 ["五場比賽 · 球員卡 · 數據","Five games \u00b7 Player cards \u00b7 Stats"],["WBSC 賽事紀錄","WBSC game records"],
 ["荷蘭場逐局紀錄","Netherlands game, inning by inning"],["球員卡 → 台灣全隊十一人","Player cards → 11 Taiwan players (page 6)"],
 ["封面首頁","Cover"],["目錄","Contents"],["目錄","Contents"],["前往各區","Go to sections"],["高對比淺色","High-contrast light"],["大字","Large text"],["穩定護眼模式（防眼球震顫）","Stable Eye-Care Mode (anti-nystagmus)"],["語音播報","Voice"],
-["點讀開啟中：點內容哪裡，就唸哪裡；再點同一處停止。要關閉，按右下方紅色圓鈕「關閉」。","Tap-to-read on: tap anywhere in the content to hear it; tap the same place again to stop. To turn it off, press the red round Off button at the bottom right."],
+["點讀開啟中：點內容哪裡，就唸哪裡；再點同一處停止。要關閉，按底部列紅色「✕ 關閉」鈕。","Tap-to-read on: tap anywhere in the content to hear it; tap the same place again to stop. To turn it off, press the red Off button in the bottom bar."],
 ["想點哪唸哪，按上方「點讀：點哪唸哪」。","For tap-to-read, press the tap-to-read button above."],
-["點讀：點哪唸哪","Tap to read"],["點讀開啟中（按懸浮鈕關閉）","Tap-to-read on (floating button turns it off)"],["停止朗讀","Stop reading"],["關閉點讀","Turn off tap-to-read"],["選擇點讀聲音","Choose tap-to-read voice"],["點讀聲音","Tap-to-read voice"],["台灣語","Taiwan Mandarin"],["港語","Cantonese"],
+["點讀：點哪唸哪","Tap to read"],["點讀開啟中（按底部列關閉）","Tap-to-read on (bottom-bar button turns it off)"],["停止朗讀","Stop reading"],["關閉點讀","Turn off tap-to-read"],["選擇點讀聲音","Choose tap-to-read voice"],["點讀聲音","Tap-to-read voice"],["台灣語","Taiwan Mandarin"],["港語","Cantonese"],
 ["上一頁","Previous"],["下一頁","Next"],["最後一頁","Last page"],["目錄｜共 9 頁","Contents · 9 pages"],["聲明與回饋","Statement & feedback"],["開啟填表頁面","Open the feedback form"],["填寫約 1 分鐘","About 1 minute to complete"],["聯繫方式選填，僅用於回覆您的建議","Contact details are optional and only used to reply to your suggestions"],["開始聽聲明","Listen to the statement"],["關閉目錄","Close contents"],
 ["首頁選賽事與比數總覽","Home: pick a game"],["得分進程與轉折時間軸","Scoring flow and turning points"],["兩隊數據","Head-to-head"],
 ["打擊亮點與排行榜","Batting highlights and leaders"],["守備與跑壘得分貢獻","Defense and run contribution"],["球員焦點檔案卡","Player cards"],
@@ -9722,7 +9807,7 @@ var pIdx=Number(playerBtn.dataset.player),pGame=g(),pRow=pGame.batting[pIdx];
 if(pRow){
 if(speaking&&readingEl===playerBtn){stopCurrent();announce(loc("已停止。","Stopped."));return;}
 announce(loc("正在介紹：","Introducing: ")+pRow.name);
-speakText(playerSpeechText(pGame,pRow)+(chosenVoiceLang==="en"?". Tap-to-read is on. To open the card, turn tap-to-read off with the red floating button.":"。點讀開啟中，要打開球員卡先按右下方紅色懸浮鈕關閉點讀。"),chosenVoiceLang==="en",{point:true,el:playerBtn});
+speakText(playerSpeechText(pGame,pRow)+(chosenVoiceLang==="en"?". Tap-to-read is on. To open the card, turn tap-to-read off with the red Off button in the bottom bar.":"。點讀開啟中，要打開球員卡先按底部列紅色「✕ 關閉」鈕關閉點讀。"),chosenVoiceLang==="en",{point:true,el:playerBtn});
 return;
 }
 }
@@ -9738,9 +9823,9 @@ var spoken=text;
 if(chosenVoiceLang==="en"&&!isEn)spoken=trText(spoken);
 /* 按鈕／連結／展開收起被攔下時，順便告訴使用者怎麼操作 */
 if(el.closest("button,a,summary,input,select,label,[data-goto],[data-fold],[data-dba11y]")){
-spoken+=chosenVoiceLang==="en"?". Tap-to-read is on. To use controls, press the red floating button at the bottom right to turn it off first."
-:chosenVoiceLang==="zh-HK"?"。點讀開緊，要操作先撳右下方紅色懸浮掣關閉點讀。"
-:"。點讀開啟中，要操作先按右下方紅色懸浮鈕關閉點讀。";
+spoken+=chosenVoiceLang==="en"?". Tap-to-read is on. To use controls, press the red Off button in the bottom bar to turn it off first."
+:chosenVoiceLang==="zh-HK"?"。點讀開緊，要操作先撳底部列紅色「✕ 關閉」掣關閉點讀。"
+:"。點讀開啟中，要操作先按底部列紅色「✕ 關閉」鈕關閉點讀。";
 }
 announce(loc("正在唸：","Reading: ")+text.slice(0,60));
 speakText(spoken,isEn,{point:true,el:el});
@@ -9765,10 +9850,10 @@ if(on){
 announce(loc("點讀已開啟，點哪裡就唸哪裡。","Tap-to-read on. Tap anywhere to hear it."));
 if(chosenVoiceLang==="zh-TW"&&!(lang==="en"&&!isExcel())&&playRecorded("intro",{point:true}))return;
 speakText(chosenVoiceLang==="en"
-?"Tap-to-read is on. Tap anywhere in the content and I will read it. Tap the same place again to stop. To turn tap-to-read off, press the red floating Turn off button at the bottom right of the screen."
+?"Tap-to-read is on. Tap anywhere in the content and I will read it. Tap the same place again to stop. To turn tap-to-read off, press the red Off button in the bottom bar."
 :chosenVoiceLang==="zh-HK"
-?"點讀已開啟。點邊度，我就讀邊度；再點同一處停止。要關閉點讀，撳右下方紅色懸浮嘅關閉點讀掣。"
-:"點讀已開啟。點內容哪裡，我就唸哪裡；再點同一處停止。要關閉點讀，按右下方紅色的懸浮關閉點讀按鈕。",
+?"點讀已開啟。點邊度，我就讀邊度；再點同一處停止。要關閉點讀，撳底部列紅色「✕ 關閉」掣。"
+:"點讀已開啟。點內容哪裡，我就唸哪裡；再點同一處停止。要關閉點讀，按底部列紅色「✕ 關閉」鈕。",
 chosenVoiceLang==="en",{point:true});
 }else{
 stopCurrent();
@@ -9903,7 +9988,7 @@ buildToc();
 xlApplyEditable();xlBindToolbar();
 stage.querySelectorAll("[data-sheet]").forEach(function(b){
 b.addEventListener("click",function(){
-xlSheet=b.dataset.sheet;xlResetArm=false;render(false);window.scrollTo(0,0);refocus("#xlTab-"+xlSheet);
+xlSheet=b.dataset.sheet;xlResetArm=false;render(false);scrollTopAll();refocus("#xlTab-"+xlSheet);
 announce("台灣隊紀錄表，"+xlSheetName()+"。"+(XL_SPEECH[xlSheet]||""));
 if(voiceOn)speak();
 });
@@ -9968,18 +10053,18 @@ syncToggles();
 }
 function zoneBlock(){
 /* 換區只能從首頁：區內任何直達另一區的動作，一律先回到首頁再選 */
-closeDrawer();ver="cover";render(true);window.scrollTo(0,0);
+closeDrawer();ver="cover";render(true);scrollTopAll();
 announce(loc("要換區，先回到首頁，再選第一區、第二區或第三區精彩時刻聊一聊。","To switch sections, go back to the cover first, then pick Section 1, Section 2 or Section 3."));
 if(voiceOn)speak();
 }
-function go(i){if(isExcel()||isCompare()){zoneBlock();return;}ver="mine";cur=Math.max(0,Math.min(8,i));closeDrawer();render(true);window.scrollTo(0,0);}
-function goSheet(id){if(ver==="mine"||isCompare()){zoneBlock();return;}ver="excel";xlSheet=id;xlResetArm=false;closeDrawer();render(true);window.scrollTo(0,0);}
-function goCompare(){if(!isCover()&&!isCompare()){zoneBlock();return;}ver="compare";closeDrawer();render(true);window.scrollTo(0,0);}
+function go(i){if(isExcel()||isCompare()){zoneBlock();return;}ver="mine";cur=Math.max(0,Math.min(8,i));closeDrawer();render(true);scrollTopAll();}
+function goSheet(id){if(ver==="mine"||isCompare()){zoneBlock();return;}ver="excel";xlSheet=id;xlResetArm=false;closeDrawer();render(true);scrollTopAll();}
+function goCompare(){if(!isCover()&&!isCompare()){zoneBlock();return;}ver="compare";closeDrawer();render(true);scrollTopAll();}
 function setVersion(v){
 if(ver===v){announce(verLabel());return;}
 if(v!=="cover"&&ver!=="cover"){zoneBlock();return;}
 ver=v;playerIdx=0;
-render(true);window.scrollTo(0,0);
+render(true);scrollTopAll();
 announce(isCover()?"封面首頁。"
 :isCompare()?"第三區，精彩時刻聊一聊。荷蘭這一場，兩份紀錄，慢慢聊。"
 :isExcel()?"台灣隊紀錄表，"+xlSheetName()+"。荷蘭 0 分 4 安 2 失誤，台灣隊 5 分 14 安 3 失誤。"
@@ -10188,7 +10273,7 @@ if(openPanel){openPanel.hidden=true;
 var tg=document.querySelector("[data-dba11y-toggle]");
 if(tg){tg.setAttribute("aria-expanded","false");tg.focus({preventScroll:true});}
 return;}
-if(typeof pointRead!=="undefined"&&pointRead){stopCurrent();announce(loc("已停止朗讀。點讀仍開啟，按右下方紅色懸浮鈕關閉。","Reading stopped. Tap-to-read is still on; press the red floating button to turn it off."));return;}
+if(typeof pointRead!=="undefined"&&pointRead){stopCurrent();announce(loc("已停止朗讀。點讀仍開啟，按底部列紅色「✕ 關閉」鈕關閉。","Reading stopped. Tap-to-read is still on; press the red Off button in the bottom bar to turn it off."));return;}
 if(voiceOn)stopSpeak();return;}
 if(typeof pointRead!=="undefined"&&pointRead&&/^Arrow/.test(e.key)){e.preventDefault();return;}
 if(isExcel()){
@@ -10249,7 +10334,7 @@ drawerBgInert(false);
 if(restoreFocus&&wasOpen)document.getElementById("tocBtn").focus({preventScroll:true});
 }
 function openDrawer(){
-if(pointRead){announce(loc("點讀開啟中。要開目錄，先按右下方紅色懸浮鈕關閉點讀。","Tap-to-read is on. Press the red floating button to turn it off before opening contents."));return;}
+if(pointRead){announce(loc("點讀開啟中。要開目錄，先按底部列紅色「✕ 關閉」鈕關閉點讀。","Tap-to-read is on. Press the red Off button in the bottom bar to turn it off before opening contents."));return;}
 buildToc();
 drawer.classList.add("open");
 document.getElementById("tocBtn").setAttribute("aria-expanded","true");
@@ -10269,12 +10354,12 @@ if(h){h.focus();}else{stage.focus();}
 announce(loc("已跳至主內容。","Jumped to main content."));
 });
 function syncPointFabOffset(){
+/* 點讀鈕已收進底部列；--fab-bottom 只供點讀字幕停在底部列上方 */
 var h=0,f=document.querySelector("footer.nav");
 if(f&&getComputedStyle(f).display!=="none")h=f.getBoundingClientRect().height;
-var t=document.querySelector(".xl-tabs");
-if(t&&document.body.classList.contains("excel-mode"))h=Math.max(h,t.getBoundingClientRect().height);
-document.documentElement.style.setProperty("--fab-bottom",Math.round(h+14)+"px");
+document.documentElement.style.setProperty("--fab-bottom",Math.round(h)+"px");
 }
+function scrollTopAll(){window.scrollTo(0,0);var sc=document.getElementById("scroller");if(sc)sc.scrollTop=0;}
 function syncToggles(){
 document.getElementById("lightBtn").setAttribute("aria-pressed",document.body.classList.contains("light"));
 document.getElementById("bigBtn").setAttribute("aria-pressed",document.documentElement.classList.contains("big"));
@@ -10287,7 +10372,7 @@ if(bar)bar.classList.toggle("show",!!(pointRead||voiceOn||speaking));
 var prOn=(typeof pointRead!=="undefined"&&pointRead);
 var prb=document.getElementById("pointReadBtn");
 if(prb){prb.setAttribute("aria-pressed",prOn);
-prb.textContent=prOn?loc("點讀開啟中（按懸浮鈕關閉）","Tap-to-read on (floating button turns it off)"):loc("點讀：點哪唸哪","Tap to read");}
+prb.textContent=prOn?loc("點讀開啟中（按底部列關閉）","Tap-to-read on (bottom-bar button turns it off)"):loc("點讀：點哪唸哪","Tap to read");}
 var fab=document.getElementById("pointReadFab");
 if(fab){fab.classList.toggle("is-on",prOn);fab.setAttribute("aria-pressed",prOn);
 fab.setAttribute("aria-label",prOn?loc("點讀開啟中，按此關閉點讀","Tap-to-read on. Press to turn it off"):loc("點讀已關閉，按此開啟點讀","Tap-to-read off. Press to turn it on"));
@@ -10304,7 +10389,7 @@ b.setAttribute("aria-pressed",pausedNow);if(b.textContent!==pauseLabel)b.textCon
 if(typeof syncDbA11y==="function")syncDbA11y();
 var hint=document.getElementById("voiceHint");
 if(hint)hint.textContent=pointRead
-?loc("點讀開啟中：點內容哪裡，就唸哪裡；再點同一處停止。要關閉，按右下方紅色圓鈕「關閉」。","Tap-to-read on: tap anywhere in the content to hear it; tap the same place again to stop. To turn it off, press the red round Off button at the bottom right.")
+?loc("點讀開啟中：點內容哪裡，就唸哪裡；再點同一處停止。要關閉，按底部列紅色「✕ 關閉」鈕。","Tap-to-read on: tap anywhere in the content to hear it; tap the same place again to stop. To turn it off, press the red Off button in the bottom bar.")
 :loc("想點哪唸哪，按上方「點讀：點哪唸哪」。","For tap-to-read, press the tap-to-read button above.");
 }
 document.getElementById("verCover").addEventListener("click",function(){setVersion("cover");});
@@ -10313,7 +10398,7 @@ document.getElementById("goldCards").addEventListener("click",function(){
 if(isExcel()||isCompare()){zoneBlock();return;}
 ver="mine";playerIdx=0;
 sel=GAMES.findIndex(function(x){return x.id==="TPE-NED";});
-cur=5;closeDrawer();render(true);window.scrollTo(0,0);
+cur=5;closeDrawer();render(true);scrollTopAll();
 announce("已切到台灣隊賽事第 6 頁，台灣全隊十一人球員卡。");
 if(voiceOn)speak();
 });
@@ -10346,7 +10431,7 @@ document.getElementById("voicePauseBtn").addEventListener("click",togglePause);
 document.getElementById("pointReadBtn").addEventListener("click",function(){if(!pointRead)setPointRead(true);});
 document.getElementById("pointReadFab").addEventListener("click",function(){setPointRead(!pointRead);});
 window.addEventListener("resize",syncPointFabOffset);
-document.getElementById("voiceStopBtn").addEventListener("click",function(){if(pointRead){stopCurrent();announce(loc("已停止朗讀。點讀仍開啟，按右下方紅色懸浮鈕關閉。","Reading stopped. Tap-to-read is still on; press the red floating button to turn it off."));return;}stopSpeak();announce(loc("已停止播報。","Voice stopped."));});
+document.getElementById("voiceStopBtn").addEventListener("click",function(){if(pointRead){stopCurrent();announce(loc("已停止朗讀。點讀仍開啟，按底部列紅色「✕ 關閉」鈕關閉。","Reading stopped. Tap-to-read is still on; press the red Off button in the bottom bar to turn it off."));return;}stopSpeak();announce(loc("已停止播報。","Voice stopped."));});
 document.getElementById("voiceSel").addEventListener("change",function(e){
 chosenVoiceLang=e.target.value;
 if(chosenVoiceLang!=="en")lastZhVoiceLang=chosenVoiceLang;
@@ -10452,5 +10537,5 @@ else go(0);
 });
 render(false);syncToggles();
 </script>
-<noscript><p><a href="zone3.html">第三區・精彩時刻聊一聊（文字版）</a>｜<a href="zone3.txt">純文字版</a>｜<a href="?zone=3">互動版第三區</a></p></noscript></body>
+</body>
 </html>
