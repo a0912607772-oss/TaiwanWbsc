@@ -5948,6 +5948,104 @@ body.pointread main :is(h1,h2,p,li,button,summary):hover{outline:2px solid #E5A9
 @media(max-width:640px){.cmp3{padding-left:16px;padding-right:16px}.cmp3::before,.cmp3::after{width:7px}}
 @media(prefers-reduced-motion:reduce){.cmp3 *{transition:none!important;animation:none!important}}
 .fig-legend span{background:#1F1C18!important;border:1px solid #2B2723;border-radius:999px;padding:.3rem .9rem}
+/* 真復古電影海報（2026-12-27 使用者：極致版沒有復古電影感覺，重做）
+   照上片風格專區 id3 復古電影海報＋id4 假電影片頭原文：
+   紅、米白、金、黑四色，大色塊、粗黑線、長長的影子；
+   id1 1970間諜片頭：猩紅、暖象牙、古金、35mm顆粒、硬朗黑色塊面。
+   老海報紙面＋劇場紅幕簾＋膠卷齒孔＋默片字幕卡，數據文案不動。 */
+body.compare-mode{background:radial-gradient(ellipse 90% 55% at 50% 0,rgba(232,185,60,.22),transparent 60%),repeating-linear-gradient(90deg,#4A0E12 0 26px,#6E1423 26px 52px,#3A0A0E 52px 78px),#2A070B}
+.cmp3{background:
+radial-gradient(rgba(20,16,12,.13) 1.2px,transparent 1.7px) 0 0/9px 9px,
+radial-gradient(ellipse 130% 90% at 50% 38%,#F7ECD2 52%,#E6D3A3 82%,#D9BE82 100%);
+color:#14100C;border:6px solid #14100C;border-radius:6px;
+box-shadow:inset 0 0 0 4px #B33A2B,inset 0 0 90px rgba(110,70,20,.35),10px 10px 0 #14100C;
+padding-left:44px;padding-right:44px}
+/* 膠卷齒孔：寬黑邊＋米白方孔，看得見才是膠卷 */
+.cmp3::before,.cmp3::after{width:30px;background-color:#14100C;
+background-image:linear-gradient(180deg,transparent 9px,#F7ECD2 9px 30px,transparent 30px);
+background-size:58% 46px;background-position:center 0;background-repeat:repeat-y;
+border:none}
+.cmp3::before{border-right:4px solid #B33A2B}
+.cmp3::after{border-left:4px solid #B33A2B}
+.film-grain{opacity:.5;background:radial-gradient(ellipse 120% 88% at 50% 40%,transparent 58%,rgba(60,35,5,.38) 100%),radial-gradient(rgba(20,16,12,.10) 1px,transparent 1.4px);background-size:100% 100%,7px 7px}
+/* 刊頭＝電影海報主標：猩紅大色塊、米白傳統海報字、粗黑線、長影子、微斜 */
+.cmp3 h1{background:radial-gradient(ellipse 85% 70% at 50% 32%,rgba(255,233,168,.28),transparent 65%),repeating-linear-gradient(90deg,#9E2129 0 42px,#B33A2B 42px 84px,#8E1B22 84px 126px);
+color:#FFF6DE;border:6px solid #14100C;border-radius:4px;transform:rotate(-1deg);
+box-shadow:9px 9px 0 #14100C,inset 0 0 0 3px #E8B93C;
+text-shadow:4px 4px 0 #14100C;letter-spacing:.06em;padding:1.6rem 1rem 1.4rem}
+.cmp3 h1 .k,body:not(.excel-mode) .cmp3 h1 .k{color:#FFE9A8;text-shadow:2px 2px 0 #14100C}
+.cmp3-hint{color:#14100C;font-weight:900;border-top:7px double #B33A2B;border-bottom:7px double #B33A2B}
+/* 頂部置頂＝戲院跑馬燈黑牌 */
+.cmp-jump{background:#14100C;border:4px solid #E8B93C;border-radius:6px;box-shadow:6px 6px 0 #B33A2B;padding:.55rem}
+.cmp-jump a{background:#F7ECD2;color:#14100C;border:3.5px solid #14100C;border-radius:4px;box-shadow:3px 3px 0 #B33A2B;font-family:"Noto Serif TC",serif}
+.cmp-jump a[aria-current="true"]{background:#B33A2B;color:#FFF6DE}
+/* 每一步＝一張老電影字幕卡標題 */
+.cmp-step-no{color:#B33A2B}
+.cmp-step-no::before,.cmp-step-no::after{background:linear-gradient(90deg,transparent,#14100C)}
+.cmp-step-no::after{background:linear-gradient(90deg,#14100C,transparent)}
+.cmp-step>h2{color:#14100C;text-shadow:3px 3px 0 #E8B93C;background:linear-gradient(90deg,transparent,#B33A2B 25%,#B33A2B 75%,transparent) center bottom/min(320px,76%) 7px no-repeat;padding-bottom:1.1rem}
+.cmp-step-lead{color:#2A1D10}
+.cmp-same-big li{background:#FFF9EA;border:5px solid #14100C;border-radius:4px;box-shadow:8px 8px 0 #B33A2B}
+.cmp-same-big li b{color:#B33A2B}
+/* 三圖＝海報色塊：米白／黑／金，粗黑線長影子 */
+.cmp3 .cmp-fig{border:6px solid #14100C!important;border-radius:4px}
+.fig-dumbbell{background:radial-gradient(rgba(20,16,12,.10) 1.2px,transparent 1.7px) 0 0/10px 10px,#FFF6DE;box-shadow:9px 9px 0 #B33A2B}
+.fig-back{background:radial-gradient(rgba(247,236,210,.12) 1.2px,transparent 1.7px) 0 0/10px 10px,#14100C;box-shadow:9px 9px 0 #E8B93C}
+.fig-slope{background:radial-gradient(rgba(20,16,12,.12) 1.2px,transparent 1.7px) 0 0/10px 10px,#E8B93C;box-shadow:9px 9px 0 #B33A2B}
+.cmp3 .fig-title{text-shadow:3px 3px 0 rgba(179,58,43,.45)}
+.fig-back .fig-title{color:#FFE9A8;text-shadow:3px 3px 0 #B33A2B}
+.cmp3 .fig-no{background:#B33A2B;color:#FFF6DE;border:3.5px solid #14100C;border-radius:3px;box-shadow:3px 3px 0 #14100C}
+.fig-back .fig-no{background:#E8B93C;color:#14100C}
+.cmp3 .fig-tap{border:4px solid #14100C;border-radius:4px;box-shadow:5px 5px 0 #14100C;font-family:"Noto Serif TC",serif}
+.cmp-figmore{background:#14100C;border:4px solid #14100C;border-radius:4px;box-shadow:6px 6px 0 #B33A2B}
+.cmp-figmore summary{color:#FFE9A8}
+/* 那2球＝默片字幕卡 */
+.cmp-why-big{background:#0D0906;color:#FFF6DE;border:5px solid #E8B93C;border-radius:4px;box-shadow:inset 0 0 0 3px #0D0906,inset 0 0 0 6px #F7ECD2,9px 9px 0 #B33A2B}
+.cmp-why-big b{color:#FFE9A8}
+.film-card{border-radius:4px;box-shadow:inset 0 0 0 3px #0B0906,inset 0 0 0 6px #F7ECD2,9px 9px 0 #B33A2B}
+/* 投票留言海報色塊 */
+.cmp .cmp-sec{border:6px solid #14100C;border-radius:4px;box-shadow:9px 9px 0 #14100C}
+.cmp3 .cmp-vote-btn{border:5px solid #14100C;border-radius:4px;box-shadow:6px 6px 0 #14100C;font-family:"Noto Serif TC",serif}
+.cmp-credits{background:#FFF9EA;border:5px solid #14100C;border-radius:4px;box-shadow:7px 7px 0 #B33A2B}
+.cmp-more{background:#14100C;border:4px solid #14100C;border-radius:4px;box-shadow:6px 6px 0 #B33A2B}
+.cmp-other-one{background:#FFF9EA;border:5px solid #14100C;border-radius:4px;box-shadow:7px 7px 0 #E8B93C}
+body.reduced .cmp3{background:#F7ECD2;box-shadow:none}
+body.reduced .cmp3 h1{transform:none;box-shadow:none;text-shadow:none}
+body.reduced .film-grain{display:none}
+@media(max-width:860px){
+.cmp3{padding-left:42px;padding-right:42px;box-shadow:inset 0 0 0 3px #B33A2B,6px 6px 0 #14100C}
+.cmp3::before,.cmp3::after{width:30px;z-index:4;background-size:56% 40px;background-image:linear-gradient(180deg,transparent 8px,#F7ECD2 8px 26px,transparent 26px)}
+.cmp3 h1{box-shadow:6px 6px 0 #14100C,inset 0 0 0 3px #E8B93C}
+.fig-dumbbell,.fig-slope{box-shadow:6px 6px 0 #B33A2B}
+.fig-back{box-shadow:6px 6px 0 #E8B93C}
+}
+.cmp3::before,.cmp3::after{display:block!important;content:""!important}
+.cmp3 .cmp-fig{border:6px solid #14100C!important;border-radius:4px!important}
+.fig-dumbbell{background:#FFF6DE!important;color:#14100C!important;box-shadow:9px 9px 0 #B33A2B!important}
+.fig-back{background:#14100C!important;color:#FFF6DE!important;box-shadow:9px 9px 0 #E8B93C!important}
+.fig-slope{background:#E8B93C!important;color:#14100C!important;box-shadow:9px 9px 0 #B33A2B!important}
+.fig-dumbbell .fig-title,.fig-slope .fig-title{color:#14100C!important}
+.fig-back .fig-title{color:#FFE9A8!important}
+.fig-one{color:inherit!important}
+.cmp3 .fig-no{color:#FFF6DE!important;background:#B33A2B!important}
+.fig-back .fig-no{color:#14100C!important;background:#E8B93C!important}
+.db-name,.db-axis,.db-unit{color:#14100C!important}
+.bk-mid,.bk-mid b,.bk-mid span,.bk-scale{color:#FFF6DE!important}
+.slope-svg text{fill:#14100C!important}
+.cmp3 .cmp-sec{border:6px solid #14100C!important;border-radius:4px!important;box-shadow:9px 9px 0 #14100C!important}
+.cmp .cmp-sec.cmp-after-vote{background:#E8B93C!important;color:#14100C!important}
+.cmp .cmp-sec.cmp-after-comment{background:#B33A2B!important;color:#FFF6DE!important}
+.cmp3 .cmp-sec>h2,.cmp3 .cmp-sec p{color:inherit!important}
+.cmp3 .cmp-vote-btn{background:#FFF9EA!important;color:#14100C!important;border:5px solid #14100C!important;border-radius:4px!important;box-shadow:6px 6px 0 #14100C!important}
+.cmp3 .cmp-vote-btn small{color:#4A3B28!important}
+.cmp-step-no::before{content:"◆"!important;background:none!important;color:#B33A2B!important;font-size:1rem!important;letter-spacing:0!important}
+.cmp3 .fig-dumbbell{background:#FFF6DE!important;color:#14100C!important}
+.cmp3 .fig-back{background:#14100C!important;color:#FFF6DE!important}
+.cmp3 .fig-slope{background:#E8B93C!important;color:#14100C!important}
+.cmp3 .fig-dumbbell .fig-title,.cmp3 .fig-slope .fig-title{color:#14100C!important}
+.cmp3 .fig-back .fig-title{color:#FFE9A8!important}
+.cmp3 .fig-legend span{background:#FFF9EA!important;color:#14100C!important;border:3px solid #14100C!important;border-radius:4px!important}
+.cmp3 .fig-back .fig-legend span{background:#FFF9EA!important;color:#14100C!important}
 </style>
 </head>
 <body>
