@@ -1,11 +1,12 @@
 WBSC第三區「精彩時刻聊一聊」修復證據（純文字版）
 日期：2026-12-27
-新版 commit：0ca3b5293da23a1e40f24f533c736aa1ebeabbcd
+新版 commit：c6769ec2bcad5fbea7ae7e4c7f2d95e3fa54c1c5
 網站：https://a0912607772-oss.github.io/TaiwanWbsc/?zone=3
 短網址：https://tinyurl.com/TaiwanWbsc
 證據頁：https://a0912607772-oss.github.io/TaiwanWbsc/evidence.html
 
 改了什麼：拿掉捲動吸附，拿掉停下自動輕捲，只留下緣「下面還有」漸層提示。
+Gemini有條件通過必改3項已修：#stage空值防呆（stage不存在不啟動MutationObserver，另加subtree:true）；捲到底提示加visibility:hidden，螢幕閱讀器不朗讀；提示加box-sizing:border-box與flex-shrink:0。
 提示不擋點擊（pointer-events:none），捲到底自動消失。
 高對比淺色時標籤改深色字、漸層改淺色，不洗掉字。
 捲動完全由使用者控制，停下不會自己漂移（實測停下1.2秒，位置差0）。
@@ -14,7 +15,7 @@ WBSC第三區「精彩時刻聊一聊」修復證據（純文字版）
 
 實測（390px寬）：
 - 捲動中：提示顯示，scroll-snap-type:none，pointer-events:none
-- 捲到底：提示消失（opacity 0）
+- 捲到底：提示消失（opacity 0、visibility hidden）；捲回頂部提示恢復顯示
 - 高對比淺色捲到一半：提示深色字顯示
 
 逐張截圖（直接圖片連結）：
