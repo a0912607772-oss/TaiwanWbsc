@@ -5858,6 +5858,38 @@ body{height:auto;overflow:visible}
 .scroller{overflow:visible}
 .pointfab,footer.nav{display:none!important}
 }
+
+/* ============================================================
+   第三區頂部選項置頂（2026-12-27 使用者拍板，Gemini 條件）
+   圖1／圖2／圖3／投票留言單行不換行、橫向捲；矮螢幕不置頂；
+   鍵盤開啟或點讀字幕出現時自動收起（JS 切 body class）；
+   錨點標題落在置頂列下方（JS 捲動＋scroll-margin）；
+   按鈕至少 44px；實底不透字，不與底部列／字幕打架。
+   數據、文案、投票留言、其他區與第二區紀錄表全部不動。
+   ============================================================ */
+.cmp3{overflow:clip}
+.cmp-jump{position:sticky;top:calc(8px + env(safe-area-inset-top,0px));z-index:26;
+flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;
+max-width:100%;box-sizing:border-box;padding:.45rem;
+background:#0D0C0A;border:3px solid #E6D9BC;border-radius:999px;
+scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+transition:transform .25s ease,visibility .25s ease}
+.cmp-jump::-webkit-scrollbar{display:none}
+.cmp-jump a{flex:0 0 auto;white-space:nowrap;min-height:44px;min-width:44px;
+justify-content:center;font-size:1rem;line-height:1.2;padding:.35rem .9rem}
+body.light.compare-mode .cmp-jump{background:#FFFFFF;border-color:#0D0C0A}
+/* 鍵盤／字幕出現：滑收起來，不佔畫面、不跟字幕搶注意力 */
+body.cmp-jump-collapsed .cmp-jump{transform:translateY(calc(-100% - 20px));
+visibility:hidden;pointer-events:none}
+/* 矮螢幕：不置頂，回到排版流，不吃閱讀高度 */
+@media (max-height:560px){
+.cmp-jump{position:static;transform:none;visibility:visible;pointer-events:auto}
+}
+/* 錨點落點：標題在置頂列（約 62px＋上距）下方 */
+.scroller{scroll-padding-top:88px}
+#cmp-fig1,#cmp-fig2,#cmp-fig3,#cmp-vote,.cmp-step{scroll-margin-top:88px}
+@media (prefers-reduced-motion:reduce){.cmp-jump{transition:none}}
+@media print{.cmp-jump{position:static}}
 </style>
 </head>
 <body>
@@ -10573,6 +10605,65 @@ new MutationObserver(check).observe(stageEl,{childList:true,subtree:true});
 }
 check();
 })();
+
+/* 第三區頂部選項置頂（2026-12-27）：錨點捲到該段標題、落在置頂列下方；
+   鍵盤開啟（留言框聚焦／visualViewport 變矮）或點讀字幕出現時自動收起選項列。 */
+(function(){
+var sc=document.getElementById("scroller");if(!sc)return;
+function jumpBar(){return document.querySelector(".cmp-jump");}
+function setCollapsed(on){document.body.classList.toggle("cmp-jump-collapsed",!!on);}
+var captionOn=false,formFocus=false,vvShrunk=false;
+function refresh(){setCollapsed(captionOn||formFocus||vvShrunk);}
+/* 字幕出現／消失 */
+var cap=document.getElementById("cmpCaption");
+if(cap&&window.MutationObserver){
+new MutationObserver(function(){captionOn=!cap.hidden;refresh();})
+.observe(cap,{attributes:true,attributeFilter:["hidden"]});
+}
+/* 鍵盤：留言框聚焦，或可視高度被鍵盤壓矮 */
+function formFocusIn(e){
+if(e.target&&e.target.closest&&e.target.closest(".cmp-form")){formFocus=true;refresh();}
+}
+document.addEventListener("focusin",formFocusIn);
+document.addEventListener("focus",formFocusIn,true);
+document.addEventListener("focusout",function(e){
+if(e.target&&e.target.closest&&e.target.closest(".cmp-form")){
+setTimeout(function(){
+var a=document.activeElement;
+if(!(a&&a.closest&&a.closest(".cmp-form"))){formFocus=false;refresh();}
+},60);
+}
+});
+if(window.visualViewport){
+var baseH=window.visualViewport.height;
+window.visualViewport.addEventListener("resize",function(){
+var h=window.visualViewport.height;
+if(h>baseH)baseH=h;
+vvShrunk=baseH-h>150;
+refresh();
+});
+}
+/* 錨點：捲到該段標題，標題上緣停在置頂列下緣下方 12px */
+document.addEventListener("click",function(e){
+var a=e.target&&e.target.closest?e.target.closest(".cmp-jump a"):null;
+if(!a)return;
+var id=(a.getAttribute("href")||"").replace(/^#/,"");
+var target=id&&document.getElementById(id);
+if(!target)return;
+e.preventDefault();
+var step=target.closest?target.closest(".cmp-step"):null;
+var head=step?step.querySelector("h2"):null;
+var anchor=head||target;
+var bar=jumpBar();
+var barH=(bar&&getComputedStyle(bar).position==="sticky")?bar.getBoundingClientRect().height+8:0;
+var top=sc.scrollTop+anchor.getBoundingClientRect().top-sc.getBoundingClientRect().top-barH-12;
+var reduced=document.body.classList.contains("reduced")||
+(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+sc.scrollTo({top:Math.max(0,top),behavior:reduced?"auto":"smooth"});
+if(window.history&&history.replaceState)history.replaceState(null,"","#"+id);
+});
+})();
 </script>
+
 </body>
 </html>
