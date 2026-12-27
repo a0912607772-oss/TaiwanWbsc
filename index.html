@@ -6046,7 +6046,159 @@ body.reduced .film-grain{display:none}
 .cmp3 .fig-back .fig-title{color:#FFE9A8!important}
 .cmp3 .fig-legend span{background:#FFF9EA!important;color:#14100C!important;border:3px solid #14100C!important;border-radius:4px!important}
 .cmp3 .fig-back .fig-legend span{background:#FFF9EA!important;color:#14100C!important}
+
+/* ============================================================
+   整站復古電影海報統一（2026-12-27 老闆令：整體60第三區78，
+   首頁一二三區同水準）最終覆蓋層。
+   標準＝第三區：紅米白金黑、大色塊、粗黑線、長影子、方角。
+   數據/文案/Excel工作表本體/四場鎖定/JS邏輯不動，只換裝。
+   ============================================================ */
+:root{--poster-ink:#14100C;--poster-paper:#F7ECD2;--poster-paper2:#FFF6DE;--poster-red:#B33A2B;--poster-red-deep:#8E1B22;--poster-gold:#E8B93C;--poster-cream:#E6D9BC;--focus:#B33A2B}
+/* 頁面底：紅幕簾（首頁/第一區/第二區外框，Excel表體除外） */
+body{background:radial-gradient(ellipse 90% 55% at 50% 0,rgba(232,185,60,.20),transparent 60%),repeating-linear-gradient(90deg,#4A0E12 0 26px,#6E1423 26px 52px,#3A0A0E 52px 78px),#2A070B!important;color:#FFF6DE}
+body.light{background:#F7ECD2!important;color:#14100C}
+body.reduced{background:#2A070B!important}
+/* 頂欄＝戲院黑牌 */
+header.top{background:#14100C!important;border-bottom:4px solid var(--poster-gold)!important;backdrop-filter:none!important;color:#FFF6DE}
+body.light header.top{background:#FFF6DE!important;color:#14100C;border-bottom-color:var(--poster-red)!important}
+.brand{font-family:"Noto Serif TC",serif;letter-spacing:.06em}
+.brand small{color:var(--poster-cream)!important}
+body.light .brand small{color:#8E1B22!important}
+.pageind{color:var(--poster-cream)!important}.pageind b{color:#FFF6DE!important}
+body.light .pageind,body.light .pageind b{color:#14100C!important}
+.tgl,.langbtn,.verbtn,.cardjump,.tocbtn{background:var(--poster-paper2)!important;color:#14100C!important;border:3px solid #14100C!important;border-radius:4px!important;box-shadow:4px 4px 0 var(--poster-red);font-family:"Noto Serif TC",serif;font-weight:900;min-height:44px}
+.tgl[aria-pressed="true"],.langbtn[aria-pressed="true"],.verbtn[aria-pressed="true"]{background:var(--poster-red)!important;color:#FFF6DE!important}
+.vercur{background:var(--poster-gold)!important;color:#14100C!important;border:3px solid #14100C!important;border-radius:4px!important;box-shadow:4px 4px 0 #14100C;font-family:"Noto Serif TC",serif}
+.progress{background:#14100C}.progress i{background:linear-gradient(90deg,var(--poster-red),var(--poster-gold))!important}
+/* 底部列＝黑牌，金線 */
+footer.nav{background:#14100C!important;border-top:4px solid var(--poster-gold)!important;backdrop-filter:none!important}
+body.light footer.nav{background:#FFF6DE!important;border-top-color:var(--poster-red)!important}
+footer.nav .navbtn,footer.nav button{background:var(--poster-paper2)!important;color:#14100C!important;border:3px solid #14100C!important;border-radius:4px!important;box-shadow:3px 3px 0 var(--poster-red);font-family:"Noto Serif TC",serif;font-weight:900;min-height:44px}
+footer.nav .dot{min-width:44px!important;min-height:44px!important;width:44px;height:44px;border-radius:4px!important}
+footer.nav .dot[aria-current="true"],footer.nav .navbtn[aria-current="true"]{background:var(--poster-red)!important;color:#FFF6DE!important}
+.pointfab{background:var(--poster-red)!important;color:#FFF6DE!important;border:3px solid #14100C!important;border-radius:4px!important;box-shadow:4px 4px 0 #14100C;font-family:"Noto Serif TC",serif}
+.pointfab.is-on{background:#14100C!important;color:var(--poster-gold)!important}
+/* 首頁刊頭 */
+body.cover-mode .cover-hero h1,body.cover-mode h1{font-family:"Noto Serif TC",serif!important;letter-spacing:.06em;text-shadow:4px 4px 0 #14100C!important;color:#FFF6DE!important}
+body.light.cover-mode .cover-hero h1,body.light.cover-mode h1{color:#14100C!important;text-shadow:3px 3px 0 var(--poster-gold)!important}
+.hero{border:6px solid #14100C!important;border-radius:6px!important;box-shadow:9px 9px 0 #14100C,inset 0 0 0 3px var(--poster-gold)}
+.hero h2{font-family:"Noto Serif TC",serif;text-shadow:4px 4px 0 #14100C!important}
+.hero .match{color:var(--poster-gold)!important}
+/* 三區入口同語言：黑/紙/紅三色塊，粗黑線長影子等高 */
+.zone-entry{border:5px solid #14100C!important;border-radius:6px!important;box-shadow:8px 8px 0 #14100C!important;min-height:132px}
+.zone1{background:#14100C!important;color:#FFF6DE!important}
+.zone2{background:var(--poster-paper)!important;color:#14100C!important}
+.zone2::before,.zone2::after{content:none!important}
+.zone3{background:var(--poster-red)!important;color:#FFF6DE!important}
+.zone-entry .zone-no{border:3.5px solid #14100C!important;border-radius:50%!important;box-shadow:3px 3px 0 #14100C;font-family:"Noto Serif TC",serif}
+.zone1 .zone-no{background:var(--poster-gold)!important;color:#14100C!important}
+.zone2 .zone-no{background:var(--poster-red)!important;color:#FFF6DE!important}
+.zone3 .zone-no{background:var(--poster-cream)!important;color:#14100C!important}
+.zone-entry .zone-tx b{font-family:"Noto Serif TC",serif;letter-spacing:.04em}
+.zone1 .zone-tx b,.zone3 .zone-tx b{color:#FFF6DE!important}
+.zone2 .zone-tx b{color:#14100C!important}
+.zone1 .zone-tx small,.zone3 .zone-tx small{color:var(--poster-paper)!important}
+.zone2 .zone-tx small{color:#3A2A18!important}
+.zone-entry .zone-go{border:3px solid #14100C!important;border-radius:4px!important;font-family:"Noto Serif TC",serif;font-weight:900;padding:.35rem .8rem}
+.zone1 .zone-go{background:var(--poster-red)!important;color:#FFF6DE!important}
+.zone2 .zone-go{background:#14100C!important;color:var(--poster-gold)!important}
+.zone3 .zone-go{background:#14100C!important;color:#FFF6DE!important}
+/* 第一區/首頁卡片＝老紙海報卡 */
+body:not(.excel-mode) .card,body:not(.excel-mode) .party,body:not(.excel-mode) .country,body:not(.excel-mode) .official-link,body:not(.excel-mode) .pick{background:var(--poster-paper2)!important;color:#14100C!important;border:5px solid #14100C!important;border-radius:6px!important;box-shadow:8px 8px 0 var(--poster-red)}
+body:not(.excel-mode) .card h1,body:not(.excel-mode) .card h2,body:not(.excel-mode) .card h3,body:not(.excel-mode) .page h1{font-family:"Noto Serif TC",serif;letter-spacing:.04em}
+body:not(.excel-mode) .page h1{color:#FFF6DE;text-shadow:3px 3px 0 #14100C}
+body.light:not(.excel-mode) .page h1{color:#14100C;text-shadow:3px 3px 0 var(--poster-gold)}
+body:not(.excel-mode) .page h1.k{color:var(--poster-gold)!important}
+body.light:not(.excel-mode) .page h1.k{color:#8E1B22!important}
+body:not(.excel-mode) .lede{color:var(--poster-paper)!important}
+body.light:not(.excel-mode) .lede{color:#3A2A18!important}
+body:not(.excel-mode) .card .lede,body:not(.excel-mode) .card p,body:not(.excel-mode) .party span,body:not(.excel-mode) .country p{color:#3A2A18!important}
+body:not(.excel-mode) .party .who,body:not(.excel-mode) .pick .stage{color:#8E1B22!important;font-family:"Noto Serif TC",serif}
+body:not(.excel-mode) .party.mine{box-shadow:8px 8px 0 var(--poster-gold)}
+body:not(.excel-mode) .pick[aria-pressed="true"]{background:var(--poster-gold)!important;box-shadow:8px 8px 0 #14100C}
+body:not(.excel-mode) .summary,body:not(.excel-mode) .official-note{background:var(--poster-paper)!important;color:#14100C!important;border:5px solid #14100C!important;border-radius:6px!important;box-shadow:8px 8px 0 #14100C}
+body:not(.excel-mode) .summary b,body:not(.excel-mode) .official-note b{color:#8E1B22!important}
+body:not(.excel-mode) .empty{background:var(--poster-paper)!important;color:#3A2A18!important;border:4px dashed #14100C!important;border-radius:6px!important}
+body:not(.excel-mode) .empty b{color:#14100C!important}
+body:not(.excel-mode) .warn{background:var(--poster-gold)!important;color:#14100C!important;border:4px solid #14100C!important;border-radius:6px!important;box-shadow:6px 6px 0 var(--poster-red)}
+body:not(.excel-mode) .warn b{color:#8E1B22!important}
+/* 表格：黑底米白表頭，粗細雙線 */
+body:not(.excel-mode) th{background:#14100C!important;color:#FFF6DE!important;font-family:"Noto Serif TC",serif;letter-spacing:.04em}
+body:not(.excel-mode) td{border-bottom:2px solid var(--poster-cream)!important;color:#14100C}
+body:not(.excel-mode) .card td,body:not(.excel-mode) .summary td{color:#14100C!important}
+body:not(.excel-mode) .tag{border:2.5px solid #14100C!important;border-radius:4px!important;font-family:"Noto Serif TC",serif}
+body:not(.excel-mode) .tag.tpe{background:var(--poster-red)!important;color:#FFF6DE!important}
+body:not(.excel-mode) .tag.opp{background:#14100C!important;color:var(--poster-gold)!important}
+body:not(.excel-mode) .tag.gold{background:var(--poster-gold)!important;color:#14100C!important}
+body:not(.excel-mode) .tag.ghost{background:var(--poster-paper2)!important;color:#14100C!important}
+body:not(.excel-mode) .tag.win{background:var(--poster-gold)!important;color:#14100C!important}
+body:not(.excel-mode) .tag.lose{background:var(--poster-red)!important;color:#FFF6DE!important}
+body:not(.excel-mode) .btn{background:var(--poster-paper2)!important;color:#14100C!important;border:3.5px solid #14100C!important;border-radius:4px!important;box-shadow:5px 5px 0 var(--poster-red);font-family:"Noto Serif TC",serif;min-height:44px}
+body:not(.excel-mode) .btn.primary{background:var(--poster-red)!important;color:#FFF6DE!important;box-shadow:5px 5px 0 #14100C}
+body:not(.excel-mode) .btn.oppb{background:#14100C!important;color:var(--poster-gold)!important}
+body:not(.excel-mode) .controls input,body:not(.excel-mode) .controls select{background:#FFFDF6!important;color:#14100C!important;border:3px solid #14100C!important;border-radius:4px!important;min-height:44px;font-size:16px}
+body:not(.excel-mode) .controls label{color:var(--poster-paper)!important}
+body.light:not(.excel-mode) .controls label{color:#14100C!important}
+body:not(.excel-mode) a{color:#8E1B22}
+body:not(.excel-mode) .card a,body:not(.excel-mode) .summary a{color:#8E1B22!important;font-weight:900}
+body:not(.excel-mode) .country .links a{min-height:44px;display:inline-flex;align-items:center;background:var(--poster-paper)!important;color:#14100C!important;border:3px solid #14100C!important;border-radius:4px!important}
+body:not(.excel-mode) summary{min-height:44px}
+.hear-btn{min-width:44px!important}
+/* 速覽/摺疊去彩虹：統一紙卡黑線，編號色塊區分 */
+body:not(.excel-mode) .summary-list>li{background:var(--poster-paper2)!important;color:#14100C!important;border:4px solid #14100C!important;border-radius:6px!important;box-shadow:6px 6px 0 var(--poster-red)}
+body:not(.excel-mode) .summary-list>li::before{background:var(--poster-red)!important}
+body:not(.excel-mode) .summary-list .sum-body,body:not(.excel-mode) .summary-list .sum-point{color:#3A2A18!important}
+body:not(.excel-mode) .summary-list .sum-strong{color:#14100C!important}
+body:not(.excel-mode) .summary-list .sum-chip{background:var(--poster-paper)!important;color:#14100C!important;border:2.5px solid #14100C!important;border-radius:4px!important}
+body:not(.excel-mode) .summary-list .sum-chip i{background:var(--poster-red)!important}
+body:not(.excel-mode) .cover-fold,body:not(.excel-mode) details.cover-fold{background:var(--poster-paper)!important;color:#14100C!important;border:4px solid #14100C!important;border-radius:6px!important;box-shadow:6px 6px 0 #14100C}
+body:not(.excel-mode) .cover-fold summary{font-family:"Noto Serif TC",serif;color:#14100C!important}
+/* 四場鎖定維持灰階虛線，不因換裝變可點 */
+body:not(.excel-mode) [aria-disabled="true"]{filter:grayscale(1);opacity:.62}
+body:not(.excel-mode) .pending-pill{background:#E6D9BC!important;color:#14100C!important;border:2.5px dashed #14100C!important;border-radius:4px!important}
+/* 360表格裁切修復 */
+@media(max-width:400px){.db-table{font-size:.86rem}.db-table th,.db-table td{padding:.45rem .25rem;overflow-wrap:anywhere}.pending-pill{white-space:normal}}
+/* 第二區外框：表體不動，只壓頂欄工具列高度給表體空間 */
+@media(max-width:860px){
+body.excel-mode header.top .topin{padding:.35rem .6rem;gap:.35rem}
+body.excel-mode .versionbar{padding:.35rem .6rem}
+body.excel-mode .verbtn,body.excel-mode .langbtn{min-height:44px}
+.xl-toolbar{max-height:32dvh;overflow-y:auto}
+}
+body.excel-mode{background:#2A070B!important}
+body.light.excel-mode{background:#F7ECD2!important}
+/* 護眼：去影去傾斜實色大字 */
+body.reduced .zone-entry,body.reduced .card,body.reduced .party,body.reduced .summary,body.reduced .hero{box-shadow:none!important}
+body.reduced .page h1,body.reduced .hero h2{text-shadow:none!important}
+@media(max-width:860px){
+.zone-entry{box-shadow:5px 5px 0 #14100C!important;min-height:118px}
+body:not(.excel-mode) .card,body:not(.excel-mode) .party{box-shadow:5px 5px 0 var(--poster-red)}
+footer.nav .navin{flex-wrap:wrap}footer.nav .dot{min-width:44px!important;width:44px}
+}
+@media print{body{background:#fff!important}header.top,footer.nav,.pointfab{display:none!important}}
+
+/* 整站統一補層：儀表板/球員卡去深藍 */
+body:not(.excel-mode) .db-card,body:not(.excel-mode) .db-head,body:not(.excel-mode) .pc-card,body:not(.excel-mode) .db-a11y-panel{background:#FFF6DE!important;color:#14100C!important;border:5px solid #14100C!important;border-radius:6px!important;box-shadow:8px 8px 0 #B33A2B}
+body:not(.excel-mode) .db-card *,body:not(.excel-mode) .pc-card *{color:#14100C}
+body:not(.excel-mode) .db-pill,body:not(.excel-mode) .pc-pill{background:#F7ECD2!important;color:#14100C!important;border:3.5px solid #14100C!important;border-radius:4px!important;box-shadow:4px 4px 0 #14100C;font-family:"Noto Serif TC",serif;font-weight:900;min-height:44px}
+body:not(.excel-mode) .db-pill[aria-pressed="true"],body:not(.excel-mode) .db-pill.on,body:not(.excel-mode) .pc-pill.on{background:#B33A2B!important;color:#FFF6DE!important}
+body:not(.excel-mode) .db-kpi{background:#F7ECD2!important;border:4px solid #14100C!important;border-radius:6px!important;box-shadow:5px 5px 0 #E8B93C}
+body:not(.excel-mode) .db-opp{background:#FFF6DE!important;color:#14100C!important;border:4px solid #14100C!important;border-radius:6px!important;box-shadow:5px 5px 0 #14100C}
+body:not(.excel-mode) .db-opp.pending{filter:grayscale(1);opacity:.62}
+body:not(.excel-mode) .db-note,body:not(.excel-mode) .chart-note,body:not(.excel-mode) .pc-note{color:#3A2A18!important}
+.vercur,.vercur *{color:#14100C!important}
+.pageind{background:#14100C!important;border:3px solid #E8B93C!important;border-radius:4px!important;padding:.3rem .7rem}
+body.light .pageind{background:#FFF6DE!important;border-color:#14100C!important}
+body:not(.excel-mode) .db-brand,body:not(.excel-mode) .db-cardhead{font-family:"Noto Serif TC",serif}
+@media(max-width:860px){body:not(.excel-mode) .db-card{box-shadow:5px 5px 0 #B33A2B}}
+
+body:not(.excel-mode) section.db{background:#F7ECD2!important;color:#14100C!important;border:6px solid #14100C!important;border-radius:6px!important;box-shadow:9px 9px 0 #14100C,inset 0 0 0 3px #B33A2B}
+body:not(.excel-mode) section.db h1,body:not(.excel-mode) section.db h2{color:#14100C!important;text-shadow:3px 3px 0 #E8B93C;font-family:"Noto Serif TC",serif}
+body:not(.excel-mode) section.db .db-sub,body:not(.excel-mode) section.db p{color:#3A2A18!important}
+body:not(.excel-mode) section.db .db-top *,body:not(.excel-mode) section.db .db-source{color:#8E1B22!important}
+body:not(.excel-mode) section.db .db-top h1,body:not(.excel-mode) section.db .db-top h2{color:#14100C!important}
 </style>
+
 </head>
 <body>
 <a class="skip-link" id="skipLink" href="#stage">跳至主內容</a>
@@ -6457,14 +6609,14 @@ function officialNoteHtml(game){
 var o=OFFICIAL_NOTES[game.id];if(!o)return "";
 return '<div class="official-note" role="note"><b class="summary-title">WBSC 賽事紀錄</b>'
 +summaryListHtml(lang==="en"?o.en:o.zh)
-+'<p class="summary-link"><a href="'+o.url+'" target="_blank" rel="noopener">'+esc(o.label)+' →</a></p></div>';
++'<p class="summary-link"><a href="'+esc(o.url)+'" target="_blank" rel="noopener">'+esc(o.label)+' →</a></p></div>';
 }
 function partyBar(game){
 var o=OFFICIAL_NOTES[game.id];
 return '<div class="partybar" aria-label="賽事入口：台灣隊賽事、台灣隊紀錄表、WBSC、其他 7 國">'
 +'<div class="party mine"><span class="who">一 · 台灣隊</span><b>台灣隊賽事</b><span>五場比賽、球員卡與數據。</span></div>'
 +'<button class="party" data-coverbtn="1" aria-label="台灣隊紀錄表在第二區，回到首頁再選"><span class="who">二 · 紀錄表</span><b>台灣隊紀錄表</b><span>荷蘭場完整打席明細；其他四場資料整理中，尚未開放。回到首頁再選第二區 →</span></button>'
-+'<a class="party" href="'+(o?o.url:game.source.url)+'" target="_blank" rel="noopener"><span class="who">三 · WBSC</span><b>國際盃新聞與紀錄</b><span>點此開啟 →</span></a>'
++'<a class="party" href="'+esc(o?o.url:game.source.url)+'" target="_blank" rel="noopener"><span class="who">三 · WBSC</span><b>國際盃新聞與紀錄</b><span>點此開啟 →</span></a>'
 +'<button class="party" data-goto="7" aria-label="讀第 8 頁其他 7 國本屆紀錄"><span class="who">四 · 其他 7 國</span><b>其他 7 國本屆紀錄</b><span>義大利、英國、荷蘭、古巴、捷克本屆紀錄。第 8 頁 →</span></button>'
 +'</div>';
 }
@@ -10265,7 +10417,7 @@ closeDrawer();ver="cover";render(true);scrollTopAll();
 announce(loc("要換區，先回到首頁，再選第一區、第二區或第三區精彩時刻聊一聊。","To switch sections, go back to the cover first, then pick Section 1, Section 2 or Section 3."));
 if(voiceOn)speak();
 }
-function go(i){if(isExcel()||isCompare()){zoneBlock();return;}ver="mine";cur=Math.max(0,Math.min(8,i));closeDrawer();render(true);scrollTopAll();}
+function go(i){if(isExcel()||isCompare()){zoneBlock();return;}if(!Number.isFinite(i))return;ver="mine";cur=Math.max(0,Math.min(8,Math.round(i)));closeDrawer();render(true);scrollTopAll();}
 function goSheet(id){if(ver==="mine"||isCompare()){zoneBlock();return;}ver="excel";xlSheet=id;xlResetArm=false;closeDrawer();render(true);scrollTopAll();}
 function goCompare(){if(!isCover()&&!isCompare()){zoneBlock();return;}ver="compare";closeDrawer();render(true);scrollTopAll();}
 function setVersion(v){
