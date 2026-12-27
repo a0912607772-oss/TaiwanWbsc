@@ -1,0 +1,28 @@
+WBSC第三區「精彩時刻聊一聊」修復證據（純文字版）
+日期：2026-12-27
+新版 commit：0ca3b5293da23a1e40f24f533c736aa1ebeabbcd
+網站：https://a0912607772-oss.github.io/TaiwanWbsc/?zone=3
+短網址：https://tinyurl.com/TaiwanWbsc
+證據頁：https://a0912607772-oss.github.io/TaiwanWbsc/evidence.html
+
+改了什麼：拿掉捲動吸附，拿掉停下自動輕捲，只留下緣「下面還有」漸層提示。
+提示不擋點擊（pointer-events:none），捲到底自動消失。
+高對比淺色時標籤改深色字、漸層改淺色，不洗掉字。
+捲動完全由使用者控制，停下不會自己漂移（實測停下1.2秒，位置差0）。
+
+沒改的：數據荷蘭安打6/4、台灣失誤1/3、Dirk 3/2；第二區紀錄表；其他四場尚未開放；前台用語。
+
+實測（390px寬）：
+- 捲動中：提示顯示，scroll-snap-type:none，pointer-events:none
+- 捲到底：提示消失（opacity 0）
+- 高對比淺色捲到一半：提示深色字顯示
+
+逐張截圖（直接圖片連結）：
+1. 一開始 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/01-top.svg
+2. 捲到約四分之一 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/02-scroll-25.svg
+3. 捲到一半 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/03-scroll-50.svg
+4. 捲到約四分之三 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/04-scroll-75.svg
+5. 捲到底提示消失 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/05-bottom.svg
+6. 高對比淺色 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/06-light-mid.svg
+
+錄影在證據頁裡面播放：https://a0912607772-oss.github.io/TaiwanWbsc/evidence.html
