@@ -80,3 +80,88 @@ WBSC第三區「精彩時刻聊一聊」修復證據（純文字量測版）
 【截圖與錄影（看得到圖的人可開，純文字審查不需開）】
 - 證據圖資料夾：https://github.com/a0912607772-oss/TaiwanWbsc/tree/main/evidence-img
 - 捲動錄影：https://a0912607772-oss.github.io/TaiwanWbsc/evidence-video.mp4
+
+【補測 2026-12-27：360／430／矮高度、回歸、鍵盤／放大字體模擬】
+方法：Chromium 無頭瀏覽器開本機同步檔 index.html（與上方 commit 同版），座標單位 CSS px。390x844 已由柒柒老師座位完整通過，本節補其他尺寸。
+
+--- 360x740 ---
+捲動區 top=0 bottom=679.4；底部列 top=679.4 bottom=740 高=60.6；兩者重疊=0px。漸層提示 top=639.4 bottom=679.4，pointer-events=none，與底部列重疊=0px。scroll-snap=none。水平溢出=0px。
+捲動 0% scrollTop=0：漸層 opacity=1 visibility=visible；畫面標題 「第三區 · 精彩時刻聊一聊 荷蘭這一場，兩份紀錄，慢慢聊」top=391.2 bottom=724.6。
+捲動 25% scrollTop=2271：漸層 opacity=1 visibility=visible；畫面標題 「不一樣的地方」top=47.4 bottom=127.4。
+捲動 50% scrollTop=4542：漸層 opacity=1 visibility=visible；畫面標題 「再換一種圖看」top=481.6 bottom=561.7。
+捲動 75% scrollTop=6813：漸層 opacity=1 visibility=visible；畫面標題 「換你說」top=68.4 bottom=148.4；「聊完，你的感覺是？」top=209 bottom=318.2。
+捲動 100% scrollTop=9084：漸層 opacity=0 visibility=hidden；畫面標題 無標題（頁尾）。
+註：初始主標題 bottom=724.6 超出捲動區下緣 45.2px，是在捲動區下方（被捲動區裁切、底部列不疊在上面），往下捲即完整露出；逐標題捲到上方量測見下，全部重疊 0。
+逐標題捲到畫面上方（top≈100）：
+- 「第三區 · 精彩時刻聊一聊 荷蘭這一場，兩份紀錄，慢慢聊」scrollTop=291 top=100.2 bottom=433.6；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「一樣的地方」scrollTop=1497 top=100 bottom=180；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「不一樣的地方」scrollTop=2218 top=100.4 bottom=180.4；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「換一種圖看」scrollTop=3703 top=99.5 bottom=179.6；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「再換一種圖看」scrollTop=4924 top=99.6 bottom=179.7；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「那 2 球」scrollTop=6157 top=100.4 bottom=180.5；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「換你說」scrollTop=6781 top=100.4 bottom=180.4；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「聊完，你的感覺是？」scrollTop=6922 top=100 bottom=209.2；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「留一句話」scrollTop=8353 top=99.5 bottom=154.1；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+鍵盤模擬（視窗高縮 300px 模擬鍵盤佔下半，vh=440）：留言輸入框 top=104 bottom=250.9，底部列 top=379.4，輸入框在底部列上方=True，焦點在輸入框=True。留言表單（含「貼上留言」按鈕）捲到最下 bottom=655.5，底部列 top=679.4，表單在底部列上方=True。
+放大字體模擬（html 字體 16→32px，200%）捲動 0%：捲動區與底部列重疊=0px，水平溢出=0px，漸層 opacity=1；「第三區 · 精彩時刻聊一聊 荷蘭這一場，兩份紀錄，慢慢聊」與漸層重疊=40px 被下緣切=589.2px。
+放大字體模擬（html 字體 16→32px，200%）捲動 50%：捲動區與底部列重疊=0px，水平溢出=0px，漸層 opacity=1；「再換一種圖看」與漸層重疊=0px 被下緣切=0px。
+放大字體模擬（html 字體 16→32px，200%）捲動 100%：捲動區與底部列重疊=0px，水平溢出=0px，漸層 opacity=0；無標題。
+註：200% 字體下內容變長，初始主標題下半在捲動區下方、往下捲露出；捲動中標題經過下緣漸層帶時會短暫在漸層下（pointer-events=none、不擋點擊），捲過即完整。
+
+--- 430x932 ---
+捲動區 top=0 bottom=871.4；底部列 top=871.4 bottom=932 高=60.6；兩者重疊=0px。漸層提示 top=831.4 bottom=871.4，pointer-events=none，與底部列重疊=0px。scroll-snap=none。水平溢出=0px。
+捲動 0% scrollTop=0：漸層 opacity=1 visibility=visible；畫面標題 「第三區 · 精彩時刻聊一聊 荷蘭這一場，兩份紀錄，慢慢聊」top=391.2 bottom=724.6。
+捲動 25% scrollTop=2027：漸層 opacity=1 visibility=visible；畫面標題 「不一樣的地方」top=120.6 bottom=200.6。
+捲動 50% scrollTop=4054：漸層 opacity=1 visibility=visible；畫面標題 「再換一種圖看」top=623.7 bottom=703.7。
+捲動 75% scrollTop=6080：漸層 opacity=1 visibility=visible；畫面標題 「換你說」top=270.7 bottom=350.7；「聊完，你的感覺是？」top=411.3 bottom=520.4。
+捲動 100% scrollTop=8107：漸層 opacity=0 visibility=hidden；畫面標題 無標題（頁尾）。
+逐標題捲到畫面上方（top≈100）：
+- 「第三區 · 精彩時刻聊一聊 荷蘭這一場，兩份紀錄，慢慢聊」scrollTop=291 top=100.2 bottom=433.6；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「一樣的地方」scrollTop=1379 top=100.4 bottom=180.5；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「不一樣的地方」scrollTop=2048 top=99.6 bottom=179.6；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「換一種圖看」scrollTop=3418 top=100 bottom=180；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「再換一種圖看」scrollTop=4578 top=99.7 bottom=179.7；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「那 2 球」scrollTop=5742 top=99.5 bottom=179.6；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「換你說」scrollTop=6251 top=99.7 bottom=179.7；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「聊完，你的感覺是？」scrollTop=6391 top=100.3 bottom=209.4；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「留一句話」scrollTop=7672 top=100.5 bottom=155.1；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+鍵盤模擬（視窗高縮 300px 模擬鍵盤佔下半，vh=632）：留言輸入框 top=200 bottom=346.9，底部列 top=571.4，輸入框在底部列上方=True，焦點在輸入框=True。留言表單（含「貼上留言」按鈕）捲到最下 bottom=847.6，底部列 top=871.4，表單在底部列上方=True。
+放大字體模擬（html 字體 16→32px，200%）捲動 0%：捲動區與底部列重疊=0px，水平溢出=0px，漸層 opacity=1；「第三區 · 精彩時刻聊一聊 荷蘭這一場，兩份紀錄，慢慢聊」與漸層重疊=40px 被下緣切=283.9px。
+放大字體模擬（html 字體 16→32px，200%）捲動 50%：捲動區與底部列重疊=0px，水平溢出=0px，漸層 opacity=1；「再換一種圖看」與漸層重疊=40px 被下緣切=31.8px。
+放大字體模擬（html 字體 16→32px，200%）捲動 100%：捲動區與底部列重疊=0px，水平溢出=0px，漸層 opacity=0；無標題。
+註：200% 字體下內容變長，初始主標題下半在捲動區下方、往下捲露出；捲動中標題經過下緣漸層帶時會短暫在漸層下（pointer-events=none、不擋點擊），捲過即完整。
+
+--- 390x667 ---
+捲動區 top=0 bottom=606.4；底部列 top=606.4 bottom=667 高=60.6；兩者重疊=0px。漸層提示 top=566.4 bottom=606.4，pointer-events=none，與底部列重疊=0px。scroll-snap=none。水平溢出=0px。
+捲動 0% scrollTop=0：漸層 opacity=1 visibility=visible；畫面標題 「第三區 · 精彩時刻聊一聊 荷蘭這一場，兩份紀錄，慢慢聊」top=391.2 bottom=724.6。
+捲動 25% scrollTop=2225：漸層 opacity=1 visibility=visible；畫面標題 「不一樣的地方」top=-24.2 bottom=55.8。
+捲動 50% scrollTop=4449：漸層 opacity=1 visibility=visible；畫面標題 「再換一種圖看」top=457 bottom=537.1。
+捲動 75% scrollTop=6674：漸層 opacity=1 visibility=visible；畫面標題 「換你說」top=47.1 bottom=127.2；「聊完，你的感覺是？」top=187.7 bottom=296.9。
+捲動 100% scrollTop=8898：漸層 opacity=0 visibility=hidden；畫面標題 無標題（頁尾）。
+註：初始主標題 bottom=724.6 超出捲動區下緣 118.2px，是在捲動區下方（被捲動區裁切、底部列不疊在上面），往下捲即完整露出；逐標題捲到上方量測見下，全部重疊 0。
+逐標題捲到畫面上方（top≈100）：
+- 「第三區 · 精彩時刻聊一聊 荷蘭這一場，兩份紀錄，慢慢聊」scrollTop=291 top=100.2 bottom=433.6；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「一樣的地方」scrollTop=1379 top=100.4 bottom=180.5；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「不一樣的地方」scrollTop=2101 top=99.8 bottom=179.8；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「換一種圖看」scrollTop=3585 top=100 bottom=180；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「再換一種圖看」scrollTop=4806 top=100 bottom=180.1；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「那 2 球」scrollTop=6059 top=99.6 bottom=179.6；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「換你說」scrollTop=6683 top=99.5 bottom=179.6；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「聊完，你的感覺是？」scrollTop=6823 top=100.1 bottom=209.3；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+- 「留一句話」scrollTop=8206 top=99.5 bottom=154.1；與底部列重疊=0px；與漸層重疊=0px；被下緣切掉=0px。
+鍵盤模擬（視窗高縮 300px 模擬鍵盤佔下半，vh=367）：留言輸入框 top=67.7 bottom=214.6，底部列 top=306.4，輸入框在底部列上方=True，焦點在輸入框=True。留言表單（含「貼上留言」按鈕）捲到最下 bottom=582.7，底部列 top=606.4，表單在底部列上方=True。
+放大字體模擬（html 字體 16→32px，200%）捲動 0%：捲動區與底部列重疊=0px，水平溢出=0px，漸層 opacity=1；「第三區 · 精彩時刻聊一聊 荷蘭這一場，兩份紀錄，慢慢聊」與漸層重疊=34.3px 被下緣切=605.7px。
+放大字體模擬（html 字體 16→32px，200%）捲動 50%：捲動區與底部列重疊=0px，水平溢出=0px，漸層 opacity=1；「再換一種圖看」與漸層重疊=0px 被下緣切=0px。
+放大字體模擬（html 字體 16→32px，200%）捲動 100%：捲動區與底部列重疊=0px，水平溢出=0px，漸層 opacity=0；無標題。
+註：200% 字體下內容變長，初始主標題下半在捲動區下方、往下捲露出；捲動中標題經過下緣漸層帶時會短暫在漸層下（pointer-events=none、不擋點擊），捲過即完整。
+
+【回歸：第二區 Excel 與四場鎖定】
+第二區 ?zone=2：body class=excel-mode，表格 1 張、211 列，紀錄表文字在：True。開頭文字：跳至主內容 台灣盲棒 台灣隊紀錄表 · 紀錄 大字 語音播報 點讀：點哪唸哪 ENEnglish 現在在第二區 台灣隊紀錄表 回到首頁 要去第一區或第三區，先回首頁再選 出處：紀錄整理：賴佳欣、郭亦倫 高對比閱讀版：黑底白字大字 顯示空白格…
+首頁四場：aria-disabled 項目 8 個，前四個為 巴基斯坦 8:3 小組賽 · 9/30 · 資料整理中；義大利 0:8 小組賽 · 10/1 · 資料整理中；古巴 0:8 準決賽 · 10/3 · 資料整理中；英國 2:9 銅牌戰 · 10/3 · 資料整理中。可點的場次按鈕只有：02 第二區 台灣隊紀錄表 荷蘭場完整打席明細 · 說明／比賽資訊／紀錄／個人成績；其他四場資料整理中 打開紀錄表 →；03 第三區 · 精彩時刻聊一聊 荷蘭這一場，兩份紀錄，慢慢聊；還可以分享你的感受 一起聊 →；荷蘭 5:0 小組賽 · 10/2。巴基斯坦／義大利／古巴／英國不可點、只有荷蘭可點，未解鎖。
+
+【補測結論】
+- 360x740、430x932、390x667（矮高度）：捲動區與底部列重疊皆 0px，漸層與底部列重疊 0px，無水平溢出，捲到底漸層消失（opacity 0、visibility hidden）。
+- 每個標題逐一捲到上方：與底部列、漸層重疊皆 0px，未被下緣切。
+- 鍵盤模擬：輸入框與留言表單都在底部列上方，焦點正常。放大字體 200% 模擬：無水平溢出、底部列不疊內容，長內容靠捲動讀完。
+- 回歸：第二區 Excel 表格在（211 列），四場維持不可點、只有荷蘭可點，數據 6/4、1/3、3/2 未改。
+- 仍未測（分開標）：真人 iPhone 語音（點讀出聲、字幕同步、關閉）需宋晴天實測；真人鍵盤與放大字體實機、全座再確認亦未測。以上為模擬量測，不代替真人實測。
