@@ -5834,19 +5834,22 @@ footer.nav .dot{width:34px;height:34px;min-height:34px;font-size:14px}
 footer.nav .navbtn{min-height:44px;padding:.3rem .8rem;font-size:15px}
 }
 
-/* 第三區捲動中標題不半切（2026-12-27 發包修復）：
-   底部列在捲動區外、幾何重疊 0；標題半切是停在捲動區下緣。
-   吸附讓停下時區塊頂對齊，標題整行出現；下緣漸層提示下面還有。 */
-body.compare-mode .scroller{scroll-snap-type:y proximity}
-body.compare-mode .cmp3 :is(.cmp-sec,.cmp-figwrap,details,.cmp-step){
-scroll-snap-align:start;scroll-margin-top:12px}
-body.compare-mode .scroller::after{content:"";position:sticky;bottom:0;
-display:block;height:28px;margin-top:-28px;pointer-events:none;z-index:5;
-background:linear-gradient(to bottom,transparent,rgba(13,12,10,.55))}
-body.light.compare-mode .scroller::after{
-background:linear-gradient(to bottom,transparent,rgba(242,234,216,.75))}
+/* 第三區下緣提示（2026-12-27 Gemini審查必改）：
+   只留「下面還有」下緣漸層提示；不吸附、不自動捲，捲動完全由使用者控制。
+   漸層不擋點擊，捲到底消失；標籤實色高對比，漸層短且淡不洗字。 */
+body.compare-mode .scroller::after{content:"下面還有 ↓";position:sticky;bottom:0;
+display:flex;align-items:flex-end;justify-content:center;height:40px;margin-top:-40px;
+padding-bottom:6px;pointer-events:none;z-index:5;opacity:1;transition:opacity .25s ease;
+font-size:14px;font-weight:900;letter-spacing:.08em;color:#F2EAD8;
+text-shadow:0 1px 3px #0D0C0A,0 0 8px #0D0C0A;
+background:linear-gradient(to bottom,transparent 0%,rgba(13,12,10,.28) 55%,rgba(13,12,10,.72) 100%)}
+html[lang="en"] body.compare-mode .scroller::after{content:"More below ↓"}
+body.light.compare-mode .scroller::after{color:#0D0C0A;
+text-shadow:0 1px 3px #F2EAD8,0 0 8px #F2EAD8;
+background:linear-gradient(to bottom,transparent 0%,rgba(242,234,216,.32) 55%,rgba(242,234,216,.82) 100%)}
+body.compare-mode .scroller.at-bottom::after{opacity:0}
 @media (prefers-reduced-motion:reduce){
-body.compare-mode .scroller{scroll-snap-type:none}}
+body.compare-mode .scroller::after{transition:none}}
 @media print{
 body{height:auto;overflow:visible}
 .scroller{overflow:visible}
@@ -10551,29 +10554,20 @@ else go(0);
 });
 render(false);syncToggles();
 
-/* 第三區標題半切自動帶入（2026-12-27 發包修復）：
-   捲動停下時若標題正好被捲動區下緣切一半，輕輕捲到整行露出；
-   不改數據、不動其他區。使用者繼續滑就取消。 */
+/* 第三區「下面還有」提示：捲到底就消失（2026-12-27 Gemini審查必改）。
+   只切換提示顯示，不吸附、不自動捲動，捲動完全由使用者控制。 */
 (function(){
 var sc=document.getElementById("scroller");if(!sc)return;
-var timer=null,adjusting=false;
-sc.addEventListener("scroll",function(){
-if(adjusting)return;
-clearTimeout(timer);
-timer=setTimeout(function(){
-if(!document.body.classList.contains("compare-mode"))return;
-var sb=sc.getBoundingClientRect().bottom;
-var hs=sc.querySelectorAll(".cmp3 h2,.cmp3 h3");
-for(var i=0;i<hs.length;i++){
-var r=hs[i].getBoundingClientRect();
-if(r.top<sb-2&&r.bottom>sb+2){
-adjusting=true;
-sc.scrollBy({top:(r.bottom-sb)+16,behavior:document.body.classList.contains("reduced")?"auto":"smooth"});
-setTimeout(function(){adjusting=false;},450);
-break;
-}}
-},220);
-},{passive:true});
+function check(){
+var atBottom=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4;
+sc.classList.toggle("at-bottom",atBottom);
+}
+sc.addEventListener("scroll",check,{passive:true});
+window.addEventListener("resize",check);
+if(window.MutationObserver){
+new MutationObserver(check).observe(document.getElementById("stage"),{childList:true});
+}
+check();
 })();
 </script>
 </body>
