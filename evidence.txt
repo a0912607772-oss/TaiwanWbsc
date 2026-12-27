@@ -18,12 +18,14 @@ Gemini有條件通過必改3項已修：#stage空值防呆（stage不存在不�
 - 捲到底：提示消失（opacity 0、visibility hidden）；捲回頂部提示恢復顯示
 - 高對比淺色捲到一半：提示深色字顯示
 
-逐張截圖（直接圖片連結）：
-1. 一開始 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/01-top.svg
-2. 捲到約四分之一 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/02-scroll-25.svg
-3. 捲到一半 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/03-scroll-50.svg
-4. 捲到約四分之三 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/04-scroll-75.svg
-5. 捲到底提示消失 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/05-bottom.svg
-6. 高對比淺色 https://a0912607772-oss.github.io/TaiwanWbsc/evidence-img/06-light-mid.svg
+逐張截圖 PNG 公開直連（點開直接看圖，連結至2026-12-29 13:25台北時間）：
+一開始（最上面） https://muse.ai/files/1255138154340445/1669208360805325/k6og69l1mbib3n6758hjd3uw/01-top.png
+捲到約四分之一 https://muse.ai/files/1255138154340445/29692780607030919/b0xbynkl2h49iky7h8m5w913/02-scroll-25.png
+捲到一半 https://muse.ai/files/1255138154340445/1819333529157946/uw7rq7c23ofp1m6kdnpqtwz6/03-scroll-50.png
+捲到約四分之三 https://muse.ai/files/1255138154340445/1224257486847809/1ng4ivohppp73f563nt7du86/04-scroll-75.png
+捲到底提示消失 https://muse.ai/files/1255138154340445/29957638543871639/9ddzmkpttxrz7d629j9r5fqy/05-bottom.png
+高對比淺色 https://muse.ai/files/1255138154340445/1734945494910321/b6gupe2r7zkrkveojrysgpgm/06-light-mid.png
 
-錄影在證據頁裡面播放：https://a0912607772-oss.github.io/TaiwanWbsc/evidence.html
+捲動錄影 MP4 公開直連（點開直接播放）：https://muse.ai/files/1255138154340445/2013653522937389/b6cttwkuzqb01clkidrvjkrg/evidence-video.mp4
+
+證據頁：https://a0912607772-oss.github.io/TaiwanWbsc/evidence.html
