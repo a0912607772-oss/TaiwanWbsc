@@ -5200,6 +5200,83 @@ body.reduced header.top .tgl[aria-pressed="true"]{background:#FFD98A;color:#1410
 .cmp-scope-front{background:#14100C;color:#FFF9EA;border:4px solid #14100C;border-radius:12px;padding:.8rem 1rem;font-size:1.2rem;font-weight:900;line-height:1.75;margin:0 0 1rem}
 .static-zone3{max-width:920px;margin:1rem auto;padding:1.2rem;background:#14100C;color:#FFF9EA;border:4px solid #D9A441;border-radius:12px;font-size:1.25rem;line-height:1.9}
 @media(max-width:860px){.db-axis{margin:.25rem 26px 0}header.top .tgl{font-size:14px;padding:.25rem .55rem}}
+
+/* ============================================================
+   Gemini 檢查修復（2026-12-27）：遮擋與對比，數據與文案不動
+   1 點讀浮鈕縮小停靠、底部列實底、內容底部安全距，捲動不壓字
+   2 手機膠卷齒孔邊框縮至 10px，內容變寬
+   3 米白底黃字改深棕金、黑底灰藍字提亮，對比達 WCAG AA 4.5:1
+   4 照片加半透明漸層遮罩，膠卷顆粒覆蓋減淡不壓圖表字
+   ============================================================ */
+html{scroll-padding-bottom:calc(var(--pad-bottom,0px) + 140px)}
+/* 1 浮鈕：52px 小圓、更透明，停靠右下不擋結論字尾 */
+.pointfab{width:52px;height:52px;min-height:52px;
+background:rgba(11,42,91,.30);border-color:rgba(255,217,138,.75)}
+.pointfab.is-on{background:rgba(190,30,20,.38)}
+.pointfab:hover,.pointfab:active,.pointfab:focus-visible{background:rgba(11,42,91,.92)}
+.pointfab.is-on:hover,.pointfab.is-on:active,.pointfab.is-on:focus-visible{background:rgba(190,30,20,.92)}
+/* 底部列實底：捲動時正文不再從半透明列後透出來；內容底部留足安全距，
+   最後一段捲得過浮鈕與底部列，不被壓住 */
+body.compare-mode footer.nav{background:#0B0906;backdrop-filter:none;
+border-top:2px solid rgba(217,164,65,.65)}
+body.light.compare-mode footer.nav{background:#FFFFFF;border-top-color:#7A4A00}
+body.compare-mode main{padding-bottom:calc(150px + var(--pad-bottom,0px))!important}
+.cmp-caption{max-width:min(84vw,680px)}
+/* 膠卷顆粒／暗角減淡：只留氣氛，不再壓暗圖表與文字邊緣 */
+.film-grain{opacity:.3}
+/* 3 對比：米白底上的金黃小標改深棕金
+   #6B3F00 在米白 #F7ECD2 上 7.7:1、米白字在其上 8.6:1 */
+.fig-legend .lg-i3{background:#6B3F00;color:#FFF9EA}
+.cmp-src-card.off b{color:#6B3F00}
+/* 第三區刊頭副標：不被儀表板通用藍字蓋過，黑底金字 14:1 */
+body:not(.excel-mode):not([data-theme="p6"]) .cmp3 h1 .k{color:#FFD98A}
+/* 第三區入口「一起聊」金字原在紅底只有 4.4:1，改黑底金字藥丸 */
+.zone3 .zone-go{background:#14100C;color:#FFD98A;border:2px solid #14100C;
+border-radius:999px;padding:.28rem .7rem}
+/* 黑底灰藍副標提亮：#C9D8F2 在深底 #070B14 上 13.7:1、卡片 #162033 上 11.3:1 */
+body:not(.excel-mode):not([data-theme="p6"]):not(.light) .brand small,
+body:not(.excel-mode):not([data-theme="p6"]):not(.light) .pageind,
+body:not(.excel-mode):not([data-theme="p6"]):not(.light) .vercur small,
+body:not(.excel-mode):not([data-theme="p6"]):not(.light) .verbtn small,
+body:not(.excel-mode):not([data-theme="p6"]):not(.light) .cover-hero .sub,
+body:not(.excel-mode):not([data-theme="p6"]):not(.light) .cover .lead,
+body:not(.excel-mode):not([data-theme="p6"]):not(.light) .cover-row span.d,
+body:not(.excel-mode):not([data-theme="p6"]):not(.light) .cover-feat span,
+body:not(.excel-mode):not([data-theme="p6"]):not(.light) .pending-games .pending-hint{color:#C9D8F2}
+/* 淺色模式金黃字改深琥珀：#7A4A00 在淺底 #F5F7FC 上 7.0:1 */
+body.light a,body.light .official-link .go,body.light .party .who,
+body.light .official-note b,body.light .summary b,body.light .pick .cur,
+body.light .play .inn,body.light .chip b,body.light .tocbtn .n,
+body.light .cover-row .arr,body.light .cover-feat b,
+body.light .page h1.k{color:#7A4A00}
+body.light.cover-mode:not(.excel-mode) .cover-hero .record{color:#7A4A00;background:none}
+/* 4 照片遮罩：首頁合照提亮一點＋底部半透明漸層，球員照同理；
+   護眼模式全關，回到原圖實色 */
+body.cover-mode:not(.excel-mode) .cover-hero figure{position:relative;overflow:hidden;border-radius:18px}
+body.cover-mode:not(.excel-mode) .cover-hero figure::after{content:"";display:block;
+position:absolute;left:0;right:0;bottom:0;top:auto;width:auto;height:30%;
+border:0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.48));pointer-events:none}
+body.cover-mode:not(.excel-mode) .cover-hero img.cover-team{filter:brightness(1.05)}
+.pc-avatar{position:relative}
+.pc-avatar:has(img)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;
+background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.34));pointer-events:none}
+body.reduced.cover-mode:not(.excel-mode) .cover-hero figure::after{display:none}
+body.reduced.cover-mode:not(.excel-mode) .cover-hero img.cover-team{filter:none}
+body.reduced .pc-avatar:has(img)::after{display:none}
+@media (max-width:860px){
+/* 2 手機膠卷邊框：齒孔各縮至 10px（原 17px），內距 27px→16px，內容變寬 */
+.cmp3{padding-left:16px;padding-right:16px}
+.cmp3::before,.cmp3::after{width:10px;background-size:60% 36px,78% 36px}
+body.cover-mode .zone-entry.zone3{padding-left:18px;padding-right:18px}
+.zone3::before,.zone3::after{width:10px}
+.cmp3 .cmp-fig{padding-left:.7rem;padding-right:.7rem}
+/* 浮鈕手機 48px 貼右緣；圖下結論句右側留安全距，字尾不進浮鈕欄 */
+.pointfab{width:48px;height:48px;min-height:48px;
+right:max(6px,env(safe-area-inset-right,0px))}
+.pointfab .pf-main{font-size:14px}
+.cmp3 .fig-one{padding-right:50px}
+body.compare-mode main{padding-left:.25rem;padding-right:.25rem}
+}
 </style>
 </head>
 <body>
@@ -6669,7 +6746,7 @@ return '<span class="bk-row">'
 }
 /* 圖3 坡度圖：左大會公布、右台灣隊紀錄，三條線看升降 */
 function cmpSlopeSvg(rows){
-var cols=["#C1271B","#14100C","#8A5A00"],x1=285,x2=465;
+var cols=["#C1271B","#14100C","#6B3F00"] /* Dirk 深棕金：米白底標籤 7.7:1，達 AA */,x1=285,x2=465;
 function Y(v){return 350-v*44;}
 var out='<svg class="slope-svg" viewBox="0 0 640 400" aria-hidden="true">';
 /* 縱軸刻度 0–6：每 1 格細格線、每 2 格粗格線＋刻度數字，比例正確 */
