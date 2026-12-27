@@ -5838,8 +5838,9 @@ footer.nav .navbtn{min-height:44px;padding:.3rem .8rem;font-size:15px}
    只留「下面還有」下緣漸層提示；不吸附、不自動捲，捲動完全由使用者控制。
    漸層不擋點擊，捲到底消失；標籤實色高對比，漸層短且淡不洗字。 */
 body.compare-mode .scroller::after{content:"下面還有 ↓";position:sticky;bottom:0;
+box-sizing:border-box;flex-shrink:0;
 display:flex;align-items:flex-end;justify-content:center;height:40px;margin-top:-40px;
-padding-bottom:6px;pointer-events:none;z-index:5;opacity:1;transition:opacity .25s ease;
+padding-bottom:6px;pointer-events:none;z-index:5;opacity:1;visibility:visible;transition:opacity .25s ease,visibility .25s ease;
 font-size:14px;font-weight:900;letter-spacing:.08em;color:#F2EAD8;
 text-shadow:0 1px 3px #0D0C0A,0 0 8px #0D0C0A;
 background:linear-gradient(to bottom,transparent 0%,rgba(13,12,10,.28) 55%,rgba(13,12,10,.72) 100%)}
@@ -5847,7 +5848,7 @@ html[lang="en"] body.compare-mode .scroller::after{content:"More below ↓"}
 body.light.compare-mode .scroller::after{color:#0D0C0A;
 text-shadow:0 1px 3px #F2EAD8,0 0 8px #F2EAD8;
 background:linear-gradient(to bottom,transparent 0%,rgba(242,234,216,.32) 55%,rgba(242,234,216,.82) 100%)}
-body.compare-mode .scroller.at-bottom::after{opacity:0}
+body.compare-mode .scroller.at-bottom::after{opacity:0;visibility:hidden}
 @media (prefers-reduced-motion:reduce){
 body.compare-mode .scroller::after{transition:none}}
 @media print{
@@ -10564,8 +10565,9 @@ sc.classList.toggle("at-bottom",atBottom);
 }
 sc.addEventListener("scroll",check,{passive:true});
 window.addEventListener("resize",check);
-if(window.MutationObserver){
-new MutationObserver(check).observe(document.getElementById("stage"),{childList:true});
+var stageEl=document.getElementById("stage");
+if(window.MutationObserver&&stageEl){
+new MutationObserver(check).observe(stageEl,{childList:true,subtree:true});
 }
 check();
 })();
