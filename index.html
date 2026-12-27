@@ -5679,6 +5679,81 @@ body.light.reduced .zone3{background:#F2EAD8!important}
 body.light.compare-mode .cmp3{box-shadow:inset 0 0 0 3px #0D0C0A,4px 4px 0 #B33A2B}
 }
 @media print{.cmp3>.film-grain{display:none!important}.pointfab,footer.nav{display:none!important}}
+
+/* ============================================================
+   殘項再修（2026-12-27 全座再確認後）
+   1 底部列／浮鈕捲動中壓字：第三區內容底部留 176px，捲到底
+     最後一段完整露出在浮鈕（底 84＋高 48）與底部列之上；
+     錨點與焦點捲動同步預留。浮鈕改更透明小圓，右緣文字透得出來，
+     懸停／聚焦／開啟時才實色。
+   2 膠卷邊吃寬：桌機齒孔 18→14px、內距 30→24px；
+     手機維持無齒孔，內距 14→10px，圖卡內距再收。
+   3 高對比淺色補齊第三區剩餘元件：圖號、坡度圖標題、圖例、
+     啞鈴軸字、投票／心情／留言卡、連結鈕全白底黑字，
+     數據條點線顏色不動。
+   ============================================================ */
+body.compare-mode:not(.excel-mode) main{
+padding-bottom:calc(176px + var(--pad-bottom,0px))!important}
+html{scroll-padding-bottom:calc(176px + var(--pad-bottom,0px))}
+.cmp3 :is(section,details,.cmp-figwrap,.cmp-step,.cmp-fig){
+scroll-margin-bottom:calc(176px + var(--pad-bottom,0px))}
+.pointfab{width:46px;height:46px;min-height:46px;
+right:calc(8px + env(safe-area-inset-right,0px));
+background:rgba(11,42,91,.34);border-color:rgba(255,217,138,.8)}
+.pointfab.is-on{background:rgba(190,30,20,.42)}
+.pointfab:hover,.pointfab:active,.pointfab:focus-visible{background:rgba(11,42,91,.94)}
+.pointfab.is-on:hover,.pointfab.is-on:active,.pointfab.is-on:focus-visible{background:rgba(190,30,20,.94)}
+body.light .pointfab{background:rgba(13,12,10,.55)}
+body.light .pointfab:hover,body.light .pointfab:active,body.light .pointfab:focus-visible{background:rgba(13,12,10,.94)}
+body.light .pointfab.is-on{background:rgba(179,58,43,.6)}
+body.light .pointfab.is-on:hover,body.light .pointfab.is-on:active,body.light .pointfab.is-on:focus-visible{background:rgba(179,58,43,.96)}
+.cmp3{padding-left:24px;padding-right:24px}
+.cmp3::before,.cmp3::after{width:14px}
+.cmp3>.film-grain{left:14px;right:14px}
+@media (max-width:860px){
+.cmp3{padding-left:10px;padding-right:10px}
+.cmp3>.film-grain{left:0;right:0}
+.cmp3 .cmp-fig{padding-left:.45rem;padding-right:.45rem}
+.cmp3 .fig-one{padding-right:52px}
+}
+body.light.compare-mode .cmp3 .fig-no,
+body.light.compare-mode .cmp3 .fig-back .fig-no{
+background:#0D0C0A;color:#F2EAD8;border-color:#0D0C0A;box-shadow:none}
+body.light.compare-mode .fig-slope .fig-title{color:#0D0C0A}
+body.light.compare-mode .fig-legend .lg-off,
+body.light.compare-mode .fig-legend .lg-i1{background:#B33A2B;color:#F2EAD8;border-color:#0D0C0A}
+body.light.compare-mode .fig-legend .lg-team{background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A}
+body.light.compare-mode .fig-legend .lg-i2{background:#0D0C0A;color:#F2EAD8;border-color:#0D0C0A}
+body.light.compare-mode .fig-legend .lg-i3{background:#FFFFFF;color:#9C2B1E;border-color:#0D0C0A}
+body.light.compare-mode .db-name,body.light.compare-mode .db-axis{color:#0D0C0A}
+body.light.compare-mode .db-diff{background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A}
+body.light.compare-mode .bk-bar.off{border:2px solid #0D0C0A}
+body.light.compare-mode .cmp3 .cmp-vote-btn,
+body.light.compare-mode .cmp3 .cmp-vote-btn[data-vote]{
+background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A;box-shadow:6px 6px 0 #B33A2B}
+body.light.compare-mode .cmp3 .cmp-vote-btn small{color:#1F1A14}
+body.light.compare-mode .cmp3 .cmp-vote-btn[aria-pressed="true"]{
+background:#0D0C0A;color:#F2EAD8;box-shadow:6px 6px 0 #B33A2B}
+body.light.compare-mode .cmp3 .cmp-vote-btn[aria-pressed="true"] small{color:#F2EAD8}
+body.light.compare-mode .cmp3 .cmp-mood,
+body.light.compare-mode .cmp3 .cmp-mood:nth-child(n){
+background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A}
+body.light.compare-mode .cmp3 .cmp-mood[aria-pressed="true"]{
+background:#0D0C0A;color:#F2EAD8}
+body.light.compare-mode .cmp3 .cmp-post,
+body.light.compare-mode .cmp3 .cmp-post:nth-child(n){
+background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A;box-shadow:6px 6px 0 #B33A2B}
+body.light.compare-mode .cmp3 .cmp-like{
+background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A}
+body.light.compare-mode .cmp3 .cmp-like[aria-pressed="true"]{
+background:#B33A2B;color:#F2EAD8}
+body.light.compare-mode .cmp-more .cmp-links a,
+body.light.compare-mode .cmp-more .cmp-links a:nth-child(n){
+background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A;box-shadow:6px 6px 0 #B33A2B}
+body.light.compare-mode .cmp3 .cmp-sec>h2,
+body.light.compare-mode .cmp3 .cmp-sec p{color:#0D0C0A}
+body.light.compare-mode .cmp3 .cmp-sec.cmp-after-vote>h2{color:#0D0C0A}
+@media print{.pointfab,footer.nav{display:none!important}}
 </style>
 </head>
 <body>
@@ -7070,8 +7145,8 @@ announce(post.liked?loc("已幫這句留言加油。","Cheered for that message.
 var CMP_FIG_SPEECH={
 dumbbell:{zh:"圖一，啞鈴圖。紅球是大會公布，老紙色球是台灣隊紀錄。荷蘭安打，六對四，差二。台灣失誤，一對三，差二。Dirk安打，三對二，差一。Dirk 的三支，就在荷蘭六支裡面，不是另外再加三支。兩顆球離得越遠，差得越多。",
 en:"Picture 1, the dumbbell chart. The red ball is the organisers' published record; the gold ball is Taiwan's record. Netherlands hits, six against four, a gap of two. Taiwan errors, one against three, a gap of two. Dirk's hits, three against two, a gap of one. Dirk's three hits are inside the Netherlands' six, not three more on top. The farther apart the two balls, the bigger the gap."},
-back:{zh:"圖二，背靠背長條圖。中間是項目，左邊紅條是大會公布，右邊老紙色條是台灣隊紀錄。荷蘭安打，六對四。台灣失誤，一對三。Dirk安打，三對二。Dirk 的三支，就在荷蘭六支裡面，不是另外再加。條越長，數字越大。",
-en:"Picture 2, the back-to-back bar chart. The item is in the middle; the red bar on the left is the organisers' published record, and the gold bar on the right is Taiwan's record. Netherlands hits, six against four. Taiwan errors, one against three. Dirk's hits, three against two. Dirk's three hits are inside the Netherlands' six, not extra on top. The longer the bar, the bigger the number."},
+back:{zh:"圖二，背靠背長條圖。中間是項目，左邊紅條是大會公布，右邊老紙色條是台灣隊紀錄。荷蘭安打，六對四。台灣失誤，一對三。Dirk安打，三對二。Dirk 的三支，就在荷蘭六支裡面，不是另外再加。左邊看大會，右邊看台灣隊，條長數字大就是比較多。",
+en:"Picture 2, the back-to-back bar chart. The item is in the middle; the red bar on the left is the organisers' published record, and the gold bar on the right is Taiwan's record. Netherlands hits, six against four. Taiwan errors, one against three. Dirk's hits, three against two. Dirk's three hits are inside the Netherlands' six, not extra on top. Left is the organisers, right is Taiwan; a longer bar and a bigger number mean more."},
 slope:{zh:"圖三，坡度圖。左邊是大會公布，右邊是台灣隊紀錄，每條線右邊都寫了項目名。荷蘭安打，從六降到四。台灣失誤，從一升到三。Dirk安打，從三降到二。Dirk 的三支，就在荷蘭六支裡面，不是另外再加。線往下是變少，往上是變多。",
 en:"Picture 3, the slope chart. The left side is the organisers' published record; the right side is Taiwan's record, and every line is named on the right. Netherlands hits go down from six to four. Taiwan errors go up from one to three. Dirk's hits go down from three to two. Dirk's three hits are inside the Netherlands' six, not extra on top. A line going down means fewer; going up means more."}
 };
@@ -7220,7 +7295,7 @@ loc("Dirk 的 3 支，就在荷蘭 6 支裡面，不是另外再加 3 支。","D
 +'<span class="fig-no">'+esc(loc("圖 2 · 背靠背長條圖","Picture 2 · Back-to-back bars"))+'</span>'
 +'<span class="fig-title">'+esc(loc("左右兩條，誰長誰大","Left and right bars: longer means bigger"))+'</span>'
 +cmpLegendHtml()+cmpBackHtml(rows)
-+'<span class="fig-one">'+esc(loc("荷蘭安打左邊長，台灣失誤右邊長。","Netherlands hits are longer on the left; Taiwan errors are longer on the right."))+'</span>'
++'<span class="fig-one">'+esc(loc("左邊看大會，右邊看台灣隊，條長數字大就是比較多。","Left is the organisers, right is Taiwan; a longer bar and a bigger number mean more."))+'</span>'
 +'<span class="fig-tap">▶ '+esc(loc("點圖朗讀","Tap to hear it"))+'</span></button>'
 +figMore(loc("中間是項目，左邊是大會公布，右邊是台灣隊紀錄。橫軸是支／次，0 到 6，中間是 0，往兩邊變大。","The item is in the middle. Left is the organisers' published record; right is Taiwan's record. The horizontal axis counts hits and errors, 0 to 6, zero in the middle, growing both ways."),
 loc("Dirk 安打左邊長一點，3 對 2。Dirk 的 3 支，就在荷蘭 6 支裡面。","Dirk hits are a little longer on the left, 3 against 2. Dirk's 3 hits are inside the Netherlands' 6."))
