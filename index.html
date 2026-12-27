@@ -5514,6 +5514,171 @@ box-shadow:inset 0 0 0 4px #0D0C0A,inset 0 0 0 6px #F2EAD8,6px 6px 0 #B33A2B}
 .cmp-same-big li{box-shadow:6px 6px 0 #B33A2B}
 }
 @media print{.cmp3>.film-grain{display:none!important}.cmp3{box-shadow:none}}
+
+/* ============================================================
+   殘項四項修復（2026-12-27，Gemini 最小解法，使用者拍板）
+   1 底部列壓字：內容底部 padding 88px＋safe-area，底部列改實底，
+     錨點／焦點捲動預留列高＋浮鈕高，最後一段捲得出來不被壓。
+   2 點讀浮鈕壓右緣：48px 圓鈕、右 12px、底 84px（第三區／首頁／
+     紀錄表）；第一區底部列兩列較高，維持 JS 量高停靠不壓列。
+   3 膠卷邊吃寬：手機膠卷齒孔邊 display:none，內容左右只留 14px；
+     桌機齒孔縮至 18px、內距 30px。
+   4 高對比淺色套第三區：卡片、文字、圖說全覆蓋成米白底黑字；
+     數據色（朱紅／老紙／膠卷黑的條、點、線）一色不動。
+   數據、文案、投票留言、其他區與第二區紀錄表全部不動。
+   ============================================================ */
+/* 1 底部列：實底不透字；內容底部 88px＋safe */
+html{scroll-padding-bottom:calc(152px + var(--pad-bottom,0px))}
+body:not(.excel-mode) main{padding-bottom:calc(88px + var(--pad-bottom,0px))!important}
+body.cover-mode:not(.excel-mode) main{padding-bottom:calc(144px + var(--pad-bottom,0px))!important}
+.xl-sheet{padding-bottom:calc(88px + var(--pad-bottom,0px))!important}
+footer.nav{background:#050B16;backdrop-filter:none;
+box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+body.light footer.nav{background:#FFFFFF;box-shadow:0 -6px 18px rgba(10,27,61,.16)}
+body.compare-mode footer.nav{background:#0D0C0A;backdrop-filter:none}
+body.light.compare-mode footer.nav{background:#FFFFFF;border-top:2px solid #0D0C0A}
+.cmp3 :is(section,details,.cmp-figwrap,.cmp-step){scroll-margin-bottom:calc(152px + var(--pad-bottom,0px))}
+/* 2 浮鈕：48px、右 12px、底 84px＋safe；字幕膠囊跟著上移不疊鈕 */
+.pointfab{width:48px;height:48px;min-height:48px;padding:0;
+right:calc(12px + env(safe-area-inset-right,0px))}
+.pointfab .pf-main{font-size:14px}
+body.compare-mode .pointfab,body.cover-mode .pointfab,body.excel-mode .pointfab{
+bottom:calc(84px + var(--pad-bottom,0px))}
+.cmp-caption{bottom:calc(144px + var(--pad-bottom,0px));
+max-width:min(84vw,680px)}
+/* 3 膠卷邊：桌機縮窄 */
+.cmp3{padding-left:30px;padding-right:30px}
+.cmp3::before,.cmp3::after{width:18px}
+.cmp3>.film-grain{left:18px;right:18px}
+@media (max-width:860px){
+/* 手機膠卷邊直接隱藏，內容變最寬；入口卡同理 */
+.cmp3::before,.cmp3::after,.zone3::before,.zone3::after{display:none}
+.cmp3{padding-left:14px;padding-right:14px;
+box-shadow:inset 0 0 0 3px #E6D9BC,4px 4px 0 #B33A2B}
+.cmp3>.film-grain{left:0;right:0}
+body.cover-mode .zone-entry.zone3{padding-left:16px;padding-right:16px}
+.cmp3 .cmp-fig{padding-left:.55rem;padding-right:.55rem}
+.fig-dumbbell,.fig-slope{box-shadow:4px 4px 0 #B33A2B}
+.fig-back{box-shadow:4px 4px 0 #E6D9BC}
+body.compare-mode main{padding-left:.25rem;padding-right:.25rem}
+body.compare-mode footer.nav .navin{padding:.4rem .55rem;gap:.4rem}
+body.compare-mode footer.nav .navbtn{padding:.3rem .7rem}
+}
+/* 4 高對比淺色 × 第三區：米白底、黑字、朱紅只作強調與數據 */
+body.light.compare-mode .cmp3{background:#F2EAD8;color:#0D0C0A;
+border-color:#0D0C0A;box-shadow:inset 0 0 0 3px #0D0C0A,8px 8px 0 #B33A2B}
+body.light.compare-mode .cmp3>.film-grain{display:none}
+body.light.compare-mode .cmp3::before,body.light.compare-mode .cmp3::after{
+background-color:#E6D9BC;
+background-image:
+linear-gradient(180deg,transparent 10px,#0D0C0A 10px 28px,transparent 28px),
+linear-gradient(180deg,transparent 7px,rgba(13,12,10,.45) 7px 31px,transparent 31px)}
+body.light.compare-mode .cmp3::before{border-right:2px solid #0D0C0A}
+body.light.compare-mode .cmp3::after{border-left:2px solid #0D0C0A}
+body.light.compare-mode .cmp3 h1,body.light.compare-mode .cmp-why-big,
+body.light.compare-mode .film-card,body.light.compare-mode .cmp-figmore,
+body.light.compare-mode .cmp-more{background:#FFFFFF;color:#0D0C0A;
+border:2px solid #0D0C0A;
+box-shadow:inset 0 0 0 4px #FFFFFF,inset 0 0 0 6px #B33A2B,7px 7px 0 #B33A2B}
+body.light.compare-mode .cmp3 h1 .k{color:#9C2B1E}
+body.light.compare-mode .fc-no,body.light.compare-mode .fc-main b,
+body.light.compare-mode .cmp-why-big b{color:#9C2B1E}
+body.light.compare-mode .fc-sub{color:#0D0C0A}
+body.light.compare-mode .film-card::before,body.light.compare-mode .film-card::after{color:#9C2B1E}
+body.light.compare-mode .cmp3-hint{color:#0D0C0A;
+border-top:6px double #B33A2B;border-bottom:6px double #B33A2B}
+body.light.compare-mode .cmp-credits{background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A}
+body.light.compare-mode .cmp-jump a{background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A}
+body.light.compare-mode .cmp-step-no{color:#9C2B1E}
+body.light.compare-mode .cmp-step-no::before{background:linear-gradient(90deg,transparent,rgba(179,58,43,.8))}
+body.light.compare-mode .cmp-step-no::after{background:linear-gradient(90deg,rgba(179,58,43,.8),transparent)}
+body.light.compare-mode .cmp-step>h2{color:#0D0C0A}
+body.light.compare-mode .cmp-step-lead{color:#1F1A14}
+body.light.compare-mode .cmp-step+.cmp-step::before{background:
+radial-gradient(circle at 50% 50%,#B33A2B 0 5px,transparent 6px),
+linear-gradient(90deg,transparent,rgba(179,58,43,.65) 12%,rgba(179,58,43,.65) 88%,transparent)
+center/100% 2px no-repeat}
+body.light.compare-mode .cmp-same-big li{background:#FFFFFF;color:#0D0C0A;
+border-color:#0D0C0A;box-shadow:7px 7px 0 #B33A2B}
+body.light.compare-mode .cmp-same-big li b{color:#9C2B1E}
+/* 三圖卡片與圖說淺色化；條、點、線的數據色不動 */
+body.light.compare-mode .fig-dumbbell{background:#FFFFFF;color:#0D0C0A;box-shadow:7px 7px 0 #B33A2B}
+body.light.compare-mode .fig-back{background:#FFFFFF;color:#0D0C0A;box-shadow:7px 7px 0 #0D0C0A}
+body.light.compare-mode .fig-slope{background:#FFFFFF;color:#0D0C0A;box-shadow:7px 7px 0 #B33A2B}
+body.light.compare-mode .fig-back .fig-title{color:#0D0C0A}
+body.light.compare-mode .fig-dumbbell .fig-title{color:#9C2B1E}
+body.light.compare-mode .cmp3 .fig-one{color:#0D0C0A}
+body.light.compare-mode .fig-legend span{border-color:#0D0C0A}
+body.light.compare-mode .bk-heads .bk-h-off{color:#9C2B1E}
+body.light.compare-mode .bk-heads .bk-h-team{color:#0D0C0A}
+body.light.compare-mode .bk-side{background:#F2EAD8}
+body.light.compare-mode .bk-bar.team{border:2px solid #0D0C0A}
+body.light.compare-mode .bk-val.off{color:#9C2B1E}
+body.light.compare-mode .bk-val.team{color:#0D0C0A}
+body.light.compare-mode .bk-val.in-off{color:#F2EAD8}
+body.light.compare-mode .bk-val.in-team{color:#0D0C0A}
+body.light.compare-mode .bk-mid b,body.light.compare-mode .bk-mid span{color:#0D0C0A}
+body.light.compare-mode .bk-scale-side{color:#0D0C0A}
+body.light.compare-mode .bk-scale-mid{color:#9C2B1E}
+body.light.compare-mode .fig-back .fig-tap{background:#0D0C0A;color:#F2EAD8}
+body.light.compare-mode .slope-svg{background:#FFFDF6}
+body.light.compare-mode .cmp-figmore summary{color:#9C2B1E}
+body.light.compare-mode .cmp-figmore p{color:#0D0C0A}
+/* 投票／留言／其他四場／多讀一點：淺色卡片、黑字 */
+body.light.compare-mode .cmp3 .cmp-sec.cmp-after-vote{background:#E6D9BC;box-shadow:7px 7px 0 #B33A2B}
+body.light.compare-mode .cmp3 .cmp-sec.cmp-after-comment{background:#FFFFFF;
+border:3px solid #B33A2B;box-shadow:7px 7px 0 #B33A2B}
+body.light.compare-mode .cmp3 .cmp-sec.cmp-after-comment>h2{color:#0D0C0A}
+body.light.compare-mode .cmp-scope-front,body.light.compare-mode .cmp3 .cmp-scope{
+background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A}
+body.light.compare-mode .cmp3 .cmp-chart{background:#FFFFFF;box-shadow:6px 6px 0 #B33A2B}
+body.light.compare-mode .cmp3 .cmp-bar-row{color:#0D0C0A}
+body.light.compare-mode .cmp3 .cmp-track{border-color:#0D0C0A;background:#F2EAD8}
+body.light.compare-mode .cmp3 .cmp-fill.hit{background:#E6D9BC;border-right:2px solid #0D0C0A}
+body.light.compare-mode .cmp3 .cmp-fill.both{background:#0D0C0A}
+body.light.compare-mode .cmp3 .cmp-bar-num{color:#9C2B1E}
+body.light.compare-mode .cmp3 .cmp-chart .cmp-note{color:#0D0C0A}
+body.light.compare-mode .cmp3 .cmp-mood:nth-child(3n+3){background:#F2EAD8;color:#0D0C0A}
+body.light.compare-mode .cmp-after-comment .cmp-form label{color:#0D0C0A}
+body.light.compare-mode .cmp-after-comment .cmp-count{color:#0D0C0A}
+body.light.compare-mode .cmp3 .cmp-form input,body.light.compare-mode .cmp3 .cmp-form textarea{
+background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A;box-shadow:5px 5px 0 #0D0C0A}
+body.light.compare-mode .cmp3 .cmp-form input:focus,body.light.compare-mode .cmp3 .cmp-form textarea:focus{outline:4px solid #B33A2B}
+body.light.compare-mode .cmp-after-comment .cmp-submit{background:#B33A2B;color:#F2EAD8;
+border-color:#0D0C0A;box-shadow:6px 6px 0 #0D0C0A}
+body.light.compare-mode .cmp3 .cmp-form-msg.err,body.light.compare-mode .cmp3 .cmp-form-msg.ok{
+background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A}
+body.light.compare-mode .cmp3 .cmp-wall-empty{background:#F2EAD8;color:#0D0C0A;box-shadow:6px 6px 0 #0D0C0A}
+body.light.compare-mode .cmp3 .cmp-post:nth-child(3n+3){background:#FFFFFF;color:#0D0C0A;box-shadow:6px 6px 0 #B33A2B}
+body.light.compare-mode .cmp-other-one{background:#FFFFFF;color:#0D0C0A;box-shadow:7px 7px 0 #B33A2B}
+body.light.compare-mode .cmp-more summary{color:#9C2B1E}
+body.light.compare-mode .cmp-more .cmp-links button{background:#FFFFFF;color:#0D0C0A}
+body.light.compare-mode .cmp3 .btn{background:#FFFFFF;color:#0D0C0A;box-shadow:6px 6px 0 #B33A2B}
+/* 首頁第三區入口、底部列、字幕、浮鈕、點讀高亮跟著淺色 */
+body.light .zone3{background:#F2EAD8;color:#0D0C0A;border-color:#0D0C0A;box-shadow:7px 7px 0 #B33A2B}
+body.light .zone3 .zone-no{background:#B33A2B;border-color:#0D0C0A;color:#F2EAD8;box-shadow:3px 3px 0 #0D0C0A}
+body.light .zone3 .zone-tx b,body.light .zone3 .zone-tx small{color:#0D0C0A}
+body.light .zone3 .zone-go{background:#B33A2B;color:#F2EAD8;border-color:#0D0C0A}
+body.light .zone3::before,body.light .zone3::after{background-color:#E6D9BC;
+background-image:
+linear-gradient(180deg,transparent 8px,#0D0C0A 8px 22px,transparent 22px),
+linear-gradient(180deg,transparent 6px,rgba(13,12,10,.45) 6px 24px,transparent 24px)}
+body.light.compare-mode footer.nav .navbtn{background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A}
+body.light.compare-mode footer.nav .navbtn.next{background:#B33A2B;color:#F2EAD8;border-color:#0D0C0A}
+body.light.compare-mode footer.nav .dot{background:#FFFFFF;color:#0D0C0A;border-color:#0D0C0A}
+body.light.compare-mode footer.nav .dot[aria-current="page"]{background:#B33A2B;color:#F2EAD8}
+body.compare-mode footer.nav .navbtn:disabled{opacity:.68}
+body.light .cmp-caption{background:rgba(255,255,255,.94);border-color:#0D0C0A;color:#0D0C0A}
+body.light .cmp-caption[hidden]{background:transparent;border:none}
+body.light .pointfab{background:rgba(13,12,10,.85);color:#F2EAD8;border-color:#B33A2B}
+body.light .pointfab.is-on{background:rgba(179,58,43,.92);border-color:#0D0C0A}
+body.light .reading-now{outline-color:#B33A2B!important;box-shadow:0 0 0 10px #E6D9BC!important}
+body.light.reduced.compare-mode .cmp3,body.light.reduced .zone3{box-shadow:none}
+body.light.reduced .zone3{background:#F2EAD8!important}
+@media (max-width:860px){
+body.light.compare-mode .cmp3{box-shadow:inset 0 0 0 3px #0D0C0A,4px 4px 0 #B33A2B}
+}
+@media print{.cmp3>.film-grain{display:none!important}.pointfab,footer.nav{display:none!important}}
 </style>
 </head>
 <body>
@@ -10212,5 +10377,5 @@ else go(0);
 });
 render(false);syncToggles();
 </script>
-</body>
+<noscript><p><a href="zone3.html">第三區・精彩時刻聊一聊（文字版）</a>｜<a href="zone3.txt">純文字版</a>｜<a href="?zone=3">互動版第三區</a></p></noscript></body>
 </html>
