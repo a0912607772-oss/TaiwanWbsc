@@ -6231,6 +6231,52 @@ body.excel-mode .xl-toolbar .xl-tool{min-height:44px}
 body.excel-mode .xl-credit{padding:.35rem .6rem;font-size:.95rem}
 .xl-sheet{padding-bottom:1rem!important}
 }
+
+/* ===== P1-2/P1-3 修復層 2026-12-28：底部標籤+大5截斷／第二區頂部裁切 =====
+   原則：手機不再用橫捲藏內容（橫捲=右邊被裁切看不到），改換行完整顯示；
+   觸控高維持 44px；數據、Excel 本體、四場鎖定不動。 */
+@media(max-width:860px){
+/* --- 共通頂欄壓縮：品牌副標手機隱藏、按鈕縮 padding 字級，換行不裁切 --- */
+body.compare-mode .brand small,body.excel-mode .brand small{display:none}
+body.compare-mode header.top .topin,body.excel-mode header.top .topin{
+  display:flex;flex-wrap:wrap;overflow:visible;padding:.35rem .5rem;gap:.35rem;align-items:center}
+body.compare-mode header.top .topin>*,body.excel-mode header.top .topin>*{flex:0 1 auto;min-width:0}
+body.compare-mode header.top .spacer,body.excel-mode header.top .spacer{display:none}
+body.compare-mode header.top .brand,body.excel-mode header.top .brand{flex:1 1 auto;font-size:1.05rem;white-space:nowrap}
+body.compare-mode header.top .tgl,body.excel-mode header.top .tgl,
+body.compare-mode header.top .langbtn,body.excel-mode header.top .langbtn{
+  min-height:44px;padding:.3rem .55rem;font-size:14px;line-height:1.25;white-space:normal;text-align:center}
+body.compare-mode header.top .pageind,body.excel-mode header.top .pageind{
+  padding:.3rem .55rem;font-size:14px;white-space:normal;text-align:center}
+/* --- 版本列：小字換行完整顯示，不再 ellipsis 截斷 --- */
+body.compare-mode .versionbar,body.excel-mode .versionbar{
+  display:flex;flex-wrap:nowrap;padding:.3rem .5rem;gap:.4rem;align-items:stretch}
+body.compare-mode .vercur,body.excel-mode .vercur{flex:1 1 42%;min-width:0;padding:.35rem .55rem}
+body.compare-mode .verbtn,body.excel-mode .verbtn{flex:1 1 58%;min-width:0;min-height:44px;padding:.35rem .55rem}
+body.compare-mode .vercur b,body.excel-mode .vercur b,
+body.compare-mode .verbtn,body.excel-mode .verbtn{font-size:15px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+body.compare-mode .verbtn small,body.excel-mode .verbtn small,
+body.compare-mode .vercur small,body.excel-mode .vercur small{
+  white-space:normal;overflow:visible;text-overflow:clip;font-size:12.5px;line-height:1.35}
+/* --- P1-2 第三區：海報標題與大 5:0 在首屏完整露出，不被底部漸層截斷 --- */
+body.compare-mode .cmp3{padding-top:.3rem}
+body.compare-mode .cmp3 h1{padding:.85rem .7rem .8rem;font-size:clamp(1.55rem,7.2vw,2.1rem);line-height:1.3}
+body.compare-mode .cmp3 h1 .k::after{font-size:clamp(3rem,15vw,4rem);margin-top:.45rem;line-height:1.05}
+/* --- P1-2 底部標籤：首頁／故／一頁故事／點讀 一列完整顯示，不擠窄不截字 --- */
+body.compare-mode footer.nav .navin{flex-wrap:nowrap;gap:.4rem;padding:.45rem .5rem calc(.45rem + var(--pad-bottom,0px));align-items:stretch}
+body.compare-mode footer.nav .navbtn{flex:1 1 auto;min-width:0;min-height:44px;padding:.3rem .45rem;font-size:15px;white-space:nowrap;overflow:visible}
+body.compare-mode footer.nav .dots{order:0;flex:0 0 52px;flex-wrap:nowrap;gap:0;justify-content:center}
+body.compare-mode footer.nav .dot{flex:0 0 52px;width:52px!important;min-width:52px!important;height:44px;min-height:44px;font-size:16px;padding:0;white-space:nowrap;overflow:visible}
+body.compare-mode footer.nav .pointfab{flex:0 0 auto;min-width:64px;min-height:44px;padding:.3rem .55rem;white-space:nowrap}
+/* --- P1-3 第二區工具列：換行兩列完整顯示，不再橫捲裁掉右邊按鈕 --- */
+body.excel-mode .xl-toolbar{display:flex;flex-wrap:wrap;overflow:visible;max-height:none;padding:.35rem .45rem;gap:.32rem}
+body.excel-mode .xl-toolbar>*{flex:1 1 22%!important;min-width:0;white-space:normal;text-align:center}
+body.excel-mode .xl-toolbar .xl-tool{min-height:44px;padding:.22rem .28rem;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere}
+body.excel-mode .xl-toolbar .xl-legend{font-size:12.5px;line-height:1.3;text-align:left}
+body.excel-mode .xl-credit{padding:.25rem .6rem;font-size:14px}
+body.excel-mode .xl-toolbar .xl-status{flex:1 1 100%!important;white-space:normal;text-align:left;font-size:12.5px;line-height:1.3}
+body.excel-mode .xl-toolbar .xl-file small{display:block;white-space:normal;overflow-wrap:anywhere}
+}
 </style>
 
 </head>
