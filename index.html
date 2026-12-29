@@ -6298,7 +6298,7 @@ body.excel-mode .xl-toolbar .xl-file small{display:block;white-space:normal;over
 <button class="tgl" id="motionBtn" aria-pressed="false">穩定護眼模式（防眼球震顫）</button>
 <button class="tgl" id="voiceBtn" aria-pressed="false">語音播報</button>
 <button class="tgl" id="pointReadBtn" aria-pressed="false" aria-describedby="voiceHint">點讀：點哪唸哪</button>
-<button class="langbtn" id="langBtn" aria-pressed="false" aria-label="Switch to English / 切換中英文">EN<small>English</small></button>
+<button class="langbtn" id="langBtn" aria-pressed="false" aria-label="Switch to English / 切換中英文">EN <small>English</small></button>
 </div>
 <div class="versionbar" role="group" aria-label="目前區域與回到首頁，換區從首頁選">
 <div class="vercur" id="verCur"><small>目前區域</small><b>封面首頁</b></div>
@@ -6676,7 +6676,7 @@ function isExcel(){return ver==="excel";}
 function isCover(){return ver==="cover";}
 function isCompare(){return ver==="compare";} /* 第三區精彩時刻聊一聊：入口只在首頁 */
 function isNed(game){return (game||g()).id==="TPE-NED";}
-function gameReady(game){return !!game&&(isNed(game)||!!game.imported);} /* 只有荷蘭戰可點（使用者自己新增的場次有數據也可點）；其他四場尚未收到紀錄，尚未開放，收起，資料整理中 */
+function gameReady(game){return !!game&&(isNed(game)||!!game.imported);} /* 只有荷蘭戰可點（使用者自己新增的場次有數據也可點）；其他四場尚未收到紀錄，尚未開放，資料整理中 */
 function dHits(game){return game.hits;}
 function dErrors(game){return game.errors;}
 function verLabel(){return isCover()?"封面首頁":(isExcel()?"台灣隊紀錄表":(isCompare()?"第三區":"台灣隊賽事"));}
@@ -7009,7 +7009,7 @@ opp:"英國棒球協會：首局領先未再落後、3 局五分 7 比 1、台�
 ];
 return '<details class="pending-games simple-four" aria-label="其他四場，資料整理中，尚未開放">'
 +'<summary><span>其他四場 · 資料整理中</span><span class="pending-hint">點開讀比分與已公布紀錄</span></summary>'
-+'<div class="pending-body"><p style="margin:.2rem 0 .8rem">巴基斯坦、義大利、古巴、英國四場尚未收到紀錄表，尚未開放，收起，資料整理中；只有荷蘭戰可以點。下方是已公布的比分與紀錄摘要，未公布寫 <span class="na">未公布</span>，不是可點的紀錄表。</p>'
++'<div class="pending-body"><p style="margin:.2rem 0 .8rem">巴基斯坦、義大利、古巴、英國四場尚未收到紀錄表，尚未開放，資料整理中；只有荷蘭戰可以點。下方是已公布的比分與紀錄摘要，未公布寫 <span class="na">未公布</span>，不是可點的紀錄表。</p>'
 +'<div class="grid cols2">'+rows.map(function(r){
 return '<div class="card pending-card" style="margin:0" aria-disabled="true"><h3>'+esc(r.score)+'</h3><p style="margin:.3rem 0">'+esc(r.main)+'</p>'
 +'<p style="margin:.3rem 0;color:var(--muted)">來源：<a href="'+r.url+'" target="_blank" rel="noopener">'+esc(r.src)+' →</a></p>'
@@ -7441,7 +7441,7 @@ var feats=[
 [loc("穩定護眼模式（防眼球震顫）","Stable Eye-Care Mode"),loc("關動畫與眩光，畫面靜止好讀。","Stops animation and glare; the screen stays still.")],
 [loc("大字・高對比淺色","Large text / high contrast"),loc("上方按鈕。","Use the buttons above.")],
 [loc("前往各區","Go to sections"),loc("上方「前往各區」按鈕。","Use the Go to sections button above.")],
-[loc("下載數據","Download data"),loc("第 8 頁。","See page 8.")],[loc("新增場次","Add a game"),loc("第 8 頁，選 CSV 或 JSON 檔。","Page 8; pick a CSV or JSON file.")]];
+[loc("比賽紀錄","Game records"),loc("荷蘭戰點進去讀，其他四場資料整理中。","Open the Netherlands game; the other four are still being organised.")]];
 var hitChips=[["巴基斯坦","Pakistan","#3B82F6",18,"PAK","#0E8A4D"],["義大利","Italy","#10B981",3,"ITA","#22B573"],
 ["荷蘭","Netherlands","#F59E0B",14,"NED","#D93A3A"],["古巴","Cuba","#F43F5E",1,"CUB","#2F6FDE"],
 ["英國","Great Britain","#A855F7",7,"GBR","#4666C5"]].map(function(h){
@@ -7508,7 +7508,7 @@ return '<div class="cover">'
 +'</ul></li>'
 +'<li class="tone-orange"><span class="sum-tag">'+loc("荷蘭戰","Netherlands game")+'</span>'+'<ul class="sum-points">'
 +'<li class="sum-point"><span class="sum-body">'+loc('只有荷蘭戰可以點進去讀<b class="sum-strong">本場紀錄表</b>','Only the Netherlands game opens its <b class="sum-strong">record table</b>')+'</span></li>'
-+'<li class="sum-point"><span class="sum-body">'+loc('其他<span class="sum-num">四場</span>尚未收到紀錄，尚未開放，收起，資料整理中','The other <span class="sum-num">four games</span> have no record received yet: not open yet, folded away below')+'</span></li>'
++'<li class="sum-point"><span class="sum-body">'+loc('其他<span class="sum-num">四場</span>尚未收到紀錄，尚未開放，資料整理中','The other <span class="sum-num">four games</span> have no record received yet: not open yet')+'</span></li>'
 +'</ul></li>'
 +'<li class="tone-violet"><span class="sum-tag">'+loc("換區","Switching sections")+'</span>'+'<ul class="sum-points">'
 +'<li class="sum-point"><span class="sum-body">'+loc('先回到<b class="sum-strong">首頁</b>','Go back to the <b class="sum-strong">cover</b> first')+'</span></li>'
@@ -7523,7 +7523,7 @@ return '<div class="cover">'
 +'<details class="cover-fold fold-games" id="foldGames"><summary><h2>'+loc("五場比賽","Five games")+'</h2>'
 +'<span class="fold-desc">'+loc("巴基斯坦、義大利、荷蘭、古巴、英國","Pakistan, Italy, Netherlands, Cuba, Great Britain")+'</span>'
 +'<span class="fold-hint">'+loc("點開展開","Tap to expand")+'</span></summary><div class="cover-fold-body">'
-+'<p class="lead">'+loc("只有荷蘭戰可以點：荷蘭場逐打席紀錄。其他四場尚未收到紀錄，尚未開放，收起，資料整理中。","Only the Netherlands game opens, with the play-by-play record. The other four have no record received yet: not open yet, folded away below.")+'</p>'
++'<p class="lead">'+loc("只有荷蘭戰可以點：荷蘭場逐打席紀錄。其他四場尚未收到紀錄，尚未開放，資料整理中。","Only the Netherlands game opens, with the play-by-play record. The other four have no record received yet: not open yet.")+'</p>'
 +'<div class="cover-list games">'+readyRows+'</div>'
 +(pendingRows?'<details class="pending-games"><summary><span>'+esc(loc("其他 "+pendingCount+" 場 · 資料整理中","Other "+pendingCount+" games · Still being organised"))+'</span><span class="pending-hint">'+loc("點開讀比分","Tap to read the scores")+'</span></summary>'
 +'<div class="cover-list games">'+pendingRows+'</div></details>':"")
@@ -8548,7 +8548,7 @@ return '<article class="country"><h3>'+esc(lang==="en"?c.enName:c.name)+' <span 
 +'<li>WBSC 賽事紀錄（荷蘭 6 安、台灣隊失誤 1、Dirk 3 安）依 WBSC 新聞與逐局成績表；未公布的逐人成績寫未公布</li><li>其他 7 國本屆紀錄：義大利、英國、荷蘭、古巴、捷克有公布；美國為參賽公告；巴基斯坦未公布賽後數據</li>'
 +'<li>其他場次比分、安打、點名表現出自 WBSC 報導；銅牌戰 9 比 2 見英國棒球協會報導</li>'
 +'<li>AVG 只在同時公布打數與安打時計算</li>'
-+'<li>荷蘭場以外四場尚未收到紀錄表，尚未開放，收起，資料整理中：巴基斯坦 8:3、義大利 0:8、古巴 0:8、英國 2:9；只有荷蘭戰可以點。失誤總數、逐局完整比分、打擊落點未公布</li>'
++'<li>荷蘭場以外四場尚未收到紀錄表，尚未開放，資料整理中：巴基斯坦 8:3、義大利 0:8、古巴 0:8、英國 2:9；只有荷蘭戰可以點。失誤總數、逐局完整比分、打擊落點未公布</li>'
 +'<li>第三屆 WBSC 盲人棒球國際盃，2026 年 9 月 30 日至 10 月 3 日，義大利 Castiglione della Pescaia，八國參賽，台灣隊首度參賽拿下第四名</li></ul></details></div>'
 +'<div class="grid" style="align-content:start">'
 +'<div class="card"><h2>下載</h2><div class="btnrow" style="margin-top:0">'
@@ -9603,10 +9603,10 @@ var PHRASES=[
 ];
 PHRASES.push(
 ["本場紀錄表","Game record table"],["其他四場 · 資料整理中","Other four games · Still being organised"],["點開讀比分與已公布紀錄","Tap to read scores and published records"],["紀錄表 · 資料整理中","Record table · Still being organised"],
-["巴基斯坦、義大利、古巴、英國四場尚未收到紀錄表，尚未開放，收起，資料整理中；只有荷蘭戰可以點。下方是已公布的比分與紀錄摘要，未公布寫","Pakistan, Italy, Cuba and Great Britain have no scorebook received yet and are not open yet, folded away here; only the Netherlands game opens. Below are the published scores and record summaries; unpublished numbers are marked"],["，不是可點的紀錄表。",". These are not clickable record tables."],
+["巴基斯坦、義大利、古巴、英國四場尚未收到紀錄表，尚未開放，資料整理中；只有荷蘭戰可以點。下方是已公布的比分與紀錄摘要，未公布寫","Pakistan, Italy, Cuba and Great Britain have no scorebook received yet and are not open yet; only the Netherlands game opens. Below are the published scores and record summaries; unpublished numbers are marked"],["，不是可點的紀錄表。",". These are not clickable record tables."],
 ["荷蘭場完整打席明細；其他四場資料整理中，尚未開放。回到首頁再選第二區 →","Netherlands full play-by-play details; the other four games are not open yet, still being organised. Back to the cover to pick Section 2 →"],
 ["只有荷蘭戰可切換讀本場紀錄表；其他四場資料整理中，尚未開放：","Only the Netherlands game opens its record table; the other four are not open yet, still being organised:"],
-["荷蘭場以外四場尚未收到紀錄表，尚未開放，收起，資料整理中：巴基斯坦 8:3、義大利 0:8、古巴 0:8、英國 2:9；只有荷蘭戰可以點。失誤總數、逐局完整比分、打擊落點未公布","The four games other than the Netherlands have no scorebook received yet and are not open yet, folded away: Pakistan 8:3, Italy 0:8, Cuba 0:8, Great Britain 2:9; only the Netherlands game opens. Error totals, full line scores and hit locations were not published"],["聽個人介紹","Listen to this player"],["點我聽個人介紹","Tap to hear this player"],
+["荷蘭場以外四場尚未收到紀錄表，尚未開放，資料整理中：巴基斯坦 8:3、義大利 0:8、古巴 0:8、英國 2:9；只有荷蘭戰可以點。失誤總數、逐局完整比分、打擊落點未公布","The four games other than the Netherlands have no scorebook received yet and are not open yet: Pakistan 8:3, Italy 0:8, Cuba 0:8, Great Britain 2:9; only the Netherlands game opens. Error totals, full line scores and hit locations were not published"],["聽個人介紹","Listen to this player"],["點我聽個人介紹","Tap to hear this player"],
 ["本場點名球員（點名字聽個人介紹）","Players named in this game (tap a name to hear them)"],
 ["台灣全隊十一人名單（點名字聽個人介紹）","Taiwan roster, 11 players (tap a name to hear them)"],
 ["語音介紹這位球員","Listen to this player"],["WBSC 報導點名","Named in WBSC report"],
@@ -9651,14 +9651,14 @@ if(enVoice)return "Cover. Taiwan at the 3rd WBSC Blind Baseball International Cu
 +"Hits by game: Pakistan 18, Italy 3, Netherlands 14, Cuba 1, and Great Britain 7. "
 +"There are three sections to pick from the cover: Section 1, Taiwan Games, with nine pages; Section 2, the Taiwan Scorebook; and Section 3, Great Moments, Let's Chat: the Netherlands game, two records, a slow chat. "
 +"The last page is the statement and feedback form, which takes about one minute to complete. "
-+"Only the Netherlands game opens its record table, play by play. Pakistan, Italy, Cuba and Great Britain have no record received yet and are not open yet, folded away. Tap any player to hear that player introduced. "
++"Only the Netherlands game opens its record table, play by play. Pakistan, Italy, Cuba and Great Britain have no record received yet and are not open yet. Tap any player to hear that player introduced. "
 +"To switch sections, go back to the cover first, then pick Section 1, Section 2 or Section 3.";
 return "封面首頁。台灣隊在第三屆 WBSC 盲人棒球國際盃，2 勝 3 敗，第四名。"
 +"重點數據：全隊打擊率 .328，安打 43 支，得分 15 分，失分 28 分。"
 +"五場安打：巴基斯坦 18 支，義大利 3 支，荷蘭 14 支，古巴 1 支，英國 7 支。"
 +"首頁有三個入口：第一區台灣隊賽事，共 9 頁；第二區台灣隊紀錄表；第三區精彩時刻聊一聊，荷蘭這一場，兩份紀錄，慢慢聊。"
 +"最後一頁是聲明與回饋，可以填寫表單，約一分鐘。"
-+"只有荷蘭戰可以點進去讀本場紀錄表，逐打席紀錄。其他四場巴基斯坦、義大利、古巴、英國尚未收到紀錄，尚未開放，收起，資料整理中。點任一位球員，就語音介紹那個人。"
++"只有荷蘭戰可以點進去讀本場紀錄表，逐打席紀錄。其他四場巴基斯坦、義大利、古巴、英國尚未收到紀錄，尚未開放，資料整理中。點任一位球員，就語音介紹那個人。"
 +"換區先回到首頁，再選第一區、第二區或第三區精彩時刻聊一聊。";
 }
 if(isExcel())return enVoice?(XL_SPEECH_EN[xlSheet]||XL_SPEECH_EN.record):(XL_SPEECH[xlSheet]||XL_SPEECH.record);
@@ -9681,8 +9681,8 @@ else if(cur===1){var gg=g();extra=(enVoice?"Record table. ":"本場紀錄表。"
 +(enVoice?". Players: ":"。個人成績：")+gg.batting.map(function(b){return b.name+"，"+b.line;}).join(enVoice?"; ":"；")
 +(enVoice?". Defense: ":"。守備記載：")+((enVoice&&gg.defenseEn)?gg.defenseEn:gg.defense).join(enVoice?" ":"");}
 else if(cur===7){extra=enVoice
-?"The other four games, Pakistan 8-3, Italy 0-8, Cuba 0-8 and Great Britain 2-9, have no scorebook received yet and are not open yet, folded away; only the Netherlands game opens."
-:"其他四場巴基斯坦 8 比 3、義大利 0 比 8、古巴 0 比 8、英國 2 比 9，尚未收到紀錄表，尚未開放，收起，資料整理中；只有荷蘭戰可以點。";}
+?"The other four games, Pakistan 8-3, Italy 0-8, Cuba 0-8 and Great Britain 2-9, have no scorebook received yet and are not open yet; only the Netherlands game opens."
+:"其他四場巴基斯坦 8 比 3、義大利 0 比 8、古巴 0 比 8、英國 2 比 9，尚未收到紀錄表，尚未開放，資料整理中；只有荷蘭戰可以點。";}
 if(enVoice){
 var pageNamesEn=["Charts overview","Scoring flow and turning points","Team data","Batting highlights and leaders","Defense and baserunning","Player cards","Key play-by-play","Nations and records","Statement and feedback"];
 return "Taiwan Games, page "+(cur+1)+", "+pageNamesEn[cur]+". "+(items.length?items.join(". ")+". ":"")+extra;
@@ -10397,7 +10397,7 @@ if(!isExcel())document.body.classList.remove("xl-contrast","xl-show-empty");
 syncZoneBar();
 var lb=document.getElementById("langBtn");
 lb.setAttribute("aria-pressed",lang==="en");
-lb.innerHTML=lang==="en"?'中文<small>繁體中文</small>':'EN<small>English</small>';
+lb.innerHTML=lang==="en"?'中文 <small>繁體中文</small>':'EN <small>English</small>';
 document.documentElement.lang=(lang==="en"&&!isExcel())?"en":"zh-Hant";
 if(isCover()){
 stage.innerHTML='<div class="page on" role="region" aria-label="'+esc(loc("封面首頁","Cover"))+'">'+coverPage()+'</div>';
@@ -11246,6 +11246,23 @@ body.light .db-title small,body.light .db-brand small,body.light .db-sub,body.li
 /* P1 點讀紅框區分啟用態：未啟用金框深藍實底，啟用紅實底白框加外圈 */
 .pointfab{background:rgba(11,42,91,.92)!important;border:3px solid #FFC400!important;color:#fff!important;box-shadow:0 2px 10px rgba(0,0,0,.4)!important}
 .pointfab.is-on{background:#C81E1E!important;border:3px solid #fff!important;outline:3px solid #C81E1E;outline-offset:2px;color:#fff!important}
+</style>
+<style id="fix3-1229">
+/* 蹭蹭P0-2 桌面橘圓：第三區啞鈴圖.db-dot絕對定位漏到第一區色點，限縮回圖內，第一區色點恢復小圓不遮字 */
+.db .db-dot,.db-opp .db-dot,.db-table .db-dot{position:static!important;transform:none!important;width:10px!important;height:10px!important;min-width:10px;border:0!important;display:inline-block!important;vertical-align:0}
+.db-track .db-dot{position:absolute!important;top:50%;width:60px!important;height:60px!important;transform:translate(-50%,-50%)!important;border:5px solid #14100C!important;display:flex!important}
+@media(max-width:860px){.db-track .db-dot{width:54px!important;height:54px!important}}
+/* P0-4 手機底欄壓封面標誌：主內容底部安全間距加大，捲到底完整露出 */
+@media(max-width:860px){
+body:not(.excel-mode) main{padding-bottom:calc(190px + var(--pad-bottom,0px))!important}
+body.cover-mode:not(.excel-mode) main{padding-bottom:calc(210px + var(--pad-bottom,0px))!important}
+.scroller{scroll-padding-bottom:calc(190px + var(--pad-bottom,0px))}
+.cover-logorow{margin-bottom:1.2rem}
+}
+/* P1 巴基斯坦卡斷行黑點：對手卡名稱不斷行、色點不擠 */
+.db-opp{gap:.4rem;padding:.7rem .55rem}.db-opp .db-dot{display:none!important}.db-opp .sc{margin-left:.3rem}.db-opp .nm{white-space:nowrap;font-size:.95rem}.db-opp .flag,.db-opp img{flex:none}
+.db-opp .nm small{white-space:nowrap}
+.opp-cell{white-space:nowrap}
 </style>
 </body>
 </html>
