@@ -6471,9 +6471,9 @@ opp:{code:"NED", name:"荷蘭", en:"Netherlands", color:"#EA580C", deep:"#8a3c05
 final:{tpe:5, opp:0}, hits:{tpe:14, opp:4}, errors:{tpe:3, opp:2},
 lineScore:{innings:[1,2,3,4,5,6,7], tpe:[0,0,1,0,0,4,null], opp:[0,0,0,0,0,0,0]},
 headline:"完封勝！3 局下先馳得點，6 局下四分大局鎖定勝局",
-keyline:"逐局台灣隊 0-0-1-0-0-4（7 局下未打）、荷蘭 1–7 局皆 0；安打 14 比 4、失誤 3 比 2。梁耿縉 4 安打 3 得分，顏士翔 3 安打 3 打點，莊詠安代打上場 3 安打。",
+keyline:"逐局台灣隊 0-0-1-0-0-4（7 局下未打）、荷蘭 1–7 局皆 0；安打 14 比 4、失誤 3 比 2（依台灣隊紀錄；大會公布為安打 14 比 6、失誤 1 比 2）。梁耿縉 4 安打 3 得分，顏士翔 3 安打 3 打點，莊詠安代打上場 3 安打。",
 headlineEn:"Shutout win: ahead in the bottom of the 3rd, sealed with four runs in the 6th",
-keylineEn:"By inning: Taiwan 0-0-1-0-0-4 (bottom 7th not played), Netherlands scoreless in innings 1-7; hits 14-4, errors 3-2. LIANG Keng-Chin had four hits and scored three runs, YEN Shih-Hsiang had three hits and three RBIs, and pinch-hitter ZHUANG Yong-An had three hits.",
+keylineEn:"By inning: Taiwan 0-0-1-0-0-4 (bottom 7th not played), Netherlands scoreless in innings 1-7; hits 14-4, errors 3-2 (team record; the organisers published hits 14-6, errors 1-2). LIANG Keng-Chin had four hits and scored three runs, YEN Shih-Hsiang had three hits and three RBIs, and pinch-hitter ZHUANG Yong-An had three hits.",
 timeline:[
 {inn:"1 局上", team:"NED", text:"荷蘭 Siben、Aiknenber 連續安打攻佔二、三壘，Jaeob、Franken 連續三振（KF）化解。荷蘭 2 安打、0 分。", textEn:"Siben and Aiknenber singled back to back to put runners on second and third, but Jaeob and Franken struck out (KF) to end the threat. Netherlands: two hits, no runs.", clutch:false},
 {inn:"2 局上", team:"NED", text:"Aiknenber 靠三壘失誤 E5 上壘，其餘三打席皆 GO 出局。荷蘭 0 安打、0 分。", textEn:"Aiknenber reached on a third-base error (E5); the other three batters all grounded out (GO). Netherlands: no hits, no runs.", clutch:false},
@@ -7054,7 +7054,7 @@ var dbSel=null; /* null=總覽 重點數據；0-4=點選對手同步顯示本場
 function dbGame(){return GAMES[dbSel===null?2:dbSel];}
 function dbBase(){return GAMES.filter(function(x){return !x.imported;}).slice(0,5);}
 function dbBarSVG(){
-var dk=!document.body.classList.contains("light"),tickC=dk?"#CBD5E1":"#475569",gridC=dk?"rgba(148,163,184,0.22)":"rgba(100,116,139,.22)",valC=dk?"#FFFFFF":"#0A1428";
+var dk=!document.body.classList.contains("light"),tickC="#3A2A18",gridC=dk?"rgba(148,163,184,0.22)":"rgba(100,116,139,.22)",valC=dk?"#FFFFFF":"#0A1428";
 var base=dbBase(),W=460,H=300,L=38,R=10,T=30,B=44,max=20;
 var plotW=W-L-R,plotH=H-T-B,slot=plotW/base.length,bw=Math.min(52,slot*.58);
 var cols=DB_C; /* 與側欄／甜甜圈共用固定色票 */
@@ -7100,7 +7100,7 @@ rawT:[game.final.tpe,dh.tpe,de.tpe,innT,clutchT],
 rawO:[game.final.opp,dh.opp,de.opp,innO,clutchO]};
 }
 function dbRadarSVG(game){
-var dk=!document.body.classList.contains("light"),tickC=dk?"#CBD5E1":"#475569",gridC=dk?"rgba(148,163,184,0.22)":"rgba(100,116,139,.22)";
+var dk=!document.body.classList.contains("light"),tickC="#3A2A18",gridC=dk?"rgba(148,163,184,0.22)":"rgba(100,116,139,.22)";
 var d=dbRadarData(game),cx=210,cy=178,R=134,n=5; /* 半徑放大約 20% */
 function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/n;return [cx+R*v*Math.cos(a),cy+R*v*Math.sin(a)];}
 var aria=loc("五角雷達圖，台灣隊對"+game.opp.name+"：得分 "+game.final.tpe+" 比 "+game.final.opp
@@ -7126,7 +7126,7 @@ out+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="6" fill="'+sr.color+'" stroke="#070
 return out+'</svg>';
 }
 function dbLineSVG(){
-var dk=!document.body.classList.contains("light"),tickC=dk?"#CBD5E1":"#475569",gridC=dk?"rgba(148,163,184,0.22)":"rgba(100,116,139,.22)";
+var dk=!document.body.classList.contains("light"),tickC="#3A2A18",gridC=dk?"rgba(148,163,184,0.22)":"rgba(100,116,139,.22)";
 var base=dbBase(),cumT=[],cumO=[],t=0,o=0;
 base.forEach(function(x){t+=x.final.tpe;o+=x.final.opp;cumT.push(t);cumO.push(o);});
 var W=460,H=300,L=38,R=44,T=30,B=44,max=30,plotW=W-L-R,plotH=H-T-B;
@@ -7297,7 +7297,7 @@ var radarNote=loc("台灣隊（青）: "+game.opp.name+" 得分 "+d.rawT[0]+":"+
 +"、安打 "+(d.rawT[1]===null?"未公布":d.rawT[1])+":"+(d.rawO[1]===null?"未公布":d.rawO[1])
 +"、失誤 "+(d.rawT[2]===null?"未公布":d.rawT[2])+":"+(d.rawO[2]===null?"未公布":d.rawO[2])+"（越少越外）"
 +"、得分局 "+(d.rawT[3]===null?"未公布":d.rawT[3])+":"+(d.rawO[3]===null?"未公布":d.rawO[3])
-+"、轉折 "+d.rawT[4]+":"+d.rawO[4]+"；未公布的項目不畫點。安打與失誤依大會公布的紀錄；台灣隊的紀錄見第三區精彩時刻聊一聊，兩份紀錄慢慢聊。",
++"、轉折 "+d.rawT[4]+":"+d.rawO[4]+"（轉折＝標記為關鍵的打席數）；未公布的項目不畫點。安打與失誤依大會公布的紀錄；台灣隊的紀錄見第三區精彩時刻聊一聊，兩份紀錄慢慢聊。",
 "Taiwan (cyan) vs "+game.opp.en+". Errors: fewer is further out. Unpublished items have no point.");
 var mid='<div class="db-mid">'
 +'<div class="db-card"><h2>'+esc(loc("五場安打","Hits by game"))+'</h2>'
@@ -7326,7 +7326,7 @@ return '<li><i style="background:'+DB_C[i]+'"></i>'+esc(loc(DASHBOARD_DATA.donut
 +'</div></div>';
 return '<section class="db" data-dbctx="'+ctx+'" aria-label="'+esc(loc("台灣盲棒數據分析儀表板","Taiwan Blind Baseball analytics dashboard"))+'">'
 +top+'<div class="db-body">'+dbRail(ctx)+'<div class="db-main">'+dbKpis()+mid+bot+'</div></div>'
-+'<p class="db-source">'+esc(loc("資料來源：WBSC 官方逐局成績表 五場合計（打數 131 · 安打 43 支 · 打擊率 .328 · 失誤 7）",
++'<p class="db-source">'+esc(loc("資料來源：WBSC 官方逐局成績表 五場合計（打數 131 · 安打 43 支 · 打擊率 .328 · 失誤 7）。五場合計取自大會成績表；四場逐打席紀錄整理中。",
 "Source: WBSC official line scores, five games combined (131 AB · 43 H · .328 AVG · 7 E)"))+'</p></section>';
 }
 /* Chart.js 圖表：CDN 載入成功才畫，失敗顯示 SVG 備援，數字不變 */
@@ -7504,7 +7504,7 @@ return '<div class="cover">'
 +'<li class="sum-zone2"><span class="sum-tag">'+loc("第二區台灣隊紀錄表","Section 2: Taiwan Scorebook")+'</span><ul class="sum-points sum-points--cols">'+xlChips+'</ul></li>'
 +'<li class="tone-rose"><span class="sum-tag">'+loc("第三區 · 精彩時刻聊一聊","Section 3 · Great Moments")+'</span>'+'<ul class="sum-points">'
 +'<li class="sum-point"><span class="sum-body">'+loc('荷蘭這一場，有 <span class="sum-num">2</span> 球，<b class="sum-strong">兩份紀錄</b>寫得不一樣，慢慢聊','In the Netherlands game, <b class="sum-strong">two records</b> write two plays differently; a slow chat')+'</span></li>'
-+'<li class="sum-point"><span class="sum-body">'+loc('大會公布寫荷蘭 <span class="sum-num">6</span> 支安打，台灣隊紀錄寫 <span class="sum-num">4</span> 支；不是誰寫錯，是同一球兩邊看法不同','The organisers\' published record says <span class="sum-num">6</span> Dutch hits; Taiwan\'s record says <span class="sum-num">4</span>. Nobody wrote it wrong; the same play was seen differently')+'</span></li>'
++'<li class="sum-point"><span class="sum-body">'+loc('大會公布寫荷蘭 <span class="sum-num">6</span> 支安打，台灣隊紀錄寫 <span class="sum-num">4</span> 支；兩份紀錄不同，是哪 2 球尚待核對','The organisers\' published record says <span class="sum-num">6</span> Dutch hits; Taiwan\'s record says <span class="sum-num">4</span>. Nobody wrote it wrong; the same play was seen differently')+'</span></li>'
 +'</ul></li>'
 +'<li class="tone-orange"><span class="sum-tag">'+loc("荷蘭戰","Netherlands game")+'</span>'+'<ul class="sum-points">'
 +'<li class="sum-point"><span class="sum-body">'+loc('只有荷蘭戰可以點進去讀<b class="sum-strong">本場紀錄表</b>','Only the Netherlands game opens its <b class="sum-strong">record table</b>')+'</span></li>'
@@ -7839,7 +7839,7 @@ loc("台灣失誤從 1 變 3；荷蘭安打從 6 變 4，Dirk 安打從 3 變 2�
 +'</div>')
 /* 第5件事：那2球 */
 +step(5,6,loc("那 2 球","Those two plays"),"",
-'<p class="cmp-why-big">'+loc("同一球，一邊記<b>安打</b>，一邊記<b>失誤</b>。<br>不是誰寫錯，比分沒變。<br>哪 2 球還不知道，不猜。","The same play: one side wrote a <b>hit</b>, the other an <b>error</b>.<br>Nobody wrote it wrong; the score did not change.<br>Which two plays is still unknown, and we do not guess.")+'</p>')
+'<p class="cmp-why-big">'+loc("同一球，一邊記<b>安打</b>，一邊記<b>失誤</b>。<br>兩份紀錄不同，是哪 2 球尚待核對，比分沒變。<br>哪 2 球還不知道，不猜。","The same play: one side wrote a <b>hit</b>, the other an <b>error</b>.<br>Nobody wrote it wrong; the score did not change.<br>Which two plays is still unknown, and we do not guess.")+'</p>')
 /* 第6件事：投票與留言 */
 +step(6,6,loc("換你說","Your turn"),"",
 '<section class="cmp-sec cmp-after-vote" id="cmp-vote" aria-label="'+esc(loc("選一種感覺","Pick a feeling"))+'">'
@@ -11066,6 +11066,158 @@ var reduced=document.body.classList.contains("reduced")||
 sc.scrollTo({top:Math.max(0,top),behavior:reduced?"auto":"smooth"});
 if(window.history&&history.replaceState)history.replaceState(null,"","#"+id);
 });
+})();
+</script>
+
+
+<!-- ============================================================
+     緊急搶修 2026-12-29（宋晴天令：今天定案，各方審核 P0 全修）
+     對比／來源標示／頂欄折疊／底欄縮高＋安全留白／第三區底部
+     提示／第二區工具列收合／點讀高亮／鎖定加深。
+     數據、Excel 本體、照片、三區架構、復古膠卷風不動。
+     ============================================================ -->
+<style id="emergency-fix-1229">
+/* ---- 1 對比：米底一律深字、深底一律亮字 ---- */
+.db-kpi .lab,.db-kpi .note{color:#3A2A18!important;font-weight:700!important}
+.db-kpi .val{color:#14100C!important}
+.db-opp .sub,.db-opp small{color:#3F3A33!important;font-size:14px!important;font-weight:700}
+.db-opp.pending{opacity:1!important;filter:grayscale(.45)}
+.pending-pill{color:#1F2937!important;background:#E5E7EB!important;border-color:#4B5563!important}
+.country-btn.pending,.cover-row.pending{opacity:.92!important}
+.summary-title{color:#FFF6DE!important}
+.summary,.summary p,.summary li,.summary .summary-list{color:#F2EAD8!important}
+.summary b,.summary strong{color:#FFFFFF!important}
+body:not(.excel-mode) section.db .db-top .db-pill.on{color:#FFF6DE!important;background:#8E1B22!important}
+body:not(.excel-mode) section.db .db-source{color:#3A2A18!important}
+body:not(.excel-mode) .summary b,body:not(.excel-mode) .summary strong{color:#FFFFFF!important}
+body:not(.excel-mode) .summary .summary-title{color:#FFF6DE!important}
+.db-a11y-item,.db-a11y-panel,.db-a11y-panel *{color:#FFF6DE!important}
+.db table td.num,.db table td{color:#14100C}
+.db-detail{color:#FFFFFF!important}
+.sum-tag{filter:brightness(.8)}
+.db-source{color:#3A2A18!important;font-size:.95rem!important}
+.cmp-step-no{color:#FFD98A!important}
+/* ---- 7 點讀高亮：被唸區塊明顯框＋底色，捲動留邊 ---- */
+.reading-now{outline:5px solid #FFC400!important;outline-offset:4px;
+ box-shadow:0 0 0 10px #B33A2B!important;
+ background:rgba(255,196,0,.22)!important;scroll-margin:90px 0 140px}
+body.light .reading-now{outline-color:#B33A2B!important;box-shadow:0 0 0 10px #FFC400!important}
+/* ---- 3 底欄縮高＋內容安全留白（最後一段完整露出） ---- */
+.scroller{padding-bottom:36px}
+main{padding-bottom:36px}
+footer.nav .navin{padding:.4rem .6rem!important;gap:.45rem!important}
+footer.nav .navbtn{min-height:44px!important;padding:.3rem .8rem!important}
+footer.nav .dot{height:38px!important;min-height:38px!important}
+/* ---- 5 第三區底部提示：實底高對比，不疊字 ---- */
+body.compare-mode .scroller::after{height:38px;margin-top:-38px;
+ background:linear-gradient(180deg,rgba(20,16,12,0),#14100C 62%)!important;
+ color:#FFD98A!important;text-shadow:0 1px 3px #000!important;padding-bottom:8px}
+body.compare-mode main{padding-bottom:64px}
+/* ---- 4 頂欄精簡（手機）：功能折疊，功能不刪 ---- */
+.a11y-more-btn{display:none}
+@media (max-width:640px){
+ header.top .topin{padding:.4rem .55rem!important;gap:.4rem!important}
+ header.top .brand{font-size:17px!important}
+ header.top .tgl,header.top .langbtn,header.top .pageind,header.top .a11y-more-btn{
+  min-height:44px!important;padding:.3rem .6rem!important;font-size:14px!important;line-height:1.25}
+ .a11y-more-btn{display:inline-flex;align-items:center;justify-content:center;
+  border:3px solid #14100C;border-radius:4px;background:#FFD98A;color:#14100C;
+  font-weight:900;cursor:pointer;font-family:inherit}
+ body.a11y-collapsed header.top .a11y-extra{display:none!important}
+ .versionbar{display:flex!important;align-items:stretch;gap:.45rem;
+  padding:.4rem .55rem!important}
+ .versionbar .vercur{flex:0 1 38%;min-width:0;display:flex;flex-direction:column;justify-content:center;
+  padding:.35rem .6rem!important;font-size:15px!important;line-height:1.3}
+ .versionbar .verbtn{flex:1 1 58%;min-width:0;min-height:44px!important;
+  padding:.35rem .6rem!important;font-size:15px!important;line-height:1.3;text-align:left}
+ .goldbar{padding:.35rem .55rem!important}
+ .goldbar button,.goldbar .rosterbtn{min-height:44px!important;width:100%}
+ /* ---- 6 第二區：工具列收合、表體拿回高度、單層捲動 ---- */
+ .xl-tools-toggle{display:flex;width:100%;min-height:44px;align-items:center;
+  justify-content:space-between;padding:.45rem .8rem;background:#14100C;color:#FFD98A;
+  border:0;border-bottom:3px solid #FFC400;font-weight:900;font-size:15px;cursor:pointer;
+  font-family:inherit}
+ body.xl-tools-collapsed .xl-toolbar{display:none!important}
+ body.excel-mode .scroller{overflow:hidden!important;padding-bottom:0}
+ body.excel-mode main{padding-bottom:0}
+ .xl-credit{margin:0!important;padding:.35rem .7rem!important;font-size:15px!important}
+ .xl-sheet{flex:1 1 auto!important;min-height:0!important;overflow:auto!important;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .xl-sheet h1,.xl-sheet h2{font-size:20px!important;line-height:1.35}
+ .xl-tabs{min-height:52px}
+ .xl-sheet{padding-bottom:84px!important}
+}
+.xl-tools-toggle{display:none}
+@media (max-width:640px){.xl-tools-toggle{display:flex}}
+
+body:not(.excel-mode) section.db table td,body:not(.excel-mode) section.db table td.num{color:#14100C!important}
+body:not(.excel-mode) section.db .db-opp small,body:not(.excel-mode) section.db .db-opp .sub{color:#3F3A33!important}
+body:not(.excel-mode) .pending-pill{color:#1F2937!important;background:#E5E7EB!important}
+body:not(.excel-mode) .db-a11y-panel,body:not(.excel-mode) .db-a11y-panel *{color:#FFF6DE!important}
+.voicebar,.voicebar *{color:#FFF6DE!important}
+.voicebar select,.voicebar option{color:#14100C!important;background:#FFF6DE!important}
+.vstop{background:#B33A2B!important;color:#FFF6DE!important}
+
+body:not(.excel-mode) section.db .pending-pill{color:#1F2937!important;background:#E5E7EB!important;border-color:#4B5563!important}
+body:not(.excel-mode) section.db .db-opp small{color:#3F3A33!important}
+body:not(.excel-mode) section.db .db-a11y-panel,body:not(.excel-mode) section.db .db-a11y-panel *{color:#FFF6DE!important}
+body:not(.excel-mode) .voicebar,body:not(.excel-mode) .voicebar *{color:#FFF6DE!important}
+body:not(.excel-mode) .voicebar select,body:not(.excel-mode) .voicebar option{color:#14100C!important;background:#FFF6DE!important}
+
+body:not(.excel-mode) section.db .db-table small,body:not(.excel-mode) section.db .db-table td{color:#14100C!important}
+body:not(.excel-mode) .sum-tag{filter:brightness(.72)!important}
+
+body:not(.excel-mode) section.db .db-card svg text{fill:#14100C!important;font-weight:700}
+.cmp-step-no{color:#8E1B22!important}
+.cmp3-hint{color:#8E1B22!important}
+</style>
+<script id="emergency-fix-1229-js">
+(function(){
+"use strict";
+var mq=window.matchMedia("(max-width:640px)");
+function setup(){
+ var topin=document.querySelector("header.top .topin");
+ if(topin&&!topin.querySelector(".a11y-more-btn")){
+  var extras=[];
+  topin.querySelectorAll("button,select,a").forEach(function(el){
+   var t=(el.textContent||"").trim();
+   if(/高對比淺色|大字|穩定護眼|語音播報|^EN/.test(t)){el.classList.add("a11y-extra");extras.push(el);}
+  });
+  var btn=document.createElement("button");
+  btn.type="button";btn.className="a11y-more-btn";
+  btn.textContent="功能設定 ▾";btn.setAttribute("aria-expanded","false");
+  btn.setAttribute("aria-label","展開或收合功能設定：高對比、大字、護眼、語音播報、英文");
+  btn.addEventListener("click",function(){
+   var collapsed=document.body.classList.toggle("a11y-collapsed");
+   btn.setAttribute("aria-expanded",String(!collapsed));
+   btn.textContent=collapsed?"功能設定 ▾":"功能設定 ▴";
+  });
+  topin.appendChild(btn);
+  if(mq.matches)document.body.classList.add("a11y-collapsed");
+ }
+ var toolbar=document.querySelector(".xl-toolbar");
+ if(toolbar&&!document.querySelector(".xl-tools-toggle")){
+  var tb=document.createElement("button");
+  tb.type="button";tb.className="xl-tools-toggle";
+  tb.innerHTML="<span>工具列（下載／匯入／還原）</span><span aria-hidden=\"true\">▾</span>";
+  tb.setAttribute("aria-expanded","false");
+  tb.addEventListener("click",function(){
+   var collapsed=document.body.classList.toggle("xl-tools-collapsed");
+   tb.setAttribute("aria-expanded",String(!collapsed));
+   tb.lastChild.textContent=collapsed?"▾":"▴";
+  });
+  toolbar.parentNode.insertBefore(tb,toolbar);
+  if(mq.matches)document.body.classList.add("xl-tools-collapsed");
+ }
+ if(window.Chart&&window.Chart.defaults){
+  window.Chart.defaults.color="#3A2A18";
+  if(window.Chart.defaults.font)window.Chart.defaults.font.size=13;
+ }
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",setup);
+else setup();
+/* 區切換後頂欄／工具列重繪時補上折疊鈕 */
+new MutationObserver(function(){setup();}).observe(document.body,{childList:true,subtree:false});
 })();
 </script>
 
