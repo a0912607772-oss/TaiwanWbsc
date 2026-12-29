@@ -11230,5 +11230,22 @@ new MutationObserver(function(){setup();}).observe(document.body,{childList:true
 })();
 </script>
 
+<style id="fix2-1229">
+/* Gemini複審73 P0-1 第三區：移除壓字提示，底部留白加足，膠卷底緣避開底欄 */
+body.compare-mode .scroller::after{display:none!important;content:none!important}
+body.compare-mode main{padding-bottom:150px!important}
+body.compare-mode .cmp3{padding-bottom:90px!important;margin-bottom:40px!important}
+body.compare-mode .scroller{scroll-padding-bottom:150px}
+/* P0-2 第二區：表格容器底部留白，最末列完整露出底欄上方 */
+.xl-sheet{padding-bottom:170px!important;scroll-padding-bottom:170px}
+.xl-sheet table{margin-bottom:60px!important}
+body.excel-mode main{padding-bottom:0}
+/* P1 第一區主卡紅字壓暗紅條紋：改亮米字＋實底 */
+body:not(.excel-mode) section.db .db-brand .db-title small,body:not(.excel-mode) section.db .db-brand small,.db-sub,.cover-hero .sub,.cover-hero .record{color:#FFF6DE!important;-webkit-text-fill-color:#FFF6DE!important;background:rgba(20,16,12,.88)!important;padding:.15rem .5rem;border-radius:4px;text-shadow:none!important}
+body.light .db-title small,body.light .db-brand small,body.light .db-sub,body.light .cover-hero .sub,body.light .cover-hero .record{color:#14100C!important;background:#FFF6DE!important}
+/* P1 點讀紅框區分啟用態：未啟用金框深藍實底，啟用紅實底白框加外圈 */
+.pointfab{background:rgba(11,42,91,.92)!important;border:3px solid #FFC400!important;color:#fff!important;box-shadow:0 2px 10px rgba(0,0,0,.4)!important}
+.pointfab.is-on{background:#C81E1E!important;border:3px solid #fff!important;outline:3px solid #C81E1E;outline-offset:2px;color:#fff!important}
+</style>
 </body>
 </html>
